@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Design mockups from brainstorming sessions
+.superpowers/
+
+# Design sources that must not deploy (processed headshots stay local)
+design-assets/headshot/
