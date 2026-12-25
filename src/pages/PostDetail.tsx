@@ -7,7 +7,7 @@ import rehypeKatex from "rehype-katex";
 import "katex/dist/katex.min.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { posts } from "@/data/posts";
+import { posts } from "@/content/posts";
 
 const PostDetail = () => {
   const { id } = useParams();

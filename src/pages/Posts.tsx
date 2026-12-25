@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 import SearchBar from "@/components/posts/SearchBar";
 import TagFilter from "@/components/posts/TagFilter";
 import PostCard from "@/components/posts/PostCard";
-import { posts, allTags } from "@/data/posts";
+import { posts, allTags } from "@/content/posts";
 
 const Posts = () => {
   const [searchQuery, setSearchQuery] = useState("");

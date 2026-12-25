@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Post } from "@/data/posts";
+import { Post } from "@/content/posts";
 import { cn } from "@/lib/utils";
 
 interface PostCardProps {

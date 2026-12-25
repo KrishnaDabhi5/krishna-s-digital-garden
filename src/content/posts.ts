@@ -1,3 +1,5 @@
+import { slugify } from "@/lib/slug";
+
 export interface Post {
   id: string;
   title: string;
@@ -623,3 +625,39 @@ Best for: Developers, AI engineers, startups, and production systems`,
 ];
 
 export const allTags = ["All", "Medium", "AI", "ML", "Model Review", "Deep Learning", "Architecture"];
+
+export type SitePost = Post & { slug: string; isExternal: boolean };
+
+const sitePosts: SitePost[] = posts
+  .map((p) => ({ ...p, slug: slugify(p.title), isExternal: Boolean(p.externalUrl) }))
+  .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+
+const seen = new Set<string>();
+for (const p of sitePosts) {
+  if (seen.has(p.slug)) throw new Error(`Two posts share the slug "${p.slug}"`);
+  seen.add(p.slug);
+}
+
+/** All posts, newest first. Medium posts are included and marked isExternal. */
+export function getPosts(): SitePost[] {
+  return sitePosts;
+}
+
+/** Posts that live on this site. */
+export function getLocalPosts(): SitePost[] {
+  return sitePosts.filter((p) => !p.isExternal);
+}
+
+/** A local post by slug. Medium posts have no page here. */
+export function getPost(slug: string): SitePost | undefined {
+  return sitePosts.find((p) => !p.isExternal && p.slug === slug);
+}
+
+export type LegacyTarget = { kind: "local"; slug: string } | { kind: "external"; url: string };
+
+/** Where an old /posts/:id link should go now. Old ids are full titles or "medium-…". */
+export function legacyPostTarget(oldId: string): LegacyTarget | null {
+  const p = sitePosts.find((x) => x.id === oldId);
+  if (!p) return null;
+  return p.externalUrl ? { kind: "external", url: p.externalUrl } : { kind: "local", slug: p.slug };
+}
