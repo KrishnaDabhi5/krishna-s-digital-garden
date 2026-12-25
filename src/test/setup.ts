@@ -2,6 +2,10 @@ import "@testing-library/jest-dom/vitest";
 import { afterEach, vi } from "vitest";
 import { cleanup } from "@testing-library/react";
 
+// Tests that call React's act() directly (hydration) need this flag; Testing Library only sets it
+// through global hooks, and Vitest globals are off here.
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
 if (typeof window !== "undefined") {
   // Nothing matches unless a test stubs matchMedia itself.
   window.matchMedia = ((query: string) => ({

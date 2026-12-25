@@ -11,6 +11,10 @@ export default defineConfig(({ mode }) => ({
     port: 8080,
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+  ssr: {
+    // CommonJS without an exports map: bundle it so Node can import its named exports.
+    noExternal: ["react-helmet-async"],
+  },
   define: {
     __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()),
   },
