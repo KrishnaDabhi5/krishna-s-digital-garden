@@ -28,7 +28,6 @@ export function LeadHero() {
           <div>
             <b>Krishna Dabhi</b>
             <small>
-              <span className="me-chip__dot" aria-hidden="true" />
               AI engineer &amp; consultant · Surat, India · working with clients worldwide
             </small>
           </div>

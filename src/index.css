@@ -2765,14 +2765,6 @@ html:not(.dark) .theme-icon-sun {
     font-size: 13px;
     color: hsl(var(--muted-foreground));
   }
-  .me-chip__dot {
-    flex: none;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #22c55e;
-    animation: kd-pulse 2.4s infinite;
-  }
 
   /* The to-do list illustration */
   .chores {
@@ -3259,9 +3251,6 @@ html:not(.dark) .theme-icon-sun {
 @media (prefers-reduced-motion: reduce) {
   .lead-hero__title,
   .outcomes__track,
-  .me-chip__dot {
-    animation: none !important;
-  }
   .btn-audit:hover,
   .svc:hover {
     transform: none;
