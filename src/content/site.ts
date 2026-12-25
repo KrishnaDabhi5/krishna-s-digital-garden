@@ -1,4 +1,4 @@
-export type SocialLabel = "LinkedIn" | "GitHub" | "X" | "Medium" | "Instagram";
+export type SocialLabel = "LinkedIn" | "GitHub" | "X" | "Medium";
 
 export type Site = {
   url: string;
@@ -25,6 +25,5 @@ export const site: Site = {
     { label: "GitHub", href: "https://github.com/krishnadabhi5" },
     { label: "X", href: "https://x.com/KrishnaDabhi59" },
     { label: "Medium", href: "https://medium.com/@krishnadabhi59" },
-    { label: "Instagram", href: "https://www.instagram.com/ai.r.aa/" },
   ],
 };
