@@ -5,6 +5,9 @@ export type Redirect = { source: string; destination: string; statusCode: 301 };
 export const STATIC_REDIRECTS: Redirect[] = [
   { source: "/projects", destination: "/work", statusCode: 301 },
   { source: "/posts", destination: "/writing", statusCode: 301 },
+  // The same two with a trailing slash, which Vercel otherwise serves as a 404.
+  { source: "/projects/", destination: "/work", statusCode: 301 },
+  { source: "/posts/", destination: "/writing", statusCode: 301 },
   // Renamed Dec 2026: the old title said "Three Years"; Krishna has freelanced since June 2025.
   {
     source: "/writing/my-freelance-journey-what-three-years-of-working-with-international-clients-taught-me",
