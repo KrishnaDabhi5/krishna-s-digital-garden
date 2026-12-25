@@ -11,11 +11,17 @@ import {
   type ContactValues,
   type Intent,
 } from "@/content/contact";
+import { site } from "@/content/site";
 
 const EMPTY: ContactValues = { name: "", email: "", company: "", message: "", what: "", timeline: "", budget: "", roleTitle: "", jobUrl: "", website: "" };
 
+/** The form service (Vercel env vars override the defaults in site.ts). */
+const FORM = {
+  endpoint: import.meta.env.VITE_FORM_ENDPOINT || site.form.endpoint,
+  key: import.meta.env.VITE_FORM_KEY || site.form.key,
+};
 /** True when a form service is configured; otherwise Send hands the message to the visitor's email app. */
-const DIRECT = Boolean(import.meta.env.VITE_FORM_ENDPOINT && import.meta.env.VITE_FORM_KEY);
+const DIRECT = Boolean(FORM.endpoint && FORM.key);
 
 type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 const MESSAGES: Record<Exclude<Status, "idle" | "sending">, string> = {
@@ -66,10 +72,7 @@ export function ContactForm({ intent }: { intent: Intent }) {
       return;
     }
     setStatus("sending");
-    const result = await submitContact(intent, values, {
-      endpoint: import.meta.env.VITE_FORM_ENDPOINT,
-      key: import.meta.env.VITE_FORM_KEY,
-    });
+    const result = await submitContact(intent, values, FORM);
     if (result === "mailto") window.location.href = buildMailto(intent, values);
     // A filled spam trap gets the same thanks, and nothing was sent.
     setStatus(result === "spam" ? "sent" : result);

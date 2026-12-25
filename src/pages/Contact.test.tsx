@@ -46,8 +46,8 @@ it('never shows a phone number', () => {
   const { container } = at('/contact');
   expect(container.textContent).not.toMatch(/\+91|\d{5}\s?\d{5}/);
 });
-it('does not promise the inbox when the form opens the email app', () => {
+it('promises the inbox now that the form service is configured', () => {
   at('/contact');
-  expect(screen.queryByText(/straight to my inbox/)).toBeNull();
-  expect(screen.getByText(/opens your email app/i)).toBeInTheDocument();
+  expect(screen.getByText(/straight to my inbox/)).toBeInTheDocument();
+  expect(screen.queryByText(/opens your email app/i)).toBeNull();
 });
