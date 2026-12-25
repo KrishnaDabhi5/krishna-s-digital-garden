@@ -2279,6 +2279,73 @@ html:not(.dark) .theme-icon-sun {
       grid-row: 2;
     }
   }
+  .page-check {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .page-check__input {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 13px;
+  }
+  .page-check__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+  }
+  .page-check__self {
+    margin-top: 0;
+  }
+  .page-check__list {
+    display: grid;
+    gap: 8px;
+  }
+  .pc {
+    display: grid;
+    grid-template-columns: 4.2em minmax(0, 1fr);
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .pc__chip {
+    align-self: start;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 3px 0;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+  }
+  .pc__chip--pass {
+    color: var(--area-automation);
+  }
+  .pc__chip--warn {
+    color: var(--gold-ui);
+  }
+  .pc__chip--fail {
+    color: var(--area-vision-generative);
+  }
+  .pc__body {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .pc__label {
+    font-weight: 500;
+  }
+  .pc__detail {
+    font-size: 14px;
+    color: hsl(var(--text-secondary));
+  }
+  .pc__fix {
+    font-size: 14px;
+    color: var(--emph);
+  }
   .ask-foot {
     margin-top: 16px;
     padding-top: 10px;

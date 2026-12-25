@@ -1,6 +1,7 @@
 import { it, expect } from 'vitest';
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import { DEFAULTS } from '@/ask/engine';
+import { GOOD } from '@/lab/pageCheck.fixture';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
 import App from '@/App';
@@ -15,7 +16,7 @@ it('lists three live demos under one h1', () => {
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Lab');
   expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['Tokenizer playground', 'RAG inspector', 'AEO/GEO page check']);
   expect(screen.getAllByText('live', { selector: '.demo-chip' })).toHaveLength(3);
-  expect(within(document.getElementById('rag-inspector')!).queryByText('Coming in this release.')).toBeNull();
+  expect(screen.queryByText('Coming in this release.')).toBeNull();
 });
 it('counts the default text once the encoder loads', async () => {
   at('/lab');
@@ -73,4 +74,22 @@ it('asks a suggestion when its chip is pressed', async () => {
   fireEvent.click(within(card).getByRole('button', { name: 'How do I hire you?' }));
   expect(within(card).getByRole('textbox', { name: 'Question' })).toHaveValue('How do I hire you?');
   expect(within(card).getByRole('region', { name: 'Inspector answer' })).toHaveTextContent('contact form');
+});
+
+it('checks pasted HTML and sums up the result', () => {
+  at('/lab');
+  const card = document.getElementById('page-check')!;
+  expect(within(card).getByText("Paste the HTML. Browsers can't fetch other sites' pages, so URLs won't work.")).toBeInTheDocument();
+  fireEvent.change(within(card).getByRole('textbox', { name: 'Page HTML' }), { target: { value: GOOD } });
+  fireEvent.click(within(card).getByRole('button', { name: 'Check' }));
+  expect(within(card).getByText('12 passed · 0 to improve · 0 to fix')).toBeInTheDocument();
+  expect(within(within(card).getByRole('list', { name: 'Checks' })).getAllByRole('listitem')).toHaveLength(12);
+});
+it('checks this page only after the button is pressed', () => {
+  at('/lab');
+  const card = document.getElementById('page-check')!;
+  expect(within(card).queryByRole('list', { name: 'Checks' })).toBeNull();
+  fireEvent.click(within(card).getByRole('button', { name: "Use this page's HTML" }));
+  expect((within(card).getByRole('textbox', { name: 'Page HTML' }) as HTMLTextAreaElement).value).toMatch(/^<html/);
+  expect(within(card).getByRole('list', { name: 'Checks' })).toBeInTheDocument();
 });

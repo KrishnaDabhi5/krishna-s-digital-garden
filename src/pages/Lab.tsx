@@ -1,6 +1,7 @@
 import { Seo } from "@/seo/Seo";
 import { StreamTitle } from "@/components/site/StreamTitle";
 import { DemoCard } from "@/components/lab/DemoCard";
+import { PageCheck } from "@/components/lab/PageCheck";
 import { RagInspector } from "@/components/lab/RagInspector";
 import { TokenizerPlayground } from "@/components/lab/TokenizerPlayground";
 
@@ -26,8 +27,13 @@ export default function Lab() {
       >
         <RagInspector />
       </DemoCard>
-      <DemoCard id="page-check" status="live" title="AEO/GEO page check" intro="Paste a page's HTML and see what search engines and AI answer engines can read.">
-        <p className="lab-note">Coming in this release.</p>
+      <DemoCard
+        id="page-check"
+        status="live"
+        title="AEO/GEO page check"
+        intro="The checks I run when I set a site up to be found and quoted: title, description, headings, canonical URL, indexing, language, Open Graph, JSON-LD, FAQ markup, alt text and length. It reads HTML you paste, in your browser."
+      >
+        <PageCheck />
       </DemoCard>
     </div>
   );
