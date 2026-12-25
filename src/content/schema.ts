@@ -53,3 +53,66 @@ export type ProofStat = z.infer<typeof ProofStatSchema>;
 export type Experience = z.infer<typeof ExperienceSchema>;
 export type Education = z.infer<typeof EducationSchema>;
 export type Profile = z.infer<typeof ProfileSchema>;
+
+export const AreaSchema = z.enum([
+  "rag-chatbots",
+  "automation",
+  "search-visibility",
+  "vision-generative",
+  "data-analytics",
+  "llm-apps",
+]);
+export const KindSchema = z.enum(["client", "sparkbeta", "personal"]);
+
+/** Words that mean a case study isn't finished. A full project containing one fails the build. */
+export const PLACEHOLDER = /\b(TODO|TBD|lorem|placeholder)\b/i;
+
+export const ProjectSchema = z
+  .object({
+    slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "kebab-case"),
+    title: text,
+    kind: KindSchema,
+    context: text.optional(),
+    client: z
+      .object({
+        name: text.optional(),
+        url: z.string().url().optional(),
+        shown: z.boolean(),
+        descriptor: text,
+      })
+      .optional(),
+    role: text.optional(),
+    period: text.optional(),
+    areas: z.array(AreaSchema).min(1),
+    tags: z.array(text),
+    summary: z.string().trim().min(20),
+    status: z.enum(["full", "brief"]),
+    featured: z.boolean(),
+    order: z.number().int(),
+    metrics: z.array(z.object({ value: text, label: text, source: text })),
+    stack: z.array(text),
+    links: z.object({
+      live: z.string().url().optional(),
+      demo: z.string().url().optional(),
+      repo: z.string().url().optional(),
+    }),
+    body: z.object({ problem: text, built: text, result: text }).optional(),
+  })
+  .superRefine((p, ctx) => {
+    if (p.status === "full" && !p.body) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["body"], message: "a full case study needs a body" });
+    }
+    if (p.status === "brief" && p.body) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["body"], message: "a brief project has no case study" });
+    }
+    if (p.status === "full" && PLACEHOLDER.test(JSON.stringify(p))) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["status"], message: "placeholder text in a published case study" });
+    }
+    if (p.client && !p.client.shown && p.client.name) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["client", "name"], message: "a hidden client must not carry a name" });
+    }
+  });
+
+export type Area = z.infer<typeof AreaSchema>;
+export type Kind = z.infer<typeof KindSchema>;
+export type Project = z.infer<typeof ProjectSchema>;
