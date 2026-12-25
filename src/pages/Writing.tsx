@@ -1,13 +1,14 @@
 import { useMemo, useState } from "react";
-import PostCard from "@/components/posts/PostCard";
-import SearchBar from "@/components/posts/SearchBar";
-import TagFilter from "@/components/posts/TagFilter";
-import { allTags, getPosts } from "@/content/posts";
+import { FeaturedPost } from "@/components/writing/FeaturedPost";
+import { PostRow } from "@/components/writing/PostRow";
+import { allTags, featuredPost, getPosts } from "@/content/posts";
 import { Seo } from "@/seo/Seo";
 
 export default function Writing() {
   const [query, setQuery] = useState("");
   const [activeTag, setActiveTag] = useState("All");
+  const filtering = query.trim() !== "" || activeTag !== "All";
+  const featured = featuredPost();
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -21,6 +22,8 @@ export default function Writing() {
       return matchesQuery && matchesTag;
     });
   }, [query, activeTag]);
+  // While searching or filtering, the featured post joins the list instead of sitting above it.
+  const rows = filtering ? visible : visible.filter((p) => p.slug !== featured.slug);
 
   return (
     <div className="page page--narrow">
@@ -29,14 +32,31 @@ export default function Writing() {
         <h1 className="page-title">Writing</h1>
         <p className="lede">Notes on AI, data engineering, automation and freelancing.</p>
       </header>
-      <SearchBar value={query} onChange={setQuery} />
-      <TagFilter tags={allTags} activeTag={activeTag} onTagChange={setActiveTag} />
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {visible.map((post) => (
-          <PostCard key={post.slug} post={post} />
-        ))}
+      {!filtering && <FeaturedPost post={featured} />}
+      <div className="writing-tools">
+        <label className="writing-search">
+          <span className="mono-label">Search posts</span>
+          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Title, tag or topic" />
+        </label>
+        <div role="group" aria-label="Filter by tag" className="filter-chips">
+          {allTags.map((tag) => (
+            <button key={tag} type="button" aria-pressed={activeTag === tag} onClick={() => setActiveTag(tag)}>
+              {tag}
+            </button>
+          ))}
+        </div>
       </div>
-      {visible.length === 0 && <p className="py-12 text-center text-secondary">No posts match that search.</p>}
+      <h2 id="all-posts" className="sr-only">
+        All posts
+      </h2>
+      <ul aria-labelledby="all-posts" className="post-list">
+        {rows.map((post) => (
+          <li key={post.slug}>
+            <PostRow post={post} />
+          </li>
+        ))}
+      </ul>
+      {rows.length === 0 && <p className="post-list__empty">No posts match that search.</p>}
     </div>
   );
 }

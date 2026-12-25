@@ -112,6 +112,12 @@ export function getPosts(): SitePost[] {
   return sitePosts;
 }
 
+/** The post the Writing page leads with: the first local post flagged featured, else the newest local post. */
+export function featuredPost(list: SitePost[] = sitePosts): SitePost {
+  const local = list.filter((p) => !p.isExternal);
+  return local.find((p) => p.featured) ?? local[0];
+}
+
 /** Posts that live on this site. */
 export function getLocalPosts(): SitePost[] {
   return sitePosts.filter((p) => !p.isExternal);
