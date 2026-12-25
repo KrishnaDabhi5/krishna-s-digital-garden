@@ -34,14 +34,24 @@ function useScrollOnNavigate() {
   }, [pathname, hash, key, navigationType]);
 }
 
+/** Pages opened from a link fade in; the first page does not, so prerendered text shows at once. */
+function usePageEnter() {
+  const { pathname, key } = useLocation();
+  const firstKey = useRef(key);
+  return { pathname, className: key === firstKey.current ? undefined : "page-enter" };
+}
+
 export function Layout() {
   useScrollOnNavigate();
+  const page = usePageEnter();
   return (
     <div className="site">
       <Ambient />
       <SiteHeader />
       <main id="main" tabIndex={-1} className="site-main">
-        <Outlet />
+        <div key={page.pathname} className={page.className}>
+          <Outlet />
+        </div>
       </main>
       <SiteFooter />
     </div>

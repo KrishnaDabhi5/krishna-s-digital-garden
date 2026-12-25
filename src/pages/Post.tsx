@@ -11,6 +11,7 @@ import { formatDate } from "@/lib/dates";
 import { Seo } from "@/seo/Seo";
 import { blogPostingJsonLd } from "@/seo/jsonld";
 import NotFound from "./NotFound";
+import { StreamTitle } from "@/components/site/StreamTitle";
 
 export default function Post() {
   const { slug = "" } = useParams();
@@ -39,7 +40,7 @@ export default function Post() {
         <Link to="/writing">Writing</Link> / {formatDate(post.date)}
       </p>
       <header className="page-head">
-        <h1 className="page-title page-title--post">{post.title}</h1>
+        <StreamTitle text={post.title} className="page-title--post" />
         <p className="mono-label post-row__meta">{postMeta(post)}</p>
         <ul className="chips" aria-label="Tags">
           {post.tags.map((tag) => (

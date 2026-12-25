@@ -3,6 +3,7 @@ import { FeaturedPost } from "@/components/writing/FeaturedPost";
 import { PostRow } from "@/components/writing/PostRow";
 import { allTags, featuredPost, getPosts } from "@/content/posts";
 import { Seo } from "@/seo/Seo";
+import { StreamTitle } from "@/components/site/StreamTitle";
 
 export default function Writing() {
   const [query, setQuery] = useState("");
@@ -29,7 +30,7 @@ export default function Writing() {
     <div className="page page--narrow">
       <Seo title="Writing" description={"Notes and articles by Krishna Dabhi on AI, data engineering, automation and freelancing."} path="/writing" />
       <header className="page-head">
-        <h1 className="page-title">Writing</h1>
+        <StreamTitle text="Writing" />
         <p className="lede">Notes on AI, data engineering, automation and freelancing.</p>
       </header>
       {!filtering && <FeaturedPost post={featured} />}

@@ -630,6 +630,26 @@ html:not(.dark) .theme-icon-sun {
     line-height: 1;
     color: var(--emph);
   }
+  /* Streamed page titles and the page fade */
+  .js .stw {
+    display: inline-block;
+    animation: kd-tok-in 0.45s calc(var(--i) * var(--step) * 1ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .stream-title__caret {
+    display: inline-block;
+    width: 0.055em;
+    height: 0.8em;
+    margin-left: 0.06em;
+    vertical-align: -0.04em;
+    background: currentColor;
+    opacity: 0;
+  }
+  .js .stream-title__caret {
+    animation: kd-caret-out 1.6s calc(var(--i) * var(--step) * 1ms) steps(1, end) both;
+  }
+  .js .page-enter {
+    animation: kd-page-in 0.22s ease-out;
+  }
   /* Writing index */
   .sweep {
     background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
@@ -1311,6 +1331,24 @@ html:not(.dark) .theme-icon-sun {
   }
 }
 
+@keyframes kd-caret-out {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  25%,
+  75%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kd-page-in {
+  from {
+    opacity: 0;
+  }
+}
+
 @keyframes kd-tok-in {
   from {
     opacity: 0;
@@ -1415,6 +1453,9 @@ html:not(.dark) .theme-icon-sun {
   .avail__dot,
   .js .tok,
   .js .caret,
+  .js .stw,
+  .js .stream-title__caret,
+  .js .page-enter,
   .scan.run {
     animation: none;
   }

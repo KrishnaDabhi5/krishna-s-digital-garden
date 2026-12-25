@@ -3,6 +3,7 @@ import { AREA_LABELS, getProject, projectMeta } from "@/content/projects";
 import { Seo } from "@/seo/Seo";
 import { projectJsonLd } from "@/seo/jsonld";
 import NotFound from "./NotFound";
+import { StreamTitle } from "@/components/site/StreamTitle";
 
 const LINK_LABELS = { live: "Visit the site", demo: "Try the demo", repo: "Code on GitHub" } as const;
 
@@ -21,7 +22,7 @@ export default function CaseStudy() {
         <p className="mono-label">
           <Link to="/work">Work</Link> / {project.areas.map((area) => AREA_LABELS[area]).join(" · ")}
         </p>
-        <h1 className="page-title">{project.title}</h1>
+        <StreamTitle text={project.title} />
         {meta && <p className="work-item__meta">{meta}</p>}
         <p className="lede">{project.summary}</p>
       </header>

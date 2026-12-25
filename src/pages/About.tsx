@@ -4,13 +4,14 @@ import { site } from "@/content/site";
 import { formatRange } from "@/lib/dates";
 import { Seo } from "@/seo/Seo";
 import { profilePageJsonLd } from "@/seo/jsonld";
+import { StreamTitle } from "@/components/site/StreamTitle";
 
 export default function About() {
   return (
     <div className="page page--narrow">
       <Seo title="About" description={"Experience, skills and certifications of Krishna Dabhi: freelance AI engineer since June 2025, Artificial Intelligence Engineer at Sparkbeta Tech, B.Tech in AI & Data Science (CGPA 9.03)."} path="/about" type="profile" jsonLd={profilePageJsonLd()} />
       <header className="page-head">
-        <h1 className="page-title">About</h1>
+        <StreamTitle text="About" />
         {profile.bio.map((paragraph) => (
           <p key={paragraph} className="lede">
             {paragraph}

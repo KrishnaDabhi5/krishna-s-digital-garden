@@ -43,3 +43,9 @@ it('survives a malformed #hash', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'test-bad-hash' }));
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('About');
 });
+it('fades a newly opened page in, but not the first one', async () => {
+  const { container } = at('/');
+  expect(container.querySelector('.page-enter')).toBeNull();
+  await openWork();
+  expect(container.querySelector('.page-enter')).not.toBeNull();
+});
