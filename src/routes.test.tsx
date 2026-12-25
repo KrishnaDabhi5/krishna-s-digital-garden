@@ -12,6 +12,7 @@ const h1 = () => screen.getByRole('heading', { level: 1 });
 
 describe('routes', () => {
   it.each([
+    ['/', 'I build AI that does the boring work.'],
     ['/work', 'Work'], ['/lab', 'Lab'], ['/writing', 'Writing'], ['/about', 'About'], ['/contact', 'Contact'],
     ['/work/traffic-sign-detection', 'Traffic-sign detection with YOLOv8'],
     ['/writing/etl-pipeline-best-practices-lessons-from-building-real-pipelines', 'ETL Pipeline Best Practices: Lessons From Building Real Pipelines'],

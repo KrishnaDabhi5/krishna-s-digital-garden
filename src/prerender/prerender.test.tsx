@@ -1,6 +1,6 @@
 import { it, expect, vi } from 'vitest';
 import { act } from 'react';
-import { hydrateRoot } from 'react-dom/client';
+import { hydrateRoot, type Root } from 'react-dom/client';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
 import App from '@/App';
@@ -23,12 +23,16 @@ it('renders real HTML and head tags for crawlers', () => {
   expect(head).toContain('application/ld+json');
   expect(render('/').html).toMatch(/href="\/work"/);
 });
-it('hydrates a prerendered page in night mode without warnings', async () => {
+it.each(['/about', '/'])('hydrates prerendered %s in night mode without warnings', async (path) => {
   document.documentElement.classList.add('js', 'dark');
-  const root = document.createElement('div');
-  root.innerHTML = render('/about').html;
-  document.body.append(root);
+  const container = document.createElement('div');
+  container.innerHTML = render(path).html;
+  document.body.append(container);
   const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
-  await act(async () => { hydrateRoot(root, <HelmetProvider><MemoryRouter initialEntries={['/about']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><App /></MemoryRouter></HelmetProvider>); });
+  let root: Root | undefined;
+  await act(async () => { root = hydrateRoot(container, <HelmetProvider><MemoryRouter initialEntries={[path]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><App /></MemoryRouter></HelmetProvider>); });
   expect(spy).not.toHaveBeenCalled();
+  spy.mockRestore();
+  act(() => root?.unmount());
+  container.remove();
 });

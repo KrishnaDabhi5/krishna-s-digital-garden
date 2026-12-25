@@ -1,0 +1,40 @@
+// Splits each hero headline into real GPT-4o tokens (o200k_base) and writes
+// src/content/generated/headline-tokens.json. Run with `npm run tokens` after
+// changing the headlines in src/content/hero.ts; a test fails until you do.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { decode, encode } from "gpt-tokenizer/encoding/o200k_base";
+import { HERO } from "../src/content/hero.ts";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const out = resolve(root, "src/content/generated/headline-tokens.json");
+
+function tokenize({ text, italic }) {
+  const ranges = italic.map((word) => {
+    const start = text.indexOf(word);
+    if (start < 0) throw new Error(`Italic word "${word}" is not in "${text}"`);
+    return [start, start + word.length];
+  });
+  const tokens = [];
+  let ids = [];
+  let offset = 0;
+  for (const id of encode(text)) {
+    ids.push(id);
+    const piece = decode(ids);
+    // A token can end partway through a character (U+FFFD): join it with the next one.
+    if (piece.includes("\uFFFD")) continue;
+    const end = offset + piece.length;
+    tokens.push({ text: piece, ids, italic: ranges.some(([a, b]) => offset < b && end > a) });
+    offset = end;
+    ids = [];
+  }
+  if (ids.length > 0) throw new Error(`"${text}" ends partway through a character`);
+  if (tokens.map((t) => t.text).join("") !== text) throw new Error(`Tokens of "${text}" do not join back to it`);
+  return { text, tokens };
+}
+
+const data = { encoding: "o200k_base", bands: HERO.bands.map(tokenize) };
+mkdirSync(dirname(out), { recursive: true });
+writeFileSync(out, `${JSON.stringify(data, null, 2)}\n`);
+for (const band of data.bands) console.log(band.tokens.map((t) => (t.italic ? `[${t.text}]` : t.text)).join("|"));

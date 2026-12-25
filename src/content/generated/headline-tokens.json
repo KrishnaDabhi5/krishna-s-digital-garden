@@ -1,0 +1,326 @@
+{
+  "encoding": "o200k_base",
+  "bands": [
+    {
+      "text": "AI Engineer — LLMs, RAG & workflow automation.",
+      "tokens": [
+        {
+          "text": "AI",
+          "ids": [
+            17527
+          ],
+          "italic": false
+        },
+        {
+          "text": " Engineer",
+          "ids": [
+            40602
+          ],
+          "italic": false
+        },
+        {
+          "text": " —",
+          "ids": [
+            2733
+          ],
+          "italic": false
+        },
+        {
+          "text": " L",
+          "ids": [
+            451
+          ],
+          "italic": false
+        },
+        {
+          "text": "LM",
+          "ids": [
+            19641
+          ],
+          "italic": false
+        },
+        {
+          "text": "s",
+          "ids": [
+            82
+          ],
+          "italic": false
+        },
+        {
+          "text": ",",
+          "ids": [
+            11
+          ],
+          "italic": false
+        },
+        {
+          "text": " R",
+          "ids": [
+            460
+          ],
+          "italic": false
+        },
+        {
+          "text": "AG",
+          "ids": [
+            2971
+          ],
+          "italic": false
+        },
+        {
+          "text": " &",
+          "ids": [
+            827
+          ],
+          "italic": false
+        },
+        {
+          "text": " workflow",
+          "ids": [
+            44200
+          ],
+          "italic": false
+        },
+        {
+          "text": " automation",
+          "ids": [
+            37314
+          ],
+          "italic": false
+        },
+        {
+          "text": ".",
+          "ids": [
+            13
+          ],
+          "italic": false
+        }
+      ]
+    },
+    {
+      "text": "I build AI that does the boring work.",
+      "tokens": [
+        {
+          "text": "I",
+          "ids": [
+            40
+          ],
+          "italic": false
+        },
+        {
+          "text": " build",
+          "ids": [
+            3024
+          ],
+          "italic": false
+        },
+        {
+          "text": " AI",
+          "ids": [
+            20837
+          ],
+          "italic": false
+        },
+        {
+          "text": " that",
+          "ids": [
+            484
+          ],
+          "italic": false
+        },
+        {
+          "text": " does",
+          "ids": [
+            2226
+          ],
+          "italic": false
+        },
+        {
+          "text": " the",
+          "ids": [
+            290
+          ],
+          "italic": false
+        },
+        {
+          "text": " boring",
+          "ids": [
+            39417
+          ],
+          "italic": true
+        },
+        {
+          "text": " work",
+          "ids": [
+            1101
+          ],
+          "italic": false
+        },
+        {
+          "text": ".",
+          "ids": [
+            13
+          ],
+          "italic": false
+        }
+      ]
+    },
+    {
+      "text": "Agents that read the PDFs, so your team doesn't.",
+      "tokens": [
+        {
+          "text": "Agents",
+          "ids": [
+            112240
+          ],
+          "italic": false
+        },
+        {
+          "text": " that",
+          "ids": [
+            484
+          ],
+          "italic": false
+        },
+        {
+          "text": " read",
+          "ids": [
+            1729
+          ],
+          "italic": false
+        },
+        {
+          "text": " the",
+          "ids": [
+            290
+          ],
+          "italic": false
+        },
+        {
+          "text": " PDFs",
+          "ids": [
+            150371
+          ],
+          "italic": true
+        },
+        {
+          "text": ",",
+          "ids": [
+            11
+          ],
+          "italic": false
+        },
+        {
+          "text": " so",
+          "ids": [
+            813
+          ],
+          "italic": false
+        },
+        {
+          "text": " your",
+          "ids": [
+            634
+          ],
+          "italic": false
+        },
+        {
+          "text": " team",
+          "ids": [
+            3214
+          ],
+          "italic": false
+        },
+        {
+          "text": " doesn't",
+          "ids": [
+            8740
+          ],
+          "italic": false
+        },
+        {
+          "text": ".",
+          "ids": [
+            13
+          ],
+          "italic": false
+        }
+      ]
+    },
+    {
+      "text": "I turn coffee into agents that run your Mondays.",
+      "tokens": [
+        {
+          "text": "I",
+          "ids": [
+            40
+          ],
+          "italic": false
+        },
+        {
+          "text": " turn",
+          "ids": [
+            3716
+          ],
+          "italic": false
+        },
+        {
+          "text": " coffee",
+          "ids": [
+            12525
+          ],
+          "italic": true
+        },
+        {
+          "text": " into",
+          "ids": [
+            1511
+          ],
+          "italic": false
+        },
+        {
+          "text": " agents",
+          "ids": [
+            19297
+          ],
+          "italic": false
+        },
+        {
+          "text": " that",
+          "ids": [
+            484
+          ],
+          "italic": false
+        },
+        {
+          "text": " run",
+          "ids": [
+            2461
+          ],
+          "italic": false
+        },
+        {
+          "text": " your",
+          "ids": [
+            634
+          ],
+          "italic": false
+        },
+        {
+          "text": " Mondays",
+          "ids": [
+            133981
+          ],
+          "italic": false
+        },
+        {
+          "text": ".",
+          "ids": [
+            13
+          ],
+          "italic": false
+        }
+      ]
+    }
+  ]
+}
