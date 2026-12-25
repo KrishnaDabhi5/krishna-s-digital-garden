@@ -12,7 +12,7 @@ export const AREA_LABELS: Record<Area, string> = {
   "llm-apps": "LLM apps",
 };
 
-const KIND_LABELS: Record<Kind, string> = {
+export const KIND_LABELS: Record<Kind, string> = {
   client: "Client work",
   sparkbeta: "Sparkbeta Tech",
   personal: "College & personal",

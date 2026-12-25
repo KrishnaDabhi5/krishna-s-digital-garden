@@ -49,3 +49,8 @@ it('fades a newly opened page in, but not the first one', async () => {
   await openWork();
   expect(container.querySelector('.page-enter')).not.toBeNull();
 });
+it('keeps the scroll position when only the query string changes', async () => {
+  at('/work');
+  await userEvent.click(within(screen.getByRole('group', { name: 'Filter by area' })).getByRole('button', { name: 'Automation' }));
+  expect(scrollTo).not.toHaveBeenCalled();
+});

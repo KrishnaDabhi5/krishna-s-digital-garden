@@ -594,6 +594,23 @@ html:not(.dark) .theme-icon-sun {
     padding: 22px 0;
     border-bottom: 1px solid var(--line);
   }
+  .work-filters {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .filter-chips__clear {
+    border-style: dashed !important;
+  }
+  .project-groups > .mono-label {
+    margin-top: 18px;
+  }
+  .work-item__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
   .work-item__title {
     font-size: 1.45rem;
     font-weight: 500;
