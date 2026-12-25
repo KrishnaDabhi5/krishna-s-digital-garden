@@ -1578,7 +1578,7 @@ html:not(.dark) .theme-icon-sun {
     object-fit: cover;
   }
   .dark .portrait__frame img {
-    filter: saturate(1.05) contrast(1.04);
+    filter: grayscale(1) contrast(1.06);
   }
   .scan {
     position: absolute;
