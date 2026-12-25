@@ -1,5 +1,5 @@
 import { it, expect } from 'vitest';
-import { buildSitemap, buildRobots, buildLlmsTxt, buildRss } from './feeds';
+import { buildSitemap, buildRobots, buildLlmsTxt, buildRss, buildSpaHead } from './feeds';
 import { getLocalPosts } from '@/content/posts';
 
 it('lists absolute URLs in the sitemap', () => {
@@ -22,4 +22,11 @@ it('publishes every local post in RSS, escaped', () => {
   expect(rss.match(/<item>/g)).toHaveLength(getLocalPosts().length);
   expect(rss).toContain('<link>https://krishnadabhi.vercel.app/writing/');
   expect(rss).not.toMatch(/&(?!amp;|lt;|gt;|quot;|apos;|#)/);
+});
+
+it('gives the old-link fallback page a head that cannot pass for Home', () => {
+  const head = buildSpaHead();
+  expect(head).toContain('<meta name="robots" content="noindex" data-rh="true">');
+  expect(head).toContain('<noscript><meta http-equiv="refresh" content="0; url=/writing"></noscript>');
+  expect(head).not.toMatch(/rel="canonical"|ld\+json|og:url/);
 });

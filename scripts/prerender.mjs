@@ -29,9 +29,8 @@ for (const route of server.getPrerenderRoutes()) {
 const missing = server.render("/__missing__");
 write("404.html", fill(missing.head, missing.html));
 
-// Legacy /posts/:id links land here; the browser renders the redirect.
-const home = server.render("/");
-write("spa.html", fill(`${home.head}<meta name="robots" content="noindex">`, ""));
+// Old /posts/:id links without a 301 in vercel.json land here; the browser renders the redirect.
+write("spa.html", fill(server.buildSpaHead(), ""));
 
 // Crawler files. lastmod is the build date.
 const today = new Date().toISOString().slice(0, 10);

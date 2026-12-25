@@ -2,8 +2,161 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
-    { "source": "/projects", "destination": "/work", "statusCode": 301 },
-    { "source": "/posts", "destination": "/writing", "statusCode": 301 }
+    {
+      "source": "/projects",
+      "destination": "/work",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts",
+      "destination": "/writing",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/ETL Pipeline Best Practices\\: Lessons From Building Real Pipelines",
+      "destination": "/writing/etl-pipeline-best-practices-lessons-from-building-real-pipelines",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/ETL%20Pipeline%20Best%20Practices\\:%20Lessons%20From%20Building%20Real%20Pipelines",
+      "destination": "/writing/etl-pipeline-best-practices-lessons-from-building-real-pipelines",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/ETL%20Pipeline%20Best%20Practices%3A%20Lessons%20From%20Building%20Real%20Pipelines",
+      "destination": "/writing/etl-pipeline-best-practices-lessons-from-building-real-pipelines",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/My Freelance Journey\\: What Three Years of Working With International Clients Taught Me",
+      "destination": "/writing/my-freelance-journey-what-three-years-of-working-with-international-clients-taught-me",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/My%20Freelance%20Journey\\:%20What%20Three%20Years%20of%20Working%20With%20International%20Clients%20Taught%20Me",
+      "destination": "/writing/my-freelance-journey-what-three-years-of-working-with-international-clients-taught-me",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/My%20Freelance%20Journey%3A%20What%20Three%20Years%20of%20Working%20With%20International%20Clients%20Taught%20Me",
+      "destination": "/writing/my-freelance-journey-what-three-years-of-working-with-international-clients-taught-me",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/Python for Data Engineers\\: The Only Guide You Actually Need",
+      "destination": "/writing/python-for-data-engineers-the-only-guide-you-actually-need",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/Python%20for%20Data%20Engineers\\:%20The%20Only%20Guide%20You%20Actually%20Need",
+      "destination": "/writing/python-for-data-engineers-the-only-guide-you-actually-need",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/Python%20for%20Data%20Engineers%3A%20The%20Only%20Guide%20You%20Actually%20Need",
+      "destination": "/writing/python-for-data-engineers-the-only-guide-you-actually-need",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/Power BI in 2026\\: Why It Is Still the Best Tool for Business Dashboards",
+      "destination": "/writing/power-bi-in-2026-why-it-is-still-the-best-tool-for-business-dashboards",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/Power%20BI%20in%202026\\:%20Why%20It%20Is%20Still%20the%20Best%20Tool%20for%20Business%20Dashboards",
+      "destination": "/writing/power-bi-in-2026-why-it-is-still-the-best-tool-for-business-dashboards",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/Power%20BI%20in%202026%3A%20Why%20It%20Is%20Still%20the%20Best%20Tool%20for%20Business%20Dashboards",
+      "destination": "/writing/power-bi-in-2026-why-it-is-still-the-best-tool-for-business-dashboards",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/Data Engineering in 2026\\: What Nobody Told Me When I Started",
+      "destination": "/writing/data-engineering-in-2026-what-nobody-told-me-when-i-started",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/Data%20Engineering%20in%202026\\:%20What%20Nobody%20Told%20Me%20When%20I%20Started",
+      "destination": "/writing/data-engineering-in-2026-what-nobody-told-me-when-i-started",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/Data%20Engineering%20in%202026%3A%20What%20Nobody%20Told%20Me%20When%20I%20Started",
+      "destination": "/writing/data-engineering-in-2026-what-nobody-told-me-when-i-started",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/medium-a531a0a766ac",
+      "destination": "https://medium.com/@krishnadabhi59/deep-learning-architectures-explained-cnn-rnn-transformers-a531a0a766ac",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/Building ML Models from Scratch",
+      "destination": "/writing/building-ml-models-from-scratch",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/Building%20ML%20Models%20from%20Scratch",
+      "destination": "/writing/building-ml-models-from-scratch",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/YOLOv8 Model Review\\: A Simple and Practical Overview",
+      "destination": "/writing/yolov8-model-review-a-simple-and-practical-overview",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/YOLOv8%20Model%20Review\\:%20A%20Simple%20and%20Practical%20Overview",
+      "destination": "/writing/yolov8-model-review-a-simple-and-practical-overview",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/YOLOv8%20Model%20Review%3A%20A%20Simple%20and%20Practical%20Overview",
+      "destination": "/writing/yolov8-model-review-a-simple-and-practical-overview",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/medium-da66f2ceb24c",
+      "destination": "https://medium.com/@krishnadabhi59/top-10-ai-tools-every-beginner-should-use-with-real-use-cases-da66f2ceb24c",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/medium-2348217d381d",
+      "destination": "https://medium.com/@krishnadabhi59/the-inner-workings-of-python-what-really-happens-when-you-run-your-code-2348217d381d",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/AI in Real Life\\: How Artificial Intelligence Is Solving Everyday Problems",
+      "destination": "/writing/ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/AI%20in%20Real%20Life\\:%20How%20Artificial%20Intelligence%20Is%20Solving%20Everyday%20Problems",
+      "destination": "/writing/ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/AI%20in%20Real%20Life%3A%20How%20Artificial%20Intelligence%20Is%20Solving%20Everyday%20Problems",
+      "destination": "/writing/ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/medium-fa7392dc0dcd",
+      "destination": "https://medium.com/@krishnadabhi59/how-i-stopped-drowning-in-little-tasks-thanks-to-viasocket-fa7392dc0dcd",
+      "statusCode": 301
+    },
+    {
+      "source": "/posts/medium-a544419b36f9",
+      "destination": "https://medium.com/@krishnadabhi59/lets-talk-about-nlp-a544419b36f9",
+      "statusCode": 301
+    }
   ],
-  "rewrites": [{ "source": "/posts/:path*", "destination": "/spa.html" }]
+  "rewrites": [
+    {
+      "source": "/posts/:path*",
+      "destination": "/spa.html"
+    }
+  ]
 }

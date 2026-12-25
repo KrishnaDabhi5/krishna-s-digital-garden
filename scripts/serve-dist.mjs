@@ -7,7 +7,17 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const port = Number(process.env.PORT) || 4173;
-const REDIRECTS = { "/projects": "/work", "/posts": "/writing" };
+// The literal redirects in vercel.json, keyed by the path they match.
+const REDIRECTS = Object.fromEntries(
+  JSON.parse(fs.readFileSync(path.join(root, "vercel.json"), "utf8")).redirects.map((r) => [r.source.replace(/\\(.)/g, "$1"), r.destination]),
+);
+const decode = (value) => {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+};
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
   ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".avif": "image/avif", ".webp": "image/webp",
@@ -23,10 +33,12 @@ const send = (res, status, file) => {
 
 http
   .createServer((req, res) => {
-    let pathname = decodeURIComponent(new URL(req.url ?? "/", "http://localhost").pathname);
-    if (pathname.length > 1 && pathname.endsWith("/")) pathname = pathname.slice(0, -1);
-    if (REDIRECTS[pathname]) {
-      res.writeHead(301, { Location: REDIRECTS[pathname] });
+    let raw = new URL(req.url ?? "/", "http://localhost").pathname;
+    if (raw.length > 1 && raw.endsWith("/")) raw = raw.slice(0, -1);
+    const pathname = decode(raw);
+    const location = REDIRECTS[raw] ?? REDIRECTS[pathname];
+    if (location) {
+      res.writeHead(301, { Location: location });
       return res.end();
     }
     if (pathname.startsWith("/posts/")) return send(res, 200, path.join(dist, "spa.html"));

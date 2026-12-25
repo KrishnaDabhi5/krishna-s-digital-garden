@@ -81,3 +81,16 @@ export function buildRss(): string {
     "",
   ].join("\n");
 }
+
+/**
+ * Head for spa.html, the fallback for old /posts/:id links Vercel has no 301 for. It must not pass
+ * for Home: no canonical, no share tags. The noindex carries data-rh so Helmet removes it once the
+ * browser has redirected to the post; without JavaScript the visitor is sent to the Writing page.
+ */
+export function buildSpaHead(): string {
+  return [
+    `<title>${site.name}</title>`,
+    `<meta name="robots" content="noindex" data-rh="true">`,
+    `<noscript><meta http-equiv="refresh" content="0; url=/writing"></noscript>`,
+  ].join("");
+}
