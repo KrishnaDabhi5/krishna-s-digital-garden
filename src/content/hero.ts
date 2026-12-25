@@ -7,6 +7,8 @@
 export type HeroBand = { text: string; italic: string[] };
 export type HeroDoor = { kicker: string; label: string; href: string; primary?: boolean };
 export type Band = 0 | 1 | 2 | 3;
+/** A box on the portrait, in percent of the image's width and height. */
+export type Detection = { label: string; playful: string; conf: number; box: { x: number; y: number; w: number; h: number } };
 
 export const HERO = {
   eyebrow: "Open to remote roles · freelance · contract — Surat, India (IST)",
@@ -23,6 +25,14 @@ export const HERO = {
     { kicker: "Hiring?", label: "See experience & résumé", href: "/about#experience", primary: true },
     { kicker: "Have a project?", label: "Let's scope it together", href: "/contact?intent=project" },
   ] as HeroDoor[],
+  /** Boxes drawn over the portrait (public/images/portrait), measured on its 3:4 framing. Labels turn playful at temperature 1. */
+  detections: [
+    { label: "krishna", playful: "krishna (caffeinated)", conf: 0.99, box: { x: 38, y: 2.5, w: 24, h: 24 } },
+    { label: "gold_chain", playful: "gold_chain (drip)", conf: 0.91, box: { x: 42, y: 28, w: 16, h: 8 } },
+    { label: "laptop", playful: "laptop (47 tabs open)", conf: 0.97, box: { x: 54.5, y: 67.5, w: 34, h: 25.5 } },
+  ] as Detection[],
+  /** Says plainly that the boxes are a drawing in the style of the YOLOv8 project, not a live model run. */
+  caption: "fig. 1 — detection overlay in the style of my YOLOv8 project",
 };
 
 /** Which headline a temperature shows: below 0.3, 0.7 and 1.0 are bands 0, 1 and 2; the rest is band 3. */
