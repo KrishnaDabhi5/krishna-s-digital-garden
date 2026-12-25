@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import headline from "@/content/generated/headline-tokens.json";
 import type { Band } from "@/content/hero";
 
@@ -28,30 +28,34 @@ type Props = { band: Band; temperature: number };
  */
 export function TokenHeadline({ band, temperature }: Props) {
   const { text, tokens } = headline.bands[band];
+  // A word starts at every token with a leading space. Its tokens share one unbreakable group,
+  // because browsers may otherwise break a line between two inline-block tokens ("L / LMs,").
+  const words: { token: (typeof tokens)[number]; i: number }[][] = [];
+  tokens.forEach((token, i) => {
+    if (i === 0 || token.text.startsWith(" ")) words.push([]);
+    words[words.length - 1].push({ token, i });
+  });
   return (
     <h1 className="hero-title" aria-label={text} style={{ "--t": temperature } as CSSProperties}>
-      {tokens.map((token, i) => {
-        const lead = token.text.startsWith(" ");
-        const joinsNext = i < tokens.length - 1 && !tokens[i + 1].text.startsWith(" ");
-        const className = [
-          "tok",
-          `k${(i % 3) + 1}`,
-          token.italic && "italic",
-          !lead && i > 0 && "join-l",
-          joinsNext && "join-r",
-        ]
-          .filter(Boolean)
-          .join(" ");
-        const style = { "--i": i, "--r1": wobble(band, i, "r"), "--r2": wobble(band, i, "y") } as CSSProperties;
-        return (
-          <span key={`${band}:${i}`} className="tok-wrap">
-            {lead ? " " : null}
-            <span className={className} aria-hidden="true" data-ids={token.ids.join(" ")} style={style}>
-              {lead ? token.text.slice(1) : token.text}
-            </span>
+      {words.map((word, w) => (
+        <Fragment key={`${band}:w${w}`}>
+          {w > 0 ? " " : null}
+          <span className="tok-word">
+            {word.map(({ token, i }, j) => {
+              const lead = token.text.startsWith(" ");
+              const className = ["tok", `k${(i % 3) + 1}`, token.italic && "italic", j > 0 && "join-l", j < word.length - 1 && "join-r"]
+                .filter(Boolean)
+                .join(" ");
+              const style = { "--i": i, "--r1": wobble(band, i, "r"), "--r2": wobble(band, i, "y") } as CSSProperties;
+              return (
+                <span key={`${band}:${i}`} className={className} aria-hidden="true" data-ids={token.ids.join(" ")} style={style}>
+                  {lead ? token.text.slice(1) : token.text}
+                </span>
+              );
+            })}
           </span>
-        );
-      })}
+        </Fragment>
+      ))}
       <span key={`caret:${band}`} className="caret" aria-hidden="true" style={{ "--i": tokens.length } as CSSProperties} />
     </h1>
   );

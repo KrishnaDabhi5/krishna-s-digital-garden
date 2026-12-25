@@ -747,6 +747,10 @@ html:not(.dark) .theme-icon-sun {
     letter-spacing: -0.028em;
     counter-reset: tok;
   }
+  .tok-word {
+    display: inline-block;
+    white-space: nowrap;
+  }
   .tok {
     --tk: var(--tk1);
     display: inline-block;
@@ -796,16 +800,15 @@ html:not(.dark) .theme-icon-sun {
     font-style: normal;
     letter-spacing: 0.02em;
     white-space: nowrap;
-    opacity: 0;
     pointer-events: none;
-    transform: translate(-50%, -4px);
-    transition:
-      opacity 0.2s,
-      transform 0.2s;
-  }
-  .tok:hover::after {
-    opacity: 1;
     transform: translate(-50%, -9px);
+    display: none;
+  }
+  @media (hover: hover) {
+    .tok:hover::after {
+      display: block;
+      animation: kd-tag-in 0.2s ease-out;
+    }
   }
   .js .tok {
     animation: kd-tok-in 0.5s calc(var(--i) * 70ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
@@ -1149,6 +1152,13 @@ html:not(.dark) .theme-icon-sun {
   }
   100% {
     box-shadow: 0 0 0 0 rgba(217, 168, 124, 0);
+  }
+}
+
+@keyframes kd-tag-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -4px);
   }
 }
 
