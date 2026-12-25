@@ -2076,6 +2076,110 @@ html:not(.dark) .theme-icon-sun {
   .not-found__ask {
     font: inherit;
   }
+  /* Lab */
+  .demo-card {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 96px;
+  }
+  .demo-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 14px;
+  }
+  .demo-chip {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    color: var(--area-automation);
+  }
+  .demo-chip--replay {
+    color: var(--gold-ui);
+  }
+  .demo-chip--illustration {
+    color: hsl(var(--muted-foreground));
+  }
+  .demo-card__intro {
+    margin-top: 10px;
+    color: hsl(var(--text-secondary));
+  }
+  .lab-tokenizer {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .lab-input {
+    width: 100%;
+    min-height: 88px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: hsl(var(--card));
+    color: hsl(var(--foreground));
+    font-size: 16px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+  .lab-input:focus-visible {
+    outline: 2px solid var(--gold-ui);
+    outline-offset: 1px;
+  }
+  .lab-note,
+  .lab-stats {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px;
+    color: hsl(var(--muted-foreground));
+  }
+  .lab-tokens {
+    line-height: 2.6;
+    overflow-wrap: anywhere;
+  }
+  /* A word's tokens stay together; only a word wider than the box wraps inside itself. */
+  .lab-word {
+    display: inline-flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    vertical-align: top;
+  }
+  .lab-tok {
+    --tk: var(--tk1);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2px 5px 1px;
+    border-radius: 6px;
+    background: rgb(var(--tk) / calc(0.22 * var(--tk-mul)));
+    line-height: 1.25;
+  }
+  .lab-tok.k2 {
+    --tk: var(--tk2);
+  }
+  .lab-tok.k3 {
+    --tk: var(--tk3);
+  }
+  .lab-word > .lab-tok + .lab-tok {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+  .lab-word > .lab-tok:has(+ .lab-tok) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  .lab-tok__text {
+    font-size: 17px;
+    white-space: pre;
+  }
+  .lab-tok__id {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 10px;
+    color: hsl(var(--muted-foreground));
+  }
   .ask-foot {
     margin-top: 16px;
     padding-top: 10px;
