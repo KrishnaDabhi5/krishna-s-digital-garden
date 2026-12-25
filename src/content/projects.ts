@@ -71,27 +71,28 @@ export const projects: Project[] = z
     },
     {
       slug: "thai-real-estate-chatbots",
-      title: "Admin and user chatbots for a Thai real-estate company",
+      title: "Admin and user chatbots for Tajlandia.com",
       kind: "sparkbeta",
-      client: { shown: false, descriptor: "a real-estate company in Thailand" },
+      // Krishna agreed to name the client on 25 Dec 2026.
+      client: { name: "Tajlandia.com", url: "https://tajlandia.com", shown: true, descriptor: "a real-estate company in Thailand" },
       role: SPARKBETA_ROLE,
       period: "2026",
       areas: ["rag-chatbots"],
       tags: ["Chatbots", "Real estate", "FastAPI", "pgvector"],
       summary:
-        "Helped build two AI chatbots for a real-estate company in Thailand: a public chatbot that helps buyers search properties in English, Polish and Thai, and an internal advisor for the company's admins.",
+        "Helped test and build parts of two AI chatbots for Tajlandia.com, a real-estate company in Thailand: a public chatbot that helps buyers search properties in English, Polish and Thai, and an internal advisor for the company's admins.",
       status: "full",
       featured: true,
       order: 2,
       metrics: [],
-      // Source: the project repo's README and tests (Oct 2026). The client is not named: not yet agreed.
+      // Source: the project repo's README and tests (Oct 2026). Krishna's part, in their words: testing and some of the building.
       stack: ["FastAPI (Python)", "PostgreSQL + pgvector", "OpenAI gpt-4o-mini", "Anthropic Claude", "Google Maps, Calendar, Gmail, Drive", "Docker, Railway"],
       links: {},
       body: {
         problem:
           "Buyers needed to search listings by location, bedrooms, price and amenities in their own language, and the company's staff needed one assistant over every listing, its private construction specifications and their documents.",
         built:
-          "As part of the Sparkbeta Tech team, I helped build two chatbots on one FastAPI service with PostgreSQL and pgvector. The public chatbot (OpenAI gpt-4o-mini) searches properties in English, Polish and Thai, shows property cards, gives distances to landmarks and beaches with Google Maps, books viewings and captures leads. The admin advisor (Anthropic Claude) answers over all listings and private specifications, writes reports as PDF, Excel, Word or CSV, searches Google Drive, and drafts Gmail and Calendar actions that need a two-step confirmation.",
+          "As part of the Sparkbeta Tech team, I helped test two chatbots and build some of their parts. They run on one FastAPI service with PostgreSQL and pgvector. The public chatbot (OpenAI gpt-4o-mini) searches properties in English, Polish and Thai, shows property cards, gives distances to landmarks and beaches with Google Maps, books viewings and captures leads. The admin advisor (Anthropic Claude) answers over all listings and private specifications, writes reports as PDF, Excel, Word or CSV, searches Google Drive, and drafts Gmail and Calendar actions that need a two-step confirmation.",
         result:
           "Both chatbots run as one Docker service on Railway. Every admin action is kept in an audit log, and an automated test suite covers reply checks, lead capture, user roles and multi-site setup.",
       },

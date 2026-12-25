@@ -37,7 +37,7 @@ describe('projectMeta', () => {
   it.each([
     ['propertyloop-fund-data-chatbot', "Take-home task in PropertyLoop's hiring process, January 2026"],
     ['strategic-layer-ai-search', "Strategic Layer (Rick Winde's company) · Freelance, in a small team · Dec 2026"],
-    ['thai-real-estate-chatbots', 'A real-estate company in Thailand · Artificial Intelligence Engineer, Sparkbeta Tech · 2026'],
+    ['thai-real-estate-chatbots', 'Tajlandia.com (a real-estate company in Thailand) · Artificial Intelligence Engineer, Sparkbeta Tech · 2026'],
     ['traffic-sign-detection', ''],
   ])('describes %s', (slug, line) => expect(projectMeta(getProject(slug)!)).toBe(line));
 });

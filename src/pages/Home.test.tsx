@@ -21,7 +21,7 @@ it('shows the featured projects in order, linked to their page or their place in
   const cards = within(section('Selected work')).getAllByRole('article');
   expect(cards.map((c) => within(c).getByRole('heading').textContent)).toEqual([
     'SEO, AEO & GEO for Strategic Layer',
-    'Admin and user chatbots for a Thai real-estate company',
+    'Admin and user chatbots for Tajlandia.com',
     'Fund-data chatbot for PropertyLoop',
     'Traffic-sign detection with YOLOv8',
   ]);

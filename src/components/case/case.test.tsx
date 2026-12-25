@@ -73,9 +73,10 @@ it('tells the Strategic Layer and Thai chatbot stories as full case studies', ()
   expect(sl).toContain('small team');
   const thai = renderToHtml('/work/thai-real-estate-chatbots').html;
   expect(thai).toContain('English, Polish and Thai');
-  expect(thai).toContain('helped build');
+  expect(thai).toContain('helped test');
 });
-it('never names the Thai client, which has not agreed to be shown', () => {
-  expect(JSON.stringify(getProject('thai-real-estate-chatbots'))).not.toMatch(/tajlandia/i);
-  expect(renderToHtml('/work/thai-real-estate-chatbots').html).not.toMatch(/tajlandia/i);
+it('names Tajlandia.com, as Krishna agreed, and links its site', () => {
+  const p = getProject('thai-real-estate-chatbots')!;
+  expect(p.client).toMatchObject({ name: 'Tajlandia.com', url: 'https://tajlandia.com', shown: true });
+  expect(renderToHtml('/work/thai-real-estate-chatbots').html).toContain('Tajlandia.com');
 });
