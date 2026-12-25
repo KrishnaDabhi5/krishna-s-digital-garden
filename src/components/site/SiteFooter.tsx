@@ -17,7 +17,7 @@ export function SiteFooter() {
           <li>
             <a href={`mailto:${site.email}`}>{site.email}</a>
           </li>
-          {site.socials.map((social) => (
+          {site.socials.filter((social) => social.label !== "Instagram").map((social) => (
             <li key={social.label}>
               <a href={social.href} target="_blank" rel="me noopener noreferrer">
                 {social.label}
