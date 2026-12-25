@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { DEFAULTS, type Engine } from "@/ask/engine";
 import { loadEngine } from "@/ask/loadEngine";
 import { NotInNotes, TypedAnswer } from "@/components/ask/AnswerView";
-import { DEFAULT_SUGGESTIONS } from "@/components/ask/AskProvider";
+import { DEFAULT_SUGGESTIONS } from "@/components/ask/context";
 
 const DEFAULT_QUESTION = "Tell me about the RAG chatbots";
 

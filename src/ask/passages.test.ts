@@ -44,3 +44,5 @@ it('ends each list item of a post as its own sentence', () => {
   const p = buildPassages().find((x) => x.id === 'post:yolov8-model-review-a-simple-and-practical-overview:why-yolov8-is-popular')!;
   expect(p.text).toContain('High accuracy. Real-time performance.');
 });
+it('labels an FAQ passage with its question', () =>
+  FAQ.forEach((f) => expect(buildPassages().find((p) => p.id === `faq:${f.id}`)!.source).toBe(`FAQ · ${f.q}`)));

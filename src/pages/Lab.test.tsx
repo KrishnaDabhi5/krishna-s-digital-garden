@@ -93,3 +93,10 @@ it('checks this page only after the button is pressed', () => {
   expect((within(card).getByRole('textbox', { name: 'Page HTML' }) as HTMLTextAreaElement).value).toMatch(/^<html/);
   expect(within(card).getByRole('list', { name: 'Checks' })).toBeInTheDocument();
 });
+it('passes its own page check when prerendered', async () => {
+  const { checkPage } = await import('@/lab/pageCheck');
+  const { html, head } = renderToHtml('/lab');
+  const checks = checkPage(`<!doctype html><html lang="en"><head>${head}</head><body><div id="root">${html}</div></body></html>`);
+  expect(checks.filter((c) => c.status === 'fail').map((c) => `${c.id}: ${c.detail}`)).toEqual([]);
+  expect(checks.find((c) => c.id === 'json-ld')!.detail).toContain('WebApplication');
+});

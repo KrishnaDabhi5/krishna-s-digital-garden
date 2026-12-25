@@ -54,6 +54,7 @@ it('handles 1 MB of HTML quickly', () => {
   expect(() => checkPage(big)).not.toThrow();
   // Time the checks, not jsdom's parser (a browser parses 1 MB in a few milliseconds).
   const doc = new DOMParser().parseFromString(big, 'text/html');
+  checkPage(big, () => doc); // warm up: the first pass pays for JIT compilation
   const t = performance.now();
   expect(checkPage(big, () => doc).find((c) => c.id === 'content')!.detail).toBe('160000 words.');
   expect(performance.now() - t).toBeLessThan(1000);

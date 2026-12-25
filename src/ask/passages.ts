@@ -58,7 +58,7 @@ export function buildPassages(): Passage[] {
     out.push({
       id: `faq:${f.id}`,
       kind: "faq",
-      source: f.a[0].source.label,
+      source: `FAQ · ${f.q}`,
       href: f.a[0].source.href,
       text: [f.q, ...f.also, ...f.a.map((s) => s.text)].map(sentence).join(" "),
       sentences: f.a,

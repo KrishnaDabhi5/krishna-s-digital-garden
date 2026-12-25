@@ -65,6 +65,9 @@ const pages = [
   "/writing",
   "/writing/etl-pipeline-best-practices-lessons-from-building-real-pipelines",
   "/work/trafic-sign",
+  "/lab",
+  "/work/strategic-layer-ai-search",
+  "/work/thai-real-estate-chatbots",
 ];
 const NOT_FOUND = "/work/trafic-sign";
 const widths = [...Array.from({ length: 17 }, (_, i) => 320 + i * 10), 600, 610, 620, 640, 667, 700, 740, 768, 800, 981, 1024, 1280, 1440, 1920];
@@ -147,6 +150,54 @@ for (const width of [360, 800]) {
     return document.querySelector('[role=dialog]') ? 'menu did not close' : 'ok';
   })()`);
   if (r !== "ok") problems.push({ kind: "menu", width, result: r });
+}
+
+// 3b. Ask Krishna opens with Ctrl+K, answers inside the screen, and Esc closes it.
+for (const width of [360, 1280]) {
+  await open("/", width);
+  const r = await evaluate(`(async () => {
+    const wait = (ms) => new Promise((res) => setTimeout(res, ms));
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
+    await wait(600);
+    const panel = document.querySelector('.ask-panel');
+    if (!panel) return 'palette did not open';
+    const ask = [...panel.querySelectorAll('.ask-suggest__btn')].find((b) => b.textContent === 'Tell me about the RAG chatbots');
+    if (!ask) return 'no suggestion button';
+    ask.click();
+    await wait(2500);
+    if (!panel.querySelector('[aria-label="Answer"] .ask-cite')) return 'no cited answer';
+    const box = panel.getBoundingClientRect();
+    if (box.left < 0 || box.right > innerWidth) return 'palette wider than the screen: ' + Math.round(box.left) + '..' + Math.round(box.right);
+    if (panel.scrollWidth > panel.clientWidth + 1) return 'palette scrolls sideways: ' + panel.scrollWidth + ' > ' + panel.clientWidth;
+    if (document.documentElement.scrollWidth > innerWidth) return 'page scrolls sideways with the palette open';
+    document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await wait(500);
+    return document.querySelector('.ask-panel') ? 'Esc did not close the palette' : 'ok';
+  })()`);
+  if (r !== "ok") problems.push({ kind: "ask", width, result: r });
+}
+
+// 3c. The Lab's demos stay inside the screen with long input and a full set of results.
+for (const width of [320, 390, 1280]) {
+  await open("/lab", width);
+  const r = await evaluate(`(async () => {
+    const wait = (ms) => new Promise((res) => setTimeout(res, ms));
+    const set = (el, v) => { Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
+    await wait(1500);
+    const tok = document.getElementById('tok-input');
+    if (!tok) return 'no tokenizer';
+    set(tok, 'Supercalifragilisticexpialidocious'.repeat(40) + ' 👋 નમસ્તે ไทย');
+    await wait(800);
+    if (!document.querySelector('.lab-tok')) return 'tokenizer shows no tokens';
+    const self = [...document.querySelectorAll('button')].find((b) => b.textContent === "Use this page's HTML");
+    if (!self) return 'no page-check button';
+    self.click();
+    await wait(400);
+    if (document.querySelectorAll('.pc').length !== 12) return 'page check did not list 12 checks';
+    if (document.documentElement.scrollWidth > innerWidth) return 'Lab scrolls sideways: ' + document.documentElement.scrollWidth + ' > ' + innerWidth;
+    return 'ok';
+  })()`);
+  if (r !== "ok") problems.push({ kind: "lab", width, result: r });
 }
 
 // 4. A link to a #section lands with the section's title below the sticky header,

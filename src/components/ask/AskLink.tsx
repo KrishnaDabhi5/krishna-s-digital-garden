@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { useAsk } from "./AskProvider";
+import { useAsk } from "./context";
 
 /** A button that opens Ask Krishna, with its own suggested questions if given. */
 export function AskLink({ suggestions, children, className = "ask-cta" }: { suggestions?: string[]; children: ReactNode; className?: string }) {

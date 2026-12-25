@@ -5,7 +5,7 @@ import { X } from "lucide-react";
 import type { Answer, Engine } from "@/ask/engine";
 import { loadEngine } from "@/ask/loadEngine";
 import { NotInNotes, TypedAnswer } from "./AnswerView";
-import { useAskState } from "./AskProvider";
+import { useAskState } from "./context";
 
 const FOOTER = "Runs in your browser. Nothing you type leaves this page.";
 

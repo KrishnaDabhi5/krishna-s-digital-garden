@@ -1,27 +1,5 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
-
-export const DEFAULT_SUGGESTIONS = [
-  "What do you build?",
-  "Are you open to remote work?",
-  "Tell me about the RAG chatbots",
-  "How do I hire you?",
-];
-
-export type AskOptions = { suggestions?: string[]; query?: string };
-
-type AskState = {
-  isOpen: boolean;
-  /** Bumped on every open, so the palette starts fresh each time. */
-  session: number;
-  suggestions: string[];
-  query: string;
-  open(opts?: AskOptions): void;
-  setOpen(open: boolean): void;
-  /** What had focus when the palette opened; focus goes back there when it closes. */
-  returnFocus: MutableRefObject<HTMLElement | null>;
-};
-
-const AskContext = createContext<AskState | null>(null);
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { AskContext, DEFAULT_SUGGESTIONS, type AskOptions } from "./context";
 
 /** Holds whether Ask Krishna is open and listens for Ctrl+K / ⌘K anywhere on the site. */
 export function AskProvider({ children }: { children: ReactNode }) {
@@ -53,17 +31,3 @@ export function AskProvider({ children }: { children: ReactNode }) {
   const value = useMemo(() => ({ isOpen, session, suggestions, query, open, setOpen: setIsOpen, returnFocus }), [isOpen, session, suggestions, query, open]);
   return <AskContext.Provider value={value}>{children}</AskContext.Provider>;
 }
-
-function useAskState(): AskState {
-  const ctx = useContext(AskContext);
-  if (!ctx) throw new Error("Ask Krishna is used outside AskProvider");
-  return ctx;
-}
-
-/** Open Ask Krishna, optionally with its own suggested questions or a question to ask at once. */
-export function useAsk(): { open(opts?: AskOptions): void } {
-  const { open } = useAskState();
-  return useMemo(() => ({ open }), [open]);
-}
-
-export { useAskState };

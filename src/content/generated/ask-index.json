@@ -4,7 +4,7 @@
     {
       "id": "faq:who-are-you",
       "kind": "faq",
-      "source": "About",
+      "source": "FAQ · Who are you?",
       "href": "/about",
       "text": "Who are you? Who is Krishna Dabhi? Introduce yourself. What do you do? What do you build? I'm an AI engineer in Surat, India. I build LLM-powered apps, RAG chatbots, AI agents and workflow automation.",
       "sentences": [
@@ -34,7 +34,7 @@
     {
       "id": "faq:open-to-work",
       "kind": "faq",
-      "source": "Contact",
+      "source": "FAQ · Are you open to work?",
       "href": "/contact",
       "text": "Are you open to work? Are you open to remote work? Are you available for hire? Do you take freelance or contract work? remote job opportunities. Where are you based? location and time zone. I'm open to remote full-time roles, freelance projects and contract work. I'm based in Surat, India, on IST (UTC+5:30).",
       "sentences": [
@@ -66,7 +66,7 @@
     {
       "id": "faq:rag-experience",
       "kind": "faq",
-      "source": "About · Experience",
+      "source": "FAQ · Have you built RAG chatbots?",
       "href": "/about#experience",
       "text": "Have you built RAG chatbots? Tell me about the RAG chatbots. RAG experience. chatbot projects. retrieval-augmented generation. As a freelancer I developed RAG-based chatbots using client knowledge bases, reducing customer support workload by up to 60%. At Sparkbeta Tech I helped test and build parts of two AI chatbots for Tajlandia.com, a real-estate company in Thailand. For PropertyLoop's hiring process I built a chatbot that answers questions about fund holdings and trades, and says \"Sorry, cannot find the answer\" instead of guessing.",
       "sentences": [
@@ -103,7 +103,7 @@
     {
       "id": "faq:automation-experience",
       "kind": "faq",
-      "source": "About · Experience",
+      "source": "FAQ · What automation have you built?",
       "href": "/about#experience",
       "text": "What automation have you built? workflow automation experience. n8n. Zapier. do you automate workflows. As a freelancer I automated SaaS and e-commerce workflows with n8n, Zapier and Python, saving clients 20-40 hours of manual work per week. At Sparkbeta Tech I built blog, lead-generation and outreach automations. My job-hunt automation in n8n filters jobs by skills and location and sends updates via Telegram.",
       "sentences": [
@@ -140,7 +140,7 @@
     {
       "id": "faq:search-visibility",
       "kind": "faq",
-      "source": "What I do · AI search visibility",
+      "source": "FAQ · Do you do SEO, AEO and GEO?",
       "href": "/work?area=search-visibility",
       "text": "Do you do SEO, AEO and GEO? search engine optimisation. AI search visibility. answer engine optimization. generative engine optimization. Yes: SEO, AEO and GEO, so search engines and AI answer engines can find and quote you. For Strategic Layer, Rick Winde's technology consultancy, I worked in a small team on a new site built so search engines and AI answer engines can read and cite it.",
       "sentences": [
@@ -170,7 +170,7 @@
     {
       "id": "faq:sparkbeta",
       "kind": "faq",
-      "source": "About · Experience",
+      "source": "FAQ · What did you do at Sparkbeta Tech?",
       "href": "/about#experience",
       "text": "What did you do at Sparkbeta Tech? Sparkbeta. your job. work experience. I spent 2026 as an Artificial Intelligence Engineer at Sparkbeta Tech in Surat. I developed and deployed AI/ML pipelines, LLM-powered applications and RAG solutions. I also integrated an AI face-swap model into a Flutter app.",
       "sentences": [
@@ -206,7 +206,7 @@
     {
       "id": "faq:education",
       "kind": "faq",
-      "source": "About · Experience",
+      "source": "FAQ · What is your education?",
       "href": "/about#experience",
       "text": "What is your education? degree. college. CGPA. university. where did you study. I studied a B.Tech in Artificial Intelligence & Data Science at SCET, Surat, from 2022 to 2026, with a CGPA of 9.03/10.",
       "sentences": [
@@ -230,7 +230,7 @@
     {
       "id": "faq:stack",
       "kind": "faq",
-      "source": "About · Skills",
+      "source": "FAQ · What is your tech stack?",
       "href": "/about#skills-title",
       "text": "What is your tech stack? skills. tools. which technologies do you use. languages and frameworks. For AI I work with LLMs (OpenAI, Claude, Gemini), RAG, LangChain, Hugging Face, vector databases, PyTorch and scikit-learn. For data: Python, SQL, Apache Airflow, dbt, PostgreSQL and BigQuery. For building and automating: FastAPI, Docker, n8n, Zapier, Power BI and Streamlit.",
       "sentences": [
@@ -267,7 +267,7 @@
     {
       "id": "faq:propertyloop",
       "kind": "faq",
-      "source": "Fund-data chatbot for PropertyLoop",
+      "source": "FAQ · What did you build for PropertyLoop?",
       "href": "/work/propertyloop-fund-data-chatbot",
       "text": "What did you build for PropertyLoop? PropertyLoop. take-home task. fund data chatbot. It was a take-home task in PropertyLoop's hiring process, in January 2026. I built a rule-based engine (pandas plus pattern matching) that classifies each question into one of 20+ types and computes the answer from the data. It returned \"Sorry, cannot find the answer\" for anything outside the data, and I delivered it within 24 hours.",
       "sentences": [
@@ -303,7 +303,7 @@
     {
       "id": "faq:how-to-contact",
       "kind": "faq",
-      "source": "Contact",
+      "source": "FAQ · How do I hire you?",
       "href": "/contact",
       "text": "How do I hire you? How can I contact you? get in touch. email you. book a call. Use the contact form: pick a full-time role, a contract or a freelance project, and it asks the right questions. I reply within two working days.",
       "sentences": [

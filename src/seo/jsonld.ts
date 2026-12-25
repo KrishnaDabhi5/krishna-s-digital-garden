@@ -43,6 +43,27 @@ export function websiteJsonLd() {
   };
 }
 
+/** The Lab: a page of three small web apps that run in the browser. */
+export function labJsonLd(demos: { id: string; name: string; description: string }[]) {
+  return {
+    "@context": CONTEXT,
+    "@type": "CollectionPage",
+    url: `${site.url}/lab`,
+    name: `Lab · ${site.name}`,
+    author: personRef(),
+    hasPart: demos.map((d) => ({
+      "@type": "WebApplication",
+      name: d.name,
+      description: d.description,
+      url: `${site.url}/lab#${d.id}`,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Any (runs in the browser)",
+      isAccessibleForFree: true,
+      author: personRef(),
+    })),
+  };
+}
+
 export function profilePageJsonLd() {
   return {
     "@context": CONTEXT,
