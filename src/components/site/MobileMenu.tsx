@@ -14,7 +14,7 @@ export function MobileMenu() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <button type="button" className="icon-btn md:hidden" aria-label="Open menu">
+        <button type="button" className="icon-btn menu-trigger" aria-label="Open menu">
           <Menu className="h-4 w-4" aria-hidden="true" />
         </button>
       </SheetTrigger>
