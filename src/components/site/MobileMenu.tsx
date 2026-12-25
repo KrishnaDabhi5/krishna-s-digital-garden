@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { NAV_ITEMS } from "./nav";
+import { SiteNavLink } from "./SiteNavLink";
 
 /** Below md: a full-screen sheet with big serif links. */
 export function MobileMenu() {
@@ -21,13 +22,13 @@ export function MobileMenu() {
       <SheetContent side="right" className="mobile-menu w-full max-w-none sm:max-w-none" aria-describedby={undefined}>
         <SheetTitle className="mono-label">Menu</SheetTitle>
         <nav aria-label="Mobile" className="mobile-menu__links">
-          <NavLink to="/" end onClick={() => setOpen(false)}>
+          <SiteNavLink to="/" end onClick={() => setOpen(false)}>
             Home
-          </NavLink>
+          </SiteNavLink>
           {NAV_ITEMS.map((item) => (
-            <NavLink key={item.to} to={item.to} onClick={() => setOpen(false)}>
+            <SiteNavLink key={item.to} to={item.to} onClick={() => setOpen(false)}>
               {item.label}
-            </NavLink>
+            </SiteNavLink>
           ))}
         </nav>
       </SheetContent>

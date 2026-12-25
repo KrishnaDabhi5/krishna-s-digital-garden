@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { profile } from "@/content/profile";
 import { MobileMenu } from "./MobileMenu";
 import { NAV_ITEMS } from "./nav";
+import { SiteNavLink } from "./SiteNavLink";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function SiteHeader() {
@@ -26,9 +27,9 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Main" className="site-nav">
           {NAV_ITEMS.map((item) => (
-            <NavLink key={item.to} to={item.to}>
+            <SiteNavLink key={item.to} to={item.to}>
               {item.label}
-            </NavLink>
+            </SiteNavLink>
           ))}
         </nav>
         <div className="site-header__right">

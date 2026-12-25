@@ -606,6 +606,33 @@ html:not(.dark) .theme-icon-sun {
     padding: 22px 0;
     border-bottom: 1px solid var(--line);
   }
+  /* 404 */
+  .struck-tokens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0 28px;
+  }
+  .struck-token {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    padding: 3px 10px;
+    border: 1px dashed var(--line);
+    border-radius: 6px;
+    font: 500 14px/1.5 "IBM Plex Mono", ui-monospace, monospace;
+    text-decoration: line-through;
+    text-decoration-color: hsl(var(--destructive));
+    text-decoration-thickness: 2px;
+    color: hsl(var(--muted-foreground));
+    animation: kd-strike-in 0.35s calc(var(--i, 0) * 90ms) both;
+  }
+  .did-you-mean {
+    margin-bottom: 28px;
+  }
+  .did-you-mean li {
+    margin-top: 8px;
+  }
   /* Contact */
   .copy-email {
     display: flex;
@@ -1810,6 +1837,12 @@ html:not(.dark) .theme-icon-sun {
   }
 }
 
+@keyframes kd-strike-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
 @keyframes kd-tag-in {
   from {
     opacity: 0;
@@ -1975,6 +2008,7 @@ html:not(.dark) .theme-icon-sun {
   .js .stw,
   .js .stream-title__caret,
   .js .page-enter,
+  .struck-token,
   .scan.run {
     animation: none;
   }
