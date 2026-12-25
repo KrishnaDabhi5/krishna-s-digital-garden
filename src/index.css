@@ -1308,10 +1308,6 @@ html:not(.dark) .theme-icon-sun {
     margin: 0 auto;
     padding: 36px 56px 44px;
   }
-  .site-footer__signoff {
-    font-size: 1.6rem;
-    font-style: italic;
-  }
   .site-footer__links {
     display: flex;
     flex-wrap: wrap;
@@ -2616,9 +2612,6 @@ html:not(.dark) .theme-icon-sun {
   .dark .page-title em {
     background: #a8abfb;
     color: #0e0f12;
-  }
-  .site-footer__signoff {
-    font-family: var(--font-display);
   }
   .brand {
     align-items: center;

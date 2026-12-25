@@ -5,7 +5,6 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="site-footer__inner">
-        <p className="site-footer__signoff">Baibai ✌️</p>
         <ul className="site-footer__links">
           <li>
             <a href={site.auditUrl} target="_blank" rel="noopener noreferrer">
