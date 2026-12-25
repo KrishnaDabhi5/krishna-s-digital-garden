@@ -1,0 +1,37 @@
+{
+  "encoding": "o200k_base",
+  "posts": {
+    "ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems": {
+      "tokens": 419,
+      "words": 318
+    },
+    "building-ml-models-from-scratch": {
+      "tokens": 613,
+      "words": 470
+    },
+    "data-engineering-in-2026-what-nobody-told-me-when-i-started": {
+      "tokens": 701,
+      "words": 579
+    },
+    "etl-pipeline-best-practices-lessons-from-building-real-pipelines": {
+      "tokens": 579,
+      "words": 473
+    },
+    "my-freelance-journey-what-three-years-of-working-with-international-clients-taught-me": {
+      "tokens": 628,
+      "words": 534
+    },
+    "power-bi-in-2026-why-it-is-still-the-best-tool-for-business-dashboards": {
+      "tokens": 646,
+      "words": 541
+    },
+    "python-for-data-engineers-the-only-guide-you-actually-need": {
+      "tokens": 626,
+      "words": 504
+    },
+    "yolov8-model-review-a-simple-and-practical-overview": {
+      "tokens": 453,
+      "words": 313
+    }
+  }
+}
