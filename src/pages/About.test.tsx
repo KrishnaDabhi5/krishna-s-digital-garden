@@ -25,8 +25,3 @@ it('keeps one h1 named About', () => {
   expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
   expect(screen.getByRole('heading', { level: 1, name: 'About' })).toBeInTheDocument();
 });
-it('keeps the hero portrait decorative and high priority', () => {
-  const { container } = at('/');
-  expect(container.querySelector('.det-boxes')).toHaveAttribute('aria-hidden', 'true');
-  expect(container.querySelector('.portrait img')).toHaveAttribute('fetchpriority', 'high');
-});

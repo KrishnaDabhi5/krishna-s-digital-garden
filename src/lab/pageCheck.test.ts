@@ -58,7 +58,7 @@ it('handles 1 MB of HTML quickly', () => {
   const t = performance.now();
   expect(checkPage(big, () => doc).find((c) => c.id === 'content')!.detail).toBe('160000 words.');
   expect(performance.now() - t).toBeLessThan(1000);
-});
+}, 20_000); // jsdom alone takes seconds to parse 1 MB when the machine is busy
 it('does not count script or style text as words', () => {
   const c = by(`<html><body><main><h1>x</h1><script>${words(400)}</script><style>${words(400)}</style><p>${words(20)}</p></main></body></html>`).content;
   expect(c.detail).toMatch(/^21 words/);

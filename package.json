@@ -19,7 +19,9 @@
     "ask-index": "vite-node scripts/ask-index.ts"
   },
   "dependencies": {
+    "@fontsource-variable/inter-tight": "^6.0.0",
     "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/instrument-serif": "^6.0.0",
     "@hookform/resolvers": "^3.10.0",
     "@radix-ui/react-accordion": "^1.2.11",
     "@radix-ui/react-alert-dialog": "^1.1.14",

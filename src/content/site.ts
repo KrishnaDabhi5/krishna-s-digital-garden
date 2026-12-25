@@ -6,6 +6,8 @@ export type Site = {
   homeTitle: string;
   email: string;
   resumeUrl: string;
+  /** The free AI audit: every primary button opens this booking page. */
+  auditUrl: string;
   socials: { label: SocialLabel; href: string }[];
 };
 
@@ -13,8 +15,9 @@ export type Site = {
 export const site: Site = {
   url: "https://krishnadabhi.vercel.app",
   name: "Krishna Dabhi",
-  homeTitle: "Krishna Dabhi — AI Engineer (LLMs, RAG & automation)",
+  homeTitle: "Krishna Dabhi — AI engineer & consultant for small businesses",
   email: "krishnadabhi59@gmail.com",
+  auditUrl: "https://calendly.com/krishnadabhi59/30min",
   resumeUrl: "https://drive.google.com/file/d/1mTbon34ATJSLzdnhgWqJ2SqBNo0tNKY8/view?usp=sharing",
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/krishna-dabhi-b35259251/" },

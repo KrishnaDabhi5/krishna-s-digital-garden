@@ -1,5 +1,6 @@
 import type { SitePost } from "@/content/posts";
 import { postDescription } from "@/content/posts";
+import { SERVICES, STEPS } from "@/content/offer";
 import { profile } from "@/content/profile";
 import type { Project } from "@/content/projects";
 import { site } from "@/content/site";
@@ -29,6 +30,29 @@ function personNode() {
 
 export function personJsonLd() {
   return { "@context": CONTEXT, ...personNode() };
+}
+
+/** Krishna's services for /services: one ProfessionalService with an offer catalogue. No prices, by design. */
+export function servicesJsonLd() {
+  return {
+    "@context": CONTEXT,
+    "@type": "ProfessionalService",
+    "@id": `${site.url}/services#service`,
+    name: `${site.name}: AI automation and consulting`,
+    url: `${site.url}/services`,
+    image: IMAGE,
+    provider: personRef(),
+    areaServed: "Worldwide",
+    address: { "@type": "PostalAddress", addressLocality: "Surat", addressRegion: "Gujarat", addressCountry: "IN" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Services",
+      itemListElement: [
+        ...SERVICES.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, description: s.body } })),
+        ...STEPS.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, description: s.body }, ...(s.free ? { price: "0", priceCurrency: "USD" } : {}) })),
+      ],
+    },
+  };
 }
 
 export function websiteJsonLd() {

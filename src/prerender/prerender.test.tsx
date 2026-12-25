@@ -9,7 +9,7 @@ import { getPrerenderRoutes } from './routes';
 
 it('lists each page once, with full projects and local posts only', () => {
   const r = getPrerenderRoutes();
-  expect(r.slice(0, 6)).toEqual(['/', '/work', '/lab', '/writing', '/about', '/contact']);
+  expect(r.slice(0, 7)).toEqual(['/', '/services', '/work', '/lab', '/writing', '/about', '/contact']);
   expect(r).toContain('/work/propertyloop-fund-data-chatbot');
   expect(r).not.toContain('/work/ai-trip-planner');
   expect(r.filter((x) => x.startsWith('/writing/'))).toHaveLength(8);

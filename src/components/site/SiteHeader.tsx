@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AskButton } from "@/components/ask/AskButton";
-import { profile } from "@/content/profile";
+import { AuditButton } from "@/components/home/AuditButton";
 import { MobileMenu } from "./MobileMenu";
 import { NAV_ITEMS } from "./nav";
 import { SiteNavLink } from "./SiteNavLink";
@@ -24,7 +24,8 @@ export function SiteHeader() {
       </a>
       <div className="site-header__inner">
         <Link to="/" className="brand">
-          Krishna Dabhi <small>AI Engineer</small>
+          <span className="brand__dot" aria-hidden="true" />
+          Krishna Dabhi
         </Link>
         <nav aria-label="Main" className="site-nav">
           {NAV_ITEMS.map((item) => (
@@ -34,13 +35,9 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="site-header__right">
-          <span className="avail" title={profile.availability.summary}>
-            <span className="avail__dot" aria-hidden="true" />
-            Available
-            <span className="sr-only">: {profile.availability.summary}</span>
-          </span>
           <AskButton />
           <ThemeToggle />
+          <AuditButton label="Free AI audit" size="sm" className="site-header__cta" />
           <MobileMenu />
         </div>
       </div>

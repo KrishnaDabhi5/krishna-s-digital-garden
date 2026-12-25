@@ -20,7 +20,7 @@ it('writes title, description, canonical and social tags', () => {
   expect(out).toContain('property="og:image" content="https://krishnadabhi.vercel.app/images/portrait/portrait-864.jpg"');
 });
 it('uses the home title when no title is given, and can noindex', () => {
-  expect(head(<Seo description="d" path="/" />)).toContain('Krishna Dabhi — AI Engineer (LLMs, RAG &amp; automation)</title>');
+  expect(head(<Seo description="d" path="/" />)).toContain('Krishna Dabhi — AI engineer &amp; consultant for small businesses</title>');
   expect(head(<Seo title="x" description="d" path="/x" noindex />)).toContain('content="noindex"');
 });
 it('builds a Person without contact numbers or email', () => {

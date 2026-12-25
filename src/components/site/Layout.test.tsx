@@ -35,7 +35,7 @@ it('leaves Back to the browser instead of jumping to the top', async () => {
   await openWork();
   scrollTo.mockClear();
   await userEvent.click(screen.getByRole('button', { name: 'test-back' }));
-  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('I build AI that does the boring work.');
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Your team does work a machine should do.');
   expect(scrollTo).not.toHaveBeenCalled();
 });
 it('survives a malformed #hash', async () => {

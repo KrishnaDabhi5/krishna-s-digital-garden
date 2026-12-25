@@ -8,6 +8,7 @@ import Lab from "@/pages/Lab";
 import LegacyPostRedirect from "@/pages/LegacyPostRedirect";
 import NotFound from "@/pages/NotFound";
 import Post from "@/pages/Post";
+import Services from "@/pages/Services";
 import Work from "@/pages/Work";
 import Writing from "@/pages/Writing";
 
@@ -18,6 +19,7 @@ export const routes: RouteObject[] = [
     element: <Layout />,
     children: [
       { index: true, element: <Home /> },
+      { path: "services", element: <Services /> },
       { path: "work", element: <Work /> },
       { path: "work/:slug", element: <CaseStudy /> },
       { path: "lab", element: <Lab /> },

@@ -12,7 +12,8 @@ const h1 = () => screen.getByRole('heading', { level: 1 });
 
 describe('routes', () => {
   it.each([
-    ['/', 'I build AI that does the boring work.'],
+    ['/', 'Your team does work a machine should do.'],
+    ['/services', 'AI that does the busywork, built around your business.'],
     ['/work', 'Work'], ['/lab', 'Lab'], ['/writing', 'Writing'], ['/about', 'About'], ['/contact', 'Contact'],
     ['/work/traffic-sign-detection', 'Traffic-sign detection with YOLOv8'],
     ['/writing/etl-pipeline-best-practices-lessons-from-building-real-pipelines', 'ETL Pipeline Best Practices: Lessons From Building Real Pipelines'],
@@ -31,7 +32,7 @@ describe('routes', () => {
     at('/work');
     const nav = screen.getByRole('navigation', { name: 'Main' });
     expect(within(nav).getByRole('link', { name: 'Work' })).toHaveAttribute('aria-current', 'page');
-    expect(within(nav).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/work', '/lab', '/writing', '/about', '/contact']);
+    expect(within(nav).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/services', '/work', '/lab', '/writing', '/about']);
   });
   it('closes the mobile menu when you pick the page you are on', async () => {
     at('/');
