@@ -2180,6 +2180,105 @@ html:not(.dark) .theme-icon-sun {
     font-size: 10px;
     color: hsl(var(--muted-foreground));
   }
+  .rag {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .rag__knobs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin-top: 6px;
+  }
+  .rag__knob {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .rag__knob input[type="range"] {
+    width: 160px;
+    accent-color: var(--gold-ui);
+  }
+  .rag__val {
+    min-width: 2.6em;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 13px;
+  }
+  .rag__hits {
+    display: grid;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .rag__hit {
+    display: grid;
+    grid-template-columns: 1.6em minmax(0, 1fr) minmax(72px, 140px) auto;
+    align-items: center;
+    gap: 6px 12px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    transition: opacity 0.2s ease;
+  }
+  .rag__hit.is-below {
+    opacity: 0.55;
+  }
+  .rag__rank {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px;
+    color: hsl(var(--muted-foreground));
+  }
+  .rag__src {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .rag__below {
+    color: var(--emph);
+  }
+  .rag__bar {
+    position: relative;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--line);
+  }
+  .rag__fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--norm) * 100%);
+    border-radius: 3px;
+    background: var(--gold-ui);
+    transition: width 0.25s ease;
+  }
+  .rag__mark {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    left: calc(var(--th) * 100%);
+    width: 2px;
+    margin-left: -1px;
+    background: hsl(var(--foreground));
+  }
+  .rag__score {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12.5px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .rag__answer {
+    min-height: 2em;
+  }
+  @media (max-width: 600px) {
+    .rag__hit {
+      grid-template-columns: 1.6em minmax(0, 1fr) auto;
+    }
+    .rag__bar {
+      grid-column: 2 / -1;
+      grid-row: 2;
+    }
+  }
   .ask-foot {
     margin-top: 16px;
     padding-top: 10px;
@@ -2443,6 +2542,10 @@ html:not(.dark) .theme-icon-sun {
   }
   .js .arch .edge {
     stroke-dashoffset: 0;
+    transition: none;
+  }
+  .rag__fill,
+  .rag__hit {
     transition: none;
   }
   .work-card__link:hover .door__arr,

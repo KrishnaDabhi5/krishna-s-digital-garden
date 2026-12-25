@@ -68,3 +68,8 @@ it('answers a question worded like an FAQ entry from that entry', () => {
   expect(a.hits[0].passage.id).toBe('faq:who-are-you');
   expect(a.trace).toContain('Matched a curated question');
 });
+it('keeps a curated match to its real score, so the threshold still applies', () => {
+  const a = engine.answer('Tell me about the RAG chatbots', { threshold: 1 });
+  expect(a.status).toBe('not-found');
+  expect(a.hits[0].norm).toBeLessThan(1);
+});

@@ -101,25 +101,27 @@ export function buildEngine(index: AskIndex): Engine {
   const curated = new Map<string, Passage>();
   for (const p of index.passages) for (const q of p.questions ?? []) if (tokenize(q).length) curated.set(key(tokenize(q)), p);
 
-  /** Ranked hits; a curated match goes first with a full score. */
-  function ranked(terms: string[]): { hits: Hit[]; matched: boolean } {
+  /**
+   * Ranked hits. A question worded like an FAQ entry moves that entry to the front, keeping its
+   * real score, and only when that score clears the threshold.
+   */
+  function ranked(terms: string[], threshold: number): { hits: Hit[]; matched: boolean } {
     const hits = rank(terms);
     const faq = terms.length ? curated.get(key(terms)) : undefined;
-    if (!faq) return { hits, matched: false };
-    const rest = hits.filter((h) => h.passage.id !== faq.id);
-    const top = hits.find((h) => h.passage.id === faq.id);
-    return { hits: [{ passage: faq, score: top?.score ?? 0, norm: 1 }, ...rest], matched: true };
+    const hit = faq && hits.find((h) => h.passage.id === faq.id);
+    if (!hit || hit.norm < threshold) return { hits, matched: false };
+    return { hits: [hit, ...hits.filter((h) => h !== hit)], matched: true };
   }
 
   function search(query: string, topK = DEFAULTS.topK): Hit[] {
-    return ranked(tokenize(query)).hits.slice(0, Math.max(1, topK));
+    return ranked(tokenize(query), DEFAULTS.threshold).hits.slice(0, Math.max(1, topK));
   }
 
   function answer(query: string, opts: { topK?: number; threshold?: number } = {}): Answer {
     const topK = opts.topK ?? DEFAULTS.topK;
     const threshold = opts.threshold ?? DEFAULTS.threshold;
     const terms = tokenize(query);
-    const { hits: all, matched } = ranked(terms);
+    const { hits: all, matched } = ranked(terms, threshold);
     const hits = all.slice(0, Math.max(1, topK));
     const best = hits[0]?.norm ?? 0;
     const trace = [

@@ -1,6 +1,7 @@
 import { Seo } from "@/seo/Seo";
 import { StreamTitle } from "@/components/site/StreamTitle";
 import { DemoCard } from "@/components/lab/DemoCard";
+import { RagInspector } from "@/components/lab/RagInspector";
 import { TokenizerPlayground } from "@/components/lab/TokenizerPlayground";
 
 export default function Lab() {
@@ -17,8 +18,13 @@ export default function Lab() {
       >
         <TokenizerPlayground />
       </DemoCard>
-      <DemoCard id="rag-inspector" status="live" title="RAG inspector" intro="The engine behind Ask Krishna, opened up.">
-        <p className="lab-note">Coming in this release.</p>
+      <DemoCard
+        id="rag-inspector"
+        status="live"
+        title="RAG inspector"
+        intro="The engine behind Ask Krishna, opened up: BM25 ranks this site's passages, and only those above the threshold may be quoted. Move the knobs and watch the answer change."
+      >
+        <RagInspector />
       </DemoCard>
       <DemoCard id="page-check" status="live" title="AEO/GEO page check" intro="Paste a page's HTML and see what search engines and AI answer engines can read.">
         <p className="lab-note">Coming in this release.</p>

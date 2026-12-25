@@ -1,5 +1,6 @@
 import { it, expect } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
+import { DEFAULTS } from '@/ask/engine';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
 import App from '@/App';
@@ -14,6 +15,7 @@ it('lists three live demos under one h1', () => {
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Lab');
   expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['Tokenizer playground', 'RAG inspector', 'AEO/GEO page check']);
   expect(screen.getAllByText('live', { selector: '.demo-chip' })).toHaveLength(3);
+  expect(within(document.getElementById('rag-inspector')!).queryByText('Coming in this release.')).toBeNull();
 });
 it('counts the default text once the encoder loads', async () => {
   at('/lab');
@@ -38,4 +40,37 @@ it('prerenders the loading note, not tokens', () => {
   const { html } = renderToHtml('/lab');
   expect(html).toContain('Loading the o200k tokenizer…');
   expect(html).not.toContain('lab-tok"');
+});
+
+const inspector = async () => {
+  at('/lab');
+  const card = document.getElementById('rag-inspector')!;
+  await within(card).findByRole('list', { name: 'Ranked passages' });
+  return card;
+};
+it('ranks the default question\'s top passages', async () => {
+  const card = await inspector();
+  expect(within(card).getByRole('textbox', { name: 'Question' })).toHaveValue('Tell me about the RAG chatbots');
+  expect(within(within(card).getByRole('list', { name: 'Ranked passages' })).getAllByRole('listitem')).toHaveLength(DEFAULTS.topK);
+});
+it('lists exactly one passage at top-k 1', async () => {
+  const card = await inspector();
+  fireEvent.change(within(card).getByRole('slider', { name: 'Top-k' }), { target: { value: '1' } });
+  expect(within(within(card).getByRole('list', { name: 'Ranked passages' })).getAllByRole('listitem')).toHaveLength(1);
+});
+it('finds nothing at threshold 1', async () => {
+  const card = await inspector();
+  fireEvent.change(within(card).getByRole('slider', { name: 'Threshold' }), { target: { value: '1' } });
+  expect(within(card).getByText("That's not in my notes.")).toBeInTheDocument();
+  expect(within(card).getAllByText('below threshold').length).toBeGreaterThan(0);
+});
+it('shows what ran', async () => {
+  const card = await inspector();
+  expect(within(within(card).getByRole('list', { name: 'What ran' })).getAllByRole('listitem')[0].textContent).toMatch(/^BM25 over \d+ passages$/);
+});
+it('asks a suggestion when its chip is pressed', async () => {
+  const card = await inspector();
+  fireEvent.click(within(card).getByRole('button', { name: 'How do I hire you?' }));
+  expect(within(card).getByRole('textbox', { name: 'Question' })).toHaveValue('How do I hire you?');
+  expect(within(card).getByRole('region', { name: 'Inspector answer' })).toHaveTextContent('contact form');
 });
