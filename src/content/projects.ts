@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DIAGRAMS } from "./diagrams";
 import { ProjectSchema, type Area, type Kind, type Project } from "./schema";
 
 export type { Area, Kind, Project };
@@ -24,6 +25,13 @@ const SPARKBETA_ROLE = "Artificial Intelligence Engineer, Sparkbeta Tech";
  * Every project on the site. Facts come only from Krishna, the résumé or the old site;
  * projects without details stay "brief" (no case-study page) until Krishna sends them.
  */
+/** Adds each project's diagram from diagrams.ts, by slug; a diagram for an unknown slug fails the build. */
+function withDiagrams<T extends { slug: string }>(list: T[]): T[] {
+  const unknown = Object.keys(DIAGRAMS).filter((slug) => !list.some((p) => p.slug === slug));
+  if (unknown.length) throw new Error(`Diagrams for unknown projects: ${unknown.join(", ")}`);
+  return list.map((p) => (DIAGRAMS[p.slug] ? { ...p, diagram: DIAGRAMS[p.slug] } : p));
+}
+
 export const projects: Project[] = z
   .array(ProjectSchema)
   .superRefine((list, ctx) => {
@@ -33,7 +41,7 @@ export const projects: Project[] = z
       seen.add(p.slug);
     });
   })
-  .parse([
+  .parse(withDiagrams([
     {
       slug: "strategic-layer-ai-search",
       title: "SEO, AEO & GEO for Strategic Layer",
@@ -283,7 +291,7 @@ export const projects: Project[] = z
         result: "Reduced manual tracking effort by ~90% and automated 500+ job postings a month.",
       },
     },
-  ]);
+  ]));
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);

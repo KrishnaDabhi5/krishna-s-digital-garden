@@ -67,6 +67,23 @@ export const KindSchema = z.enum(["client", "sparkbeta", "personal"]);
 /** Words that mean a case study isn't finished. A full project containing one fails the build. */
 export const PLACEHOLDER = /\b(TODO|TBD|lorem|placeholder)\b/i;
 
+/** A small architecture diagram: boxes on a grid (col, row) joined by arrows. */
+export const DiagramSchema = z
+  .object({
+    nodes: z.array(z.object({ id: z.string().min(1), label: text, col: z.number().int().min(0), row: z.number().int().min(0) })).min(2),
+    edges: z.array(z.object({ from: z.string(), to: z.string() })),
+  })
+  .superRefine((d, ctx) => {
+    const ids = new Set(d.nodes.map((n) => n.id));
+    if (ids.size !== d.nodes.length) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["nodes"], message: "node ids must be unique" });
+    const cells = new Set(d.nodes.map((n) => `${n.col},${n.row}`));
+    if (cells.size !== d.nodes.length) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["nodes"], message: "two nodes share a cell" });
+    d.edges.forEach((e, i) => {
+      if (!ids.has(e.from) || !ids.has(e.to)) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["edges", i], message: `edge ${e.from} → ${e.to} names a missing node` });
+    });
+  });
+export type Diagram = z.infer<typeof DiagramSchema>;
+
 export const ProjectSchema = z
   .object({
     slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "kebab-case"),
@@ -97,6 +114,7 @@ export const ProjectSchema = z
       repo: z.string().url().optional(),
     }),
     body: z.object({ problem: text, built: text, result: text }).optional(),
+    diagram: DiagramSchema.optional(),
   })
   .superRefine((p, ctx) => {
     if (p.status === "full" && !p.body) {

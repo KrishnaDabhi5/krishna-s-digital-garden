@@ -1,11 +1,23 @@
 import { Link, useParams } from "react-router-dom";
-import { AREA_LABELS, getProject, projectMeta } from "@/content/projects";
+import { ArchitectureDiagram } from "@/components/case/ArchitectureDiagram";
+import { MetricCount } from "@/components/case/MetricCount";
+import { Reveal } from "@/components/case/Reveal";
+import { StreamTitle } from "@/components/site/StreamTitle";
+import { AREA_LABELS, getProject, projectMeta, projects } from "@/content/projects";
+import type { Project } from "@/content/schema";
 import { Seo } from "@/seo/Seo";
 import { projectJsonLd } from "@/seo/jsonld";
 import NotFound from "./NotFound";
-import { StreamTitle } from "@/components/site/StreamTitle";
 
 const LINK_LABELS = { live: "Visit the site", demo: "Try the demo", repo: "Code on GitHub" } as const;
+
+/** The next full case study by order, wrapping from the last to the first. */
+export function nextCaseStudy(slug: string): Project | null {
+  const full = projects.filter((p) => p.status === "full").sort((a, b) => a.order - b.order);
+  const i = full.findIndex((p) => p.slug === slug);
+  if (full.length < 2 || i === -1) return null;
+  return full[(i + 1) % full.length];
+}
 
 export default function CaseStudy() {
   const { slug = "" } = useParams();
@@ -14,9 +26,10 @@ export default function CaseStudy() {
 
   const meta = projectMeta(project);
   const links = (Object.keys(LINK_LABELS) as (keyof typeof LINK_LABELS)[]).filter((key) => project.links[key]);
+  const next = nextCaseStudy(project.slug);
 
   return (
-    <article className="page page--narrow">
+    <article className="page page--narrow case-study">
       <Seo title={project.title} description={project.summary} path={`/work/${project.slug}`} jsonLd={projectJsonLd(project)} />
       <header className="page-head">
         <p className="mono-label">
@@ -25,18 +38,44 @@ export default function CaseStudy() {
         <StreamTitle text={project.title} />
         {meta && <p className="work-item__meta">{meta}</p>}
         <p className="lede">{project.summary}</p>
+        {project.tags.length > 0 && (
+          <ul className="chips" aria-label="Tags">
+            {project.tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+        )}
+        {links.length > 0 && (
+          <p className="doors">
+            {links.map((key) => (
+              <a key={key} href={project.links[key]} target="_blank" rel="noopener noreferrer" className="text-link">
+                {LINK_LABELS[key]} ↗
+              </a>
+            ))}
+          </p>
+        )}
       </header>
 
-      <section className="page-section">
-        <h2 className="section-title">The problem</h2>
+      <Reveal className="page-section case-step" aria-labelledby="cs-problem">
+        <p className="mono-label case-step__n">01</p>
+        <h2 id="cs-problem" className="section-title">
+          The problem
+        </h2>
         <p>{project.body.problem}</p>
-      </section>
-      <section className="page-section">
-        <h2 className="section-title">What I built</h2>
+      </Reveal>
+      <Reveal className="page-section case-step" aria-labelledby="cs-built">
+        <p className="mono-label case-step__n">02</p>
+        <h2 id="cs-built" className="section-title">
+          What I built
+        </h2>
         <p>{project.body.built}</p>
-      </section>
-      <section className="page-section">
-        <h2 className="section-title">Result</h2>
+        {project.diagram && <ArchitectureDiagram diagram={project.diagram} title={project.title} />}
+      </Reveal>
+      <Reveal className="page-section case-step" aria-labelledby="cs-result">
+        <p className="mono-label case-step__n">03</p>
+        <h2 id="cs-result" className="section-title">
+          Result
+        </h2>
         <p>{project.body.result}</p>
         {project.metrics.length > 0 && (
           <dl className="metrics">
@@ -44,32 +83,40 @@ export default function CaseStudy() {
               <div key={metric.label} className="metrics__item">
                 <dt>{metric.label}</dt>
                 <dd>
-                  <span className="metrics__value">{metric.value}</span>
+                  <span className="metrics__value">
+                    <MetricCount value={metric.value} />
+                  </span>
                   <span className="mono-label">Source: {metric.source}</span>
                 </dd>
               </div>
             ))}
           </dl>
         )}
-      </section>
+      </Reveal>
       {project.stack.length > 0 && (
-        <section className="page-section">
-          <h2 className="section-title">Stack</h2>
+        <Reveal className="page-section case-step" aria-labelledby="cs-stack">
+          <p className="mono-label case-step__n">04</p>
+          <h2 id="cs-stack" className="section-title">
+            Stack
+          </h2>
           <ul className="chips">
             {project.stack.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
-        </section>
+        </Reveal>
       )}
-      {links.length > 0 && (
-        <p className="doors">
-          {links.map((key) => (
-            <a key={key} href={project.links[key]} target="_blank" rel="noopener noreferrer" className="text-link">
-              {LINK_LABELS[key]} ↗
-            </a>
-          ))}
-        </p>
+      {next && (
+        <nav aria-label="Next case study" className="case-next">
+          <Link to={`/work/${next.slug}`} className="door door--primary">
+            <span>
+              <span className="mono-label">Next project</span> {next.title}
+            </span>
+            <span className="door__arr" aria-hidden="true">
+              →
+            </span>
+          </Link>
+        </nav>
       )}
     </article>
   );

@@ -606,6 +606,75 @@ html:not(.dark) .theme-icon-sun {
     padding: 22px 0;
     border-bottom: 1px solid var(--line);
   }
+  /* Case-study scroll story */
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    /* If the script never arrives, show the text anyway after 3 s. */
+    animation: kd-reveal-fallback 0.01s 3s forwards;
+  }
+  .js .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .case-step {
+    position: relative;
+  }
+  .case-step__n {
+    margin-bottom: 6px;
+    color: var(--gold-ui);
+  }
+  .arch {
+    margin: 28px 0 8px;
+  }
+  .arch__scroll {
+    overflow-x: auto;
+    padding: 4px 0 8px;
+  }
+  .arch svg {
+    display: block;
+    max-width: none;
+  }
+  .arch__node rect {
+    fill: hsl(var(--card) / 0.6);
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  .arch__node text {
+    fill: hsl(var(--foreground));
+    font: 500 13px/1 "IBM Plex Mono", ui-monospace, monospace;
+  }
+  .arch .edge {
+    fill: none;
+    stroke: var(--gold-ui);
+    stroke-width: 1.6;
+  }
+  .arch__head {
+    fill: var(--gold-ui);
+  }
+  .js .arch .edge {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.7s cubic-bezier(0.4, 0, 0.2, 1) calc(var(--e) * 120ms);
+  }
+  .js .arch.is-drawn .edge {
+    stroke-dashoffset: 0;
+  }
+  .arch__caption {
+    margin-top: 6px;
+  }
+  .case-next {
+    margin-top: 72px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .metric-count {
+    font-variant-numeric: tabular-nums;
+  }
   /* Project map */
   .project-map {
     margin: 28px 0 8px;
@@ -1470,6 +1539,13 @@ html:not(.dark) .theme-icon-sun {
   }
 }
 
+@keyframes kd-reveal-fallback {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @keyframes kd-page-in {
   from {
     opacity: 0;
@@ -1589,6 +1665,7 @@ html:not(.dark) .theme-icon-sun {
   .scan.run {
     animation: none;
   }
+  .js .reveal,
   .js .det-box,
   .js .proof .stat__num {
     opacity: 1;
@@ -1598,5 +1675,9 @@ html:not(.dark) .theme-icon-sun {
   .tok {
     rotate: none;
     translate: none;
+  }
+  .js .arch .edge {
+    stroke-dashoffset: 0;
+    transition: none;
   }
 }
