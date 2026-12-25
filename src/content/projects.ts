@@ -66,7 +66,7 @@ export const projects: Project[] = z
         built:
           "With a small team I worked on the new site in React and Next.js, exported as static HTML so search engines and AI tools read every page without running JavaScript. My part: the home page design and its SEO, the FAQ section, the Schema.org structured data and llms.txt updates, Rick's December edits and the Figma design applied to every page, and the admin screens for editing case studies.",
         result:
-          "Every page ships as pre-rendered HTML with a title, meta description, canonical URL, Open Graph image and ProfessionalService JSON-LD, alongside a sitemap, robots.txt and an llms.txt summary for AI tools. The build fails if any of these goes missing, so they can't quietly break.",
+          "Every page ships as pre-rendered HTML with a title, meta description, canonical URL, Open Graph image and ProfessionalService JSON-LD, alongside a sitemap, robots.txt and an llms.txt summary for AI tools. The robots.txt welcomes AI crawlers by name (GPTBot, PerplexityBot, ClaudeBot and others), and the Virtual CTO page carries FAQPage markup that answer engines can quote. The build fails if any of these goes missing, so they can't quietly break. The site went live on strategiclayer.com in December 2026.",
       },
     },
     {

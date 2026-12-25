@@ -419,7 +419,7 @@
       "kind": "project",
       "source": "SEO, AEO & GEO for Strategic Layer · Result",
       "href": "/work/strategic-layer-ai-search",
-      "text": "Every page ships as pre-rendered HTML with a title, meta description, canonical URL, Open Graph image and ProfessionalService JSON-LD, alongside a sitemap, robots.txt and an llms.txt summary for AI tools. The build fails if any of these goes missing, so they can't quietly break."
+      "text": "Every page ships as pre-rendered HTML with a title, meta description, canonical URL, Open Graph image and ProfessionalService JSON-LD, alongside a sitemap, robots.txt and an llms.txt summary for AI tools. The robots.txt welcomes AI crawlers by name (GPTBot, PerplexityBot, ClaudeBot and others), and the Virtual CTO page carries FAQPage markup that answer engines can quote. The build fails if any of these goes missing, so they can't quietly break. The site went live on strategiclayer.com in December 2026."
     },
     {
       "id": "project:thai-real-estate-chatbots",
