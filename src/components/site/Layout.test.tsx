@@ -1,0 +1,45 @@
+import { it, expect, vi, beforeEach } from 'vitest';
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { HelmetProvider } from 'react-helmet-async';
+import { MemoryRouter, useNavigate } from 'react-router-dom';
+import App from '@/App';
+
+const Remote = () => {
+  const navigate = useNavigate();
+  return (
+    <>
+      <button onClick={() => navigate(-1)}>test-back</button>
+      <button onClick={() => navigate('/about#100%')}>test-bad-hash</button>
+    </>
+  );
+};
+const at = (path: string) =>
+  render(<HelmetProvider><MemoryRouter initialEntries={[path]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><App /><Remote /></MemoryRouter></HelmetProvider>);
+const openWork = () => userEvent.click(within(screen.getByRole('navigation', { name: 'Main' })).getByRole('link', { name: 'Work' }));
+
+let scrollTo: ReturnType<typeof vi.spyOn>;
+beforeEach(() => { scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {}); });
+
+it('leaves the reader where they are when the page first loads', () => {
+  at('/writing/etl-pipeline-best-practices-lessons-from-building-real-pipelines');
+  expect(scrollTo).not.toHaveBeenCalled();
+});
+it('starts a newly opened page at the top, without gliding', async () => {
+  at('/');
+  await openWork();
+  expect(scrollTo).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'instant' });
+});
+it('leaves Back to the browser instead of jumping to the top', async () => {
+  at('/');
+  await openWork();
+  scrollTo.mockClear();
+  await userEvent.click(screen.getByRole('button', { name: 'test-back' }));
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('I build AI that does the boring work.');
+  expect(scrollTo).not.toHaveBeenCalled();
+});
+it('survives a malformed #hash', async () => {
+  at('/');
+  await userEvent.click(screen.getByRole('button', { name: 'test-bad-hash' }));
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('About');
+});
