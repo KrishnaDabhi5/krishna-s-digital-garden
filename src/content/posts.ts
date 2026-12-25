@@ -130,6 +130,30 @@ export function getPost(slug: string): SitePost | undefined {
 
 export type LegacyTarget = { kind: "local"; slug: string } | { kind: "external"; url: string };
 
+/** Every "## " heading of a post, with the id its <h2> gets; repeats are numbered "-2", "-3". */
+export function postHeadings(markdown: string): { id: string; text: string }[] {
+  const used = new Map<string, number>();
+  return markdown
+    .replace(/\r\n/g, "\n")
+    .split("\n")
+    .filter((line) => line.startsWith("## "))
+    .map((line) => {
+      const text = line.slice(3).trim();
+      const base = slugify(text) || "section";
+      const n = (used.get(base) ?? 0) + 1;
+      used.set(base, n);
+      return { id: n === 1 ? base : `${base}-${n}`, text };
+    });
+}
+
+/** The local posts either side of this one, newest first (ties broken by title). */
+export function adjacentPosts(slug: string): { newer: SitePost | null; older: SitePost | null } {
+  const list = [...getLocalPosts()].sort((a, b) => (a.date !== b.date ? (a.date < b.date ? 1 : -1) : a.title.localeCompare(b.title)));
+  const i = list.findIndex((p) => p.slug === slug);
+  if (i === -1) return { newer: null, older: null };
+  return { newer: list[i - 1] ?? null, older: list[i + 1] ?? null };
+}
+
 /** Where an old /posts/:id link should go now. Old ids are full titles or "medium-…". */
 export function legacyPostTarget(oldId: string): LegacyTarget | null {
   const p = sitePosts.find((x) => x.id === oldId);
