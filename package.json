@@ -12,6 +12,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "preview:static": "node scripts/serve-dist.mjs",
+    "check:layout": "node scripts/check-layout.mjs",
     "tokens": "node scripts/tokenize-headlines.mjs",
     "redirects": "vite-node scripts/write-redirects.ts",
     "map": "vite-node scripts/project-map.ts"

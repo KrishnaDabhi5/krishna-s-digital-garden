@@ -633,6 +633,10 @@ html:not(.dark) .theme-icon-sun {
   .did-you-mean li {
     margin-top: 8px;
   }
+  .did-you-mean li .mono-label {
+    text-transform: none;
+    letter-spacing: 0;
+  }
   /* Contact */
   .copy-email {
     display: flex;
@@ -884,6 +888,17 @@ html:not(.dark) .theme-icon-sun {
   .arch__scroll {
     overflow-x: auto;
     padding: 4px 0 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  /* Laptops and wider: the diagram may reach past the text column (up to 880px) instead of scrolling. */
+  @media (min-width: 1000px) {
+    .arch__scroll {
+      margin-inline: min(0px, calc((100% - 880px) / 2));
+    }
+    .arch svg {
+      margin-inline: auto;
+    }
   }
   .arch svg {
     display: block;
@@ -1924,6 +1939,14 @@ html:not(.dark) .theme-icon-sun {
 }
 
 @media (max-width: 600px) {
+  /* Notes on the left-anchored boxes open from the box centre, so they stay on a phone screen. */
+  .det-box:not(.det-box--right) .det-note {
+    left: 50%;
+    translate: -50% 0;
+  }
+  .det-note {
+    max-width: min(220px, calc(100vw - 32px));
+  }
   .intent-cards__grid,
   .form-grid {
     grid-template-columns: minmax(0, 1fr);

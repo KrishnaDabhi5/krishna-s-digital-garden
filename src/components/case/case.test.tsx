@@ -21,7 +21,7 @@ it('gives the six documented projects a diagram', () =>
     ['dsa-instructor-chatbot', 'job-hunt-automation', 'music-recommender', 'propertyloop-fund-data-chatbot', 'review-draft-assistant', 'traffic-sign-detection']));
 it('draws one path per edge and lists them for screen readers', () => {
   const p = getProject('traffic-sign-detection')!;
-  const { container } = render(<ArchitectureDiagram diagram={p.diagram!} title={p.title} />);
+  const { container } = render(<ArchitectureDiagram diagram={p.diagram!} />);
   expect(container.querySelectorAll('path.edge')).toHaveLength(2);
   const items = within(screen.getByRole('list')).getAllByRole('listitem').map((li) => li.textContent);
   expect(items).toEqual([
@@ -45,4 +45,7 @@ it('puts the final metric values and every step in the prerendered HTML', () => 
 it('links to the next full project and wraps around', () => {
   at('/work/job-hunt-automation');
   expect(screen.getByRole('link', { name: /Next project/ })).toHaveAttribute('href', '/work/propertyloop-fund-data-chatbot');
+});
+it('puts no second <title> in a case study page body (the build allows one per page)', () => {
+  expect(renderToHtml('/work/propertyloop-fund-data-chatbot').html).not.toMatch(/<title[\s>]/);
 });

@@ -69,7 +69,7 @@ export default function CaseStudy() {
           What I built
         </h2>
         <p>{project.body.built}</p>
-        {project.diagram && <ArchitectureDiagram diagram={project.diagram} title={project.title} />}
+        {project.diagram && <ArchitectureDiagram diagram={project.diagram} />}
       </Reveal>
       <Reveal className="page-section case-step" aria-labelledby="cs-result">
         <p className="mono-label case-step__n">03</p>

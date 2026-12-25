@@ -23,7 +23,7 @@ function wrap(label: string, max = 22): string[] {
  * The project's architecture as boxes and arrows. The arrows draw themselves, one after another, once the
  * figure is in view; a hidden list gives screen readers each step as "from → to".
  */
-export function ArchitectureDiagram({ diagram, title }: { diagram: Diagram; title: string }) {
+export function ArchitectureDiagram({ diagram }: { diagram: Diagram }) {
   const captionId = useId();
   const { ref, inView } = useInView<HTMLElement>();
   const byId = new Map(diagram.nodes.map((n) => [n.id, n]));
@@ -37,7 +37,6 @@ export function ArchitectureDiagram({ diagram, title }: { diagram: Diagram; titl
     <figure ref={ref} className={inView ? "arch is-drawn" : "arch"}>
       <div className="arch__scroll">
         <svg role="img" aria-labelledby={captionId} viewBox={`0 0 ${width} ${height}`} width={width} height={height}>
-          <title>{`${title}: how it fits together`}</title>
           <defs>
             <marker id={`${captionId}-arrow`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M0 0 L10 5 L0 10 z" className="arch__head" />
