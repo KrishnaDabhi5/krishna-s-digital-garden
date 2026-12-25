@@ -606,6 +606,101 @@ html:not(.dark) .theme-icon-sun {
     padding: 22px 0;
     border-bottom: 1px solid var(--line);
   }
+  /* Home sections under the proof strip */
+  .home-section {
+    margin-top: 112px;
+  }
+  .home-section__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-bottom: 8px;
+  }
+  .work-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .work-card__link,
+  .service {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    height: 100%;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: hsl(var(--card) / 0.45);
+    transition:
+      transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 0.3s;
+  }
+  .work-card__link:hover,
+  .service:hover {
+    transform: translateY(-2px);
+    border-color: var(--gold-ui);
+  }
+  .work-card__link .door__arr,
+  .service .door__arr {
+    display: inline-block;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .work-card__link:hover .door__arr,
+  .service:hover .door__arr {
+    transform: translateX(5px);
+  }
+  .work-card__title {
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+  }
+  .work-card__outcome {
+    color: hsl(var(--muted-foreground));
+  }
+  .work-card__cta {
+    margin-top: 6px;
+    color: var(--emph);
+  }
+  .services {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 10px;
+  }
+  .service {
+    padding: 24px;
+  }
+  .service__title {
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .service p {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.96rem;
+  }
+  .service .door__arr {
+    color: var(--emph);
+  }
+  .closing {
+    padding: 56px 0 8px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+  .closing__title {
+    font-size: clamp(2rem, 4.6vw, 3.4rem);
+    font-weight: 380;
+    letter-spacing: -0.025em;
+  }
+  .closing .lede {
+    margin: 14px auto 0;
+  }
+  .closing__doors {
+    justify-content: center;
+  }
   /* Case-study scroll story */
   .js .reveal {
     opacity: 0;
@@ -1601,6 +1696,9 @@ html:not(.dark) .theme-icon-sun {
 }
 
 @media (max-width: 600px) {
+  .services {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .project-map {
     display: none;
   }
@@ -1613,6 +1711,15 @@ html:not(.dark) .theme-icon-sun {
 }
 
 @media (max-width: 980px) {
+  .work-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-section {
+    margin-top: 80px;
+  }
   .site-nav,
   .avail {
     display: none;
@@ -1666,6 +1773,8 @@ html:not(.dark) .theme-icon-sun {
     animation: none;
   }
   .js .reveal,
+  .work-card__link:hover,
+  .service:hover,
   .js .det-box,
   .js .proof .stat__num {
     opacity: 1;
@@ -1679,5 +1788,9 @@ html:not(.dark) .theme-icon-sun {
   .js .arch .edge {
     stroke-dashoffset: 0;
     transition: none;
+  }
+  .work-card__link:hover .door__arr,
+  .service:hover .door__arr {
+    transform: none;
   }
 }
