@@ -35,8 +35,13 @@ const OLD_LOCAL_IDS = [
   'AI in Real Life: How Artificial Intelligence Is Solving Everyday Problems',
   'YOLOv8 Model Review: A Simple and Practical Overview',
 ];
+// Renamed in Dec 2026 (the title said "Three Years"); its old id still lands on it.
+const RENAMED: Record<string, string> = {
+  'My Freelance Journey: What Three Years of Working With International Clients Taught Me':
+    'my-freelance-journey-what-working-with-international-clients-taught-me',
+};
 it('keeps every old post id working after the move to Markdown', () =>
-  OLD_LOCAL_IDS.forEach((id) => expect(legacyPostTarget(id)).toEqual({ kind: 'local', slug: slugify(id) })));
+  OLD_LOCAL_IDS.forEach((id) => expect(legacyPostTarget(id)).toEqual({ kind: 'local', slug: RENAMED[id] ?? slugify(id) })));
 it('gives every local post real headings and no repeated title', () =>
   getLocalPosts().forEach((p) => {
     expect(p.content, p.slug).toMatch(/^## \S/m);

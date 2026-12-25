@@ -42,9 +42,9 @@ it('toggles a chip and writes it to the URL', async () => {
 it('clears the filters when a dimmed brief-project dot is opened, so its row is there to see', async () => {
   render(<HelmetProvider><MemoryRouter initialEntries={['/work?area=automation']} future={flags}><App /><Where /></MemoryRouter></HelmetProvider>);
   await act(async () => {});
-  const dot = screen.getByRole('link', { name: /^Admin and user chatbots for a Thai/ });
+  const dot = screen.getByRole('link', { name: /^AI face swap in a Flutter app/ });
   expect(dot).toHaveAttribute('data-dim');
   await userEvent.click(dot);
   expect(screen.getByTestId('search')).toBeEmptyDOMElement();
-  expect(listed(document.body)).toContain('thai-real-estate-chatbots');
+  expect(listed(document.body)).toContain('flutter-face-swap');
 });

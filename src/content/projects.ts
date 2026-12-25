@@ -47,17 +47,27 @@ export const projects: Project[] = z
       title: "SEO, AEO & GEO for Strategic Layer",
       kind: "client",
       client: { name: "Strategic Layer", url: "https://strategiclayer.com", shown: true, descriptor: "Rick Winde's company" },
-      period: "Latest client",
+      role: "Freelance, in a small team",
+      // Source: the project repo (commits 12–25 Dec 2026) and Krishna's own description.
+      period: "Dec 2026",
       areas: ["search-visibility"],
-      tags: ["SEO", "AEO", "GEO"],
+      tags: ["SEO", "AEO", "GEO", "Next.js"],
       summary:
-        "Search, answer-engine and generative-engine optimisation (SEO, AEO and GEO) for strategiclayer.com, Rick Winde's company website.",
-      status: "brief",
+        "A new website for Strategic Layer, Rick Winde's technology consultancy, built so search engines and AI answer engines can read and cite it: pre-rendered pages, structured data, FAQs and an llms.txt.",
+      status: "full",
       featured: true,
       order: 1,
       metrics: [],
-      stack: [],
-      links: {},
+      stack: ["Next.js (static export)", "React", "Schema.org JSON-LD", "llms.txt", "AWS S3 + CloudFront"],
+      links: { live: "https://strategiclayer.com" },
+      body: {
+        problem:
+          "Strategic Layer designs AV and low-voltage systems for architects and offers a Virtual CTO service. It needed to show up when people search for a technology consultant, and when they ask an AI assistant for one.",
+        built:
+          "With a small team I worked on the new site in React and Next.js, exported as static HTML so search engines and AI tools read every page without running JavaScript. My part: the home page design and its SEO, the FAQ section, the Schema.org structured data and llms.txt updates, Rick's December edits and the Figma design applied to every page, and the admin screens for editing case studies.",
+        result:
+          "Every page ships as pre-rendered HTML with a title, meta description, canonical URL, Open Graph image and ProfessionalService JSON-LD, alongside a sitemap, robots.txt and an llms.txt summary for AI tools. The build fails if any of these goes missing, so they can't quietly break.",
+      },
     },
     {
       slug: "thai-real-estate-chatbots",
@@ -67,15 +77,24 @@ export const projects: Project[] = z
       role: SPARKBETA_ROLE,
       period: "2026",
       areas: ["rag-chatbots"],
-      tags: ["Chatbots", "Real estate"],
+      tags: ["Chatbots", "Real estate", "FastAPI", "pgvector"],
       summary:
-        "Helped build two AI chatbots for a real-estate company in Thailand: one for the company's admins and one for its users.",
-      status: "brief",
+        "Helped build two AI chatbots for a real-estate company in Thailand: a public chatbot that helps buyers search properties in English, Polish and Thai, and an internal advisor for the company's admins.",
+      status: "full",
       featured: true,
       order: 2,
       metrics: [],
-      stack: [],
+      // Source: the project repo's README and tests (Oct 2026). The client is not named: not yet agreed.
+      stack: ["FastAPI (Python)", "PostgreSQL + pgvector", "OpenAI gpt-4o-mini", "Anthropic Claude", "Google Maps, Calendar, Gmail, Drive", "Docker, Railway"],
       links: {},
+      body: {
+        problem:
+          "Buyers needed to search listings by location, bedrooms, price and amenities in their own language, and the company's staff needed one assistant over every listing, its private construction specifications and their documents.",
+        built:
+          "As part of the Sparkbeta Tech team, I helped build two chatbots on one FastAPI service with PostgreSQL and pgvector. The public chatbot (OpenAI gpt-4o-mini) searches properties in English, Polish and Thai, shows property cards, gives distances to landmarks and beaches with Google Maps, books viewings and captures leads. The admin advisor (Anthropic Claude) answers over all listings and private specifications, writes reports as PDF, Excel, Word or CSV, searches Google Drive, and drafts Gmail and Calendar actions that need a two-step confirmation.",
+        result:
+          "Both chatbots run as one Docker service on Railway. Every admin action is kept in an audit log, and an automated test suite covers reply checks, lead capture, user roles and multi-site setup.",
+      },
     },
     {
       slug: "propertyloop-fund-data-chatbot",
@@ -96,7 +115,8 @@ export const projects: Project[] = z
         { value: "24 h", label: "from brief to notebook and demo", source: "email thread, 19–20 Jan 2026" },
       ],
       stack: ["Python", "pandas", "Gradio", "OpenAI (optional)"],
-      links: {},
+      // The recorded demo sent with the submission (email, 20 Jan 2026).
+      links: { video: "https://www.loom.com/share/e0cd5792fa7e436e81d97af0f41d7814" },
       body: {
         problem:
           "Answer questions about a set of funds using only two files, holdings and trades, and refuse rather than guess when the answer isn't in them.",
@@ -190,7 +210,6 @@ export const projects: Project[] = z
       stack: ["Python", "NLP", "FastAPI", "Machine Learning", "scikit-learn"],
       links: {
         repo: "https://github.com/KrishnaDabhi5/review-generator.git",
-        demo: "https://review-generator-production-e204.up.railway.app/",
       },
       body: {
         problem: "Many small businesses get few reviews, because writing one takes effort even for happy customers.",
@@ -235,7 +254,6 @@ export const projects: Project[] = z
       stack: ["Power BI", "DAX", "Data Visualization"],
       links: {
         repo: "https://github.com/KrishnaDabhi5/Spotify-Dashboard-",
-        demo: "https://drive.google.com/file/d/12Ybjga0S62DTmaMy-9RAK_UvhnFvYox6/view",
       },
       body: {
         problem: "Need visual insights into music trends, artist popularity, and listener preferences.",
@@ -283,7 +301,6 @@ export const projects: Project[] = z
       stack: ["n8n", "Airtable", "Automation", "APIs"],
       links: {
         repo: "https://github.com/KrishnaDabhi5/Job-hunt",
-        demo: "https://data459.app.n8n.cloud/workflow/owILLsypt6vS9u5w",
       },
       body: {
         problem: "Manual job searching is time-consuming and error-prone.",

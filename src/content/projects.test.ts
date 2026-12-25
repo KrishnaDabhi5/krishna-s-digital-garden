@@ -19,11 +19,11 @@ describe('projects', () => {
     expect(p.summary).toMatch(/draft/i);
     expect(p.summary).toMatch(/posts it themselves/i);
   });
-  it('presents PropertyLoop as a take-home task with no public data', () => {
+  it('presents PropertyLoop as a take-home task with no public data, only the recorded demo', () => {
     const p = getProject('propertyloop-fund-data-chatbot')!;
     expect(p.kind).toBe('personal');
     expect(p.context).toMatch(/take-home/i);
-    expect(p.links).toEqual({});
+    expect(p.links).toEqual({ video: 'https://www.loom.com/share/e0cd5792fa7e436e81d97af0f41d7814' });
   });
   it('features the four Home picks in order', () =>
     expect(getFeaturedProjects().map((p) => p.slug)).toEqual([
@@ -36,7 +36,7 @@ describe('projects', () => {
 describe('projectMeta', () => {
   it.each([
     ['propertyloop-fund-data-chatbot', "Take-home task in PropertyLoop's hiring process, January 2026"],
-    ['strategic-layer-ai-search', "Strategic Layer (Rick Winde's company) · Latest client"],
+    ['strategic-layer-ai-search', "Strategic Layer (Rick Winde's company) · Freelance, in a small team · Dec 2026"],
     ['thai-real-estate-chatbots', 'A real-estate company in Thailand · Artificial Intelligence Engineer, Sparkbeta Tech · 2026'],
     ['traffic-sign-detection', ''],
   ])('describes %s', (slug, line) => expect(projectMeta(getProject(slug)!)).toBe(line));

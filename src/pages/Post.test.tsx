@@ -29,7 +29,7 @@ it('links to the newer and older posts', () => {
   const nav = screen.getByRole('navigation', { name: 'More writing' });
   expect(within(nav).queryByRole('link', { name: /Newer/ })).toBeNull();
   expect(within(nav).getByRole('link', { name: /Older: My Freelance Journey/ }))
-    .toHaveAttribute('href', '/writing/my-freelance-journey-what-three-years-of-working-with-international-clients-taught-me');
+    .toHaveAttribute('href', '/writing/my-freelance-journey-what-working-with-international-clients-taught-me');
 });
 it('numbers duplicate headings', () =>
   expect(postHeadings('## A\n\n## A')).toEqual([{ id: 'a', text: 'A' }, { id: 'a-2', text: 'A' }]));

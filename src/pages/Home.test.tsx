@@ -26,7 +26,7 @@ it('shows the featured projects in order, linked to their page or their place in
     'Traffic-sign detection with YOLOv8',
   ]);
   expect(getFeaturedProjects().slice(0, 4).map((p) => p.slug)).toEqual(['strategic-layer-ai-search', 'thai-real-estate-chatbots', 'propertyloop-fund-data-chatbot', 'traffic-sign-detection']);
-  expect(within(cards[0]).getByRole('link')).toHaveAttribute('href', '/work#strategic-layer-ai-search');
+  expect(within(cards[0]).getByRole('link')).toHaveAttribute('href', '/work/strategic-layer-ai-search');
   expect(within(cards[2]).getByRole('link')).toHaveAttribute('href', '/work/propertyloop-fund-data-chatbot');
   expect(within(section('Selected work')).getByRole('link', { name: /See all work/ })).toHaveAttribute('href', '/work');
 });

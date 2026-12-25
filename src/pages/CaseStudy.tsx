@@ -9,7 +9,7 @@ import { Seo } from "@/seo/Seo";
 import { projectJsonLd } from "@/seo/jsonld";
 import NotFound from "./NotFound";
 
-const LINK_LABELS = { live: "Visit the site", demo: "Try the demo", repo: "Code on GitHub" } as const;
+const LINK_LABELS = { live: "Visit the site", demo: "Try the demo", video: "Watch the demo video", repo: "Code on GitHub" } as const;
 
 /** The next full case study by order, wrapping from the last to the first. */
 export function nextCaseStudy(slug: string): Project | null {

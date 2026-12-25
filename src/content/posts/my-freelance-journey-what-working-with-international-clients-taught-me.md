@@ -1,14 +1,14 @@
 ---
-title: "My Freelance Journey: What Three Years of Working With International Clients Taught Me"
+title: "My Freelance Journey: What Working With International Clients Taught Me"
 legacyId: "My Freelance Journey: What Three Years of Working With International Clients Taught Me"
 date: "2026-04-15"
 tags: ["Freelancing","Career","AI Engineering","Personal","Btechkers"]
-excerpt: "I started freelancing as a second-year engineering student with no portfolio and one project. Three years and clients across three continents later, here is everything I wish I had known on day one."
+excerpt: "I started freelancing in my final year of engineering with no portfolio and one project. Clients in the US, Canada and Europe later, here is everything I wish I had known on day one."
 ---
 
-I started freelancing in 2022. I was a second-year B.Tech student in Surat with no real portfolio, no network, and a lot of confidence I had not yet earned.
+I started freelancing in June 2025, going into the final year of my B.Tech in Surat, with no real portfolio, no network, and a lot of confidence I had not yet earned.
 
-Three years later I have worked with startups and businesses across the US, Canada, and Europe. I built Btechkers as the vehicle for this work. And I learned more in those three years than I could have in a decade of classroom education.
+Since then I have worked with startups and businesses across the US, Canada, and Europe. I built Btechkers as the vehicle for this work. And I learned more in that time than I could have in a decade of classroom education.
 
 Here is what I wish someone had told me at the start.
 
@@ -58,4 +58,4 @@ Freelancing is not passive income or easy money. It is running a business, manag
 
 But the autonomy, the variety of problems, and the direct connection between your skill and your income make it unlike anything else.
 
-Three years in, I am still learning. But I would not trade it.
+I am still early in this, and still learning. But I would not trade it.

@@ -14,7 +14,8 @@ it('gives every project a focusable, described dot', () => {
   draw();
   expect(dots()).toHaveLength(12);
   expect(screen.getByRole('link', { name: 'Traffic-sign detection with YOLOv8 — Vision & generative' })).toHaveAttribute('href', '/work/traffic-sign-detection');
-  expect(screen.getByRole('link', { name: 'SEO, AEO & GEO for Strategic Layer — Search visibility' })).toHaveAttribute('href', '#strategic-layer-ai-search');
+  expect(screen.getByRole('link', { name: 'SEO, AEO & GEO for Strategic Layer — Search visibility' })).toHaveAttribute('href', '/work/strategic-layer-ai-search');
+  expect(screen.getByRole('link', { name: 'AI face swap in a Flutter app — Vision & generative' })).toHaveAttribute('href', '#flutter-face-swap');
   dots().forEach((a) => {
     const card = document.getElementById(a.getAttribute('aria-describedby')!);
     expect(card?.textContent).toMatch(/Open case study|See in the list/);

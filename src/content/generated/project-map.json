@@ -2,52 +2,52 @@
   "method": "similarity",
   "points": {
     "strategic-layer-ai-search": {
-      "x": 0.757,
-      "y": 0.368
+      "x": 0.707,
+      "y": 0.693
     },
     "thai-real-estate-chatbots": {
-      "x": 0.469,
-      "y": 0.211
+      "x": 0.202,
+      "y": 0.577
     },
     "propertyloop-fund-data-chatbot": {
       "x": 0.08,
-      "y": 0.553
+      "y": 0.672
     },
     "traffic-sign-detection": {
-      "x": 0.767,
+      "x": 0.736,
       "y": 0.08
     },
     "ai-trip-planner": {
-      "x": 0.632,
-      "y": 0.442
+      "x": 0.648,
+      "y": 0.511
     },
     "growth-automations": {
-      "x": 0.825,
-      "y": 0.45
+      "x": 0.829,
+      "y": 0.55
     },
     "flutter-face-swap": {
-      "x": 0.829,
-      "y": 0.218
+      "x": 0.839,
+      "y": 0.106
     },
     "review-draft-assistant": {
-      "x": 0.571,
-      "y": 0.275
+      "x": 0.532,
+      "y": 0.397
     },
     "music-recommender": {
-      "x": 0.853,
+      "x": 0.92,
       "y": 0.92
     },
     "spotify-power-bi-dashboard": {
-      "x": 0.784,
-      "y": 0.803
+      "x": 0.837,
+      "y": 0.813
     },
     "dsa-instructor-chatbot": {
-      "x": 0.116,
-      "y": 0.684
+      "x": 0.175,
+      "y": 0.657
     },
     "job-hunt-automation": {
       "x": 0.92,
-      "y": 0.717
+      "y": 0.83
     }
   }
 }

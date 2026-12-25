@@ -111,6 +111,8 @@ export const ProjectSchema = z
     links: z.object({
       live: z.string().url().optional(),
       demo: z.string().url().optional(),
+      /** A recording, never labelled as something to try. */
+      video: z.string().url().optional(),
       repo: z.string().url().optional(),
     }),
     body: z.object({ problem: text, built: text, result: text }).optional(),

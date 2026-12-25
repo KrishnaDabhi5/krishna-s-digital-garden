@@ -14,6 +14,11 @@
       "statusCode": 301
     },
     {
+      "source": "/writing/my-freelance-journey-what-three-years-of-working-with-international-clients-taught-me",
+      "destination": "/writing/my-freelance-journey-what-working-with-international-clients-taught-me",
+      "statusCode": 301
+    },
+    {
       "source": "/posts/ETL Pipeline Best Practices\\: Lessons From Building Real Pipelines",
       "destination": "/writing/etl-pipeline-best-practices-lessons-from-building-real-pipelines",
       "statusCode": 301
@@ -30,17 +35,17 @@
     },
     {
       "source": "/posts/My Freelance Journey\\: What Three Years of Working With International Clients Taught Me",
-      "destination": "/writing/my-freelance-journey-what-three-years-of-working-with-international-clients-taught-me",
+      "destination": "/writing/my-freelance-journey-what-working-with-international-clients-taught-me",
       "statusCode": 301
     },
     {
       "source": "/posts/My%20Freelance%20Journey\\:%20What%20Three%20Years%20of%20Working%20With%20International%20Clients%20Taught%20Me",
-      "destination": "/writing/my-freelance-journey-what-three-years-of-working-with-international-clients-taught-me",
+      "destination": "/writing/my-freelance-journey-what-working-with-international-clients-taught-me",
       "statusCode": 301
     },
     {
       "source": "/posts/My%20Freelance%20Journey%3A%20What%20Three%20Years%20of%20Working%20With%20International%20Clients%20Taught%20Me",
-      "destination": "/writing/my-freelance-journey-what-three-years-of-working-with-international-clients-taught-me",
+      "destination": "/writing/my-freelance-journey-what-working-with-international-clients-taught-me",
       "statusCode": 301
     },
     {

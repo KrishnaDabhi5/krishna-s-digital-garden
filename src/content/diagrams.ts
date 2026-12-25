@@ -5,6 +5,42 @@ import type { Diagram } from "./schema";
  * (summary, body or metrics); nothing here adds a fact. Projects without enough detail get no diagram.
  */
 export const DIAGRAMS: Record<string, Diagram> = {
+  "strategic-layer-ai-search": {
+    nodes: [
+      { id: "content", label: "Page content and FAQs", col: 0, row: 0 },
+      { id: "next", label: "Next.js static export", col: 1, row: 0 },
+      { id: "checks", label: "Build checks: title, canonical, JSON-LD", col: 2, row: 0 },
+      { id: "html", label: "Pre-rendered HTML, sitemap, llms.txt", col: 3, row: 0 },
+      { id: "engines", label: "Search engines and AI answer engines", col: 3, row: 1 },
+    ],
+    edges: [
+      { from: "content", to: "next" },
+      { from: "next", to: "checks" },
+      { from: "checks", to: "html" },
+      { from: "html", to: "engines" },
+    ],
+  },
+  "thai-real-estate-chatbots": {
+    nodes: [
+      { id: "buyer", label: "Buyer on the website", col: 0, row: 0 },
+      { id: "pub", label: "Public chatbot: gpt-4o-mini, EN/PL/TH", col: 1, row: 0 },
+      { id: "db", label: "PostgreSQL + pgvector listings", col: 2, row: 0 },
+      { id: "cards", label: "Property cards, viewings, leads", col: 3, row: 0 },
+      { id: "admin", label: "Company admins", col: 0, row: 1 },
+      { id: "adv", label: "Admin advisor: Claude", col: 1, row: 1 },
+      { id: "tools", label: "Reports, Drive, Gmail, Calendar (two-step confirm)", col: 2, row: 1 },
+      { id: "audit", label: "Audit log", col: 3, row: 1 },
+    ],
+    edges: [
+      { from: "buyer", to: "pub" },
+      { from: "pub", to: "db" },
+      { from: "db", to: "cards" },
+      { from: "admin", to: "adv" },
+      { from: "adv", to: "db" },
+      { from: "adv", to: "tools" },
+      { from: "tools", to: "audit" },
+    ],
+  },
   "propertyloop-fund-data-chatbot": {
     nodes: [
       { id: "ui", label: "Gradio chat", col: 0, row: 1 },

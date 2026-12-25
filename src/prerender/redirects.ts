@@ -5,6 +5,12 @@ export type Redirect = { source: string; destination: string; statusCode: 301 };
 export const STATIC_REDIRECTS: Redirect[] = [
   { source: "/projects", destination: "/work", statusCode: 301 },
   { source: "/posts", destination: "/writing", statusCode: 301 },
+  // Renamed Dec 2026: the old title said "Three Years"; Krishna has freelanced since June 2025.
+  {
+    source: "/writing/my-freelance-journey-what-three-years-of-working-with-international-clients-taught-me",
+    destination: "/writing/my-freelance-journey-what-working-with-international-clients-taught-me",
+    statusCode: 301,
+  },
 ];
 
 /** Vercel reads `source` as a path pattern: backslash-escape the characters that mean something there. */
