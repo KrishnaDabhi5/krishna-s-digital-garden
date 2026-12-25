@@ -16,31 +16,35 @@ const decodeHash = (hash: string) => {
 /**
  * A link to a new page opens it at the top (at once, not gliding), or at the #section it names.
  * The first load and Back/Forward are left to the browser, so hydration never moves a reader
- * who has already scrolled the prerendered page; so is a change to the query string alone.
+ * who has already scrolled the prerendered page. A replace (a filter press rewriting the query)
+ * keeps the reader where they are.
  */
 function useScrollOnNavigate() {
-  const { pathname, hash, search, key } = useLocation();
+  const { hash, key } = useLocation();
   const navigationType = useNavigationType();
-  const last = useRef({ key, place: pathname + hash, search });
+  const lastKey = useRef(key);
   useEffect(() => {
-    if (key === last.current.key) return;
-    // A filter change rewrites only the query string: the reader stays where they are.
-    const onlyQuery = pathname + hash === last.current.place && search !== last.current.search;
-    last.current = { key, place: pathname + hash, search };
-    if (navigationType === "POP" || onlyQuery) return;
+    if (key === lastKey.current) return;
+    lastKey.current = key;
+    if (navigationType === "POP" || navigationType === "REPLACE") return;
     if (hash) {
       document.getElementById(decodeHash(hash.slice(1)))?.scrollIntoView();
       return;
     }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
-  }, [pathname, hash, search, key, navigationType]);
+  }, [hash, key, navigationType]);
 }
 
-/** Pages opened from a link fade in; the first page does not, so prerendered text shows at once. */
+/**
+ * Pages opened from a link fade in; the first page does not, so prerendered text shows at once.
+ * Only a new path counts: a filter press changes the query, not the page.
+ */
 function usePageEnter() {
-  const { pathname, key } = useLocation();
-  const firstKey = useRef(key);
-  return { pathname, className: key === firstKey.current ? undefined : "page-enter" };
+  const { pathname } = useLocation();
+  const firstPath = useRef(pathname);
+  const moved = useRef(false);
+  if (pathname !== firstPath.current) moved.current = true;
+  return { pathname, className: moved.current ? "page-enter" : undefined };
 }
 
 export function Layout() {

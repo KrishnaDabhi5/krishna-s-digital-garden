@@ -54,3 +54,14 @@ it('keeps the scroll position when only the query string changes', async () => {
   await userEvent.click(within(screen.getByRole('group', { name: 'Filter by area' })).getByRole('button', { name: 'Automation' }));
   expect(scrollTo).not.toHaveBeenCalled();
 });
+it('does not fade the page when only the query string changes (a filter press)', async () => {
+  const { container } = at('/work');
+  await userEvent.click(within(screen.getByRole('group', { name: 'Filter by area' })).getByRole('button', { name: 'Automation' }));
+  expect(container.querySelector('.page-enter')).toBeNull();
+});
+it('still opens a new page at the top after filtering on /work', async () => {
+  at('/work?area=automation');
+  scrollTo.mockClear();
+  await openWork();
+  expect(scrollTo).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'instant' });
+});

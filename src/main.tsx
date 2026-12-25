@@ -16,3 +16,5 @@ const app = (
 // Prerendered pages arrive with markup to hydrate; dev and the legacy fallback page arrive empty.
 if (container.firstElementChild) hydrateRoot(container, app);
 else createRoot(container).render(app);
+// The app has started: scroll reveals wait for the reader instead of the no-script 3 s fallback.
+document.documentElement.classList.add("hydrated");

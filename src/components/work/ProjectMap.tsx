@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, MouseEvent } from "react";
 import { Link } from "react-router-dom";
 import generated from "@/content/generated/project-map.json";
 import { mapPoint, type ProjectMapData } from "@/content/projectMap";
@@ -14,13 +14,14 @@ const CAPTIONS: Record<ProjectMapData["method"], string> = {
   topic: "Each dot is a project, grouped by topic.",
 };
 
-type Props = { projects: Project[]; filters: WorkFilters };
+/** onShowInList: a dimmed brief dot's row is filtered out of the list, so the page clears the filters and shows it. */
+type Props = { projects: Project[]; filters: WorkFilters; onShowInList?: (slug: string) => void };
 
 /**
  * Every project as a dot on a plane. Tab reaches each dot in reading order (top to bottom, then left to right);
  * focus or hover shows its card. Dots the filters exclude dim but stay reachable. The list below is the full alternative.
  */
-export function ProjectMap({ projects, filters }: Props) {
+export function ProjectMap({ projects, filters, onShowInList }: Props) {
   const kept = new Set(filterProjects(projects, filters).map((p) => p.slug));
   const dots = projects
     .map((p) => ({ p, at: mapPoint(p, map) }))
@@ -39,12 +40,24 @@ export function ProjectMap({ projects, filters }: Props) {
             "aria-describedby": cardId,
             "data-dim": kept.has(p.slug) ? undefined : "",
           };
+          const showHidden =
+            !kept.has(p.slug) && onShowInList
+              ? (e: MouseEvent) => {
+                  e.preventDefault();
+                  onShowInList(p.slug);
+                }
+              : undefined;
           return (
             <li key={p.slug}>
-              {p.status === "full" ? <Link to={`/work/${p.slug}`} {...dotProps} /> : <a href={`#${p.slug}`} {...dotProps} />}
+              {p.status === "full" ? (
+                <Link to={`/work/${p.slug}`} {...dotProps} />
+              ) : (
+                <a href={`#${p.slug}`} onClick={showHidden} {...dotProps} />
+              )}
               <div id={cardId} className={`map-card${at.x > 0.62 ? " map-card--left" : ""}`} style={place}>
                 <span className="mono-label">{AREA_LABELS[area]}</span>
                 <strong className="map-card__title">{p.title}</strong>
+                {p.context && <span className="map-card__context">{p.context}</span>}
                 <span className="map-card__outcome">{projectOutcome(p)}</span>
                 <span className="map-card__cta">{p.status === "full" ? "Open case study →" : "See in the list ↓"}</span>
               </div>

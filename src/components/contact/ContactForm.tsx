@@ -14,6 +14,9 @@ import {
 
 const EMPTY: ContactValues = { name: "", email: "", company: "", message: "", what: "", timeline: "", budget: "", roleTitle: "", jobUrl: "", website: "" };
 
+/** True when a form service is configured; otherwise Send hands the message to the visitor's email app. */
+const DIRECT = Boolean(import.meta.env.VITE_FORM_ENDPOINT && import.meta.env.VITE_FORM_KEY);
+
 type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 const MESSAGES: Record<Exclude<Status, "idle" | "sending">, string> = {
   sent: "Thanks — I'll reply within two working days.",
@@ -145,7 +148,7 @@ export function ContactForm({ intent }: { intent: Intent }) {
           <span>{status === "sending" ? "Sending…" : "Send"}</span>
         </button>
         <p id={`${formId}-note`} className="mono-label">
-          Goes straight to my inbox. No phone number needed.
+          {DIRECT ? "Goes straight to my inbox." : "Send opens your email app with the message ready."} No phone number needed.
         </p>
       </div>
       <p role="status" className="contact-form__status">

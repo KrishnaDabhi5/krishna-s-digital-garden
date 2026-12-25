@@ -136,6 +136,8 @@
 
   html {
     scroll-behavior: smooth;
+    /* Every #target clears the sticky header (77px tall). */
+    scroll-padding-top: 96px;
   }
 
   body {
@@ -867,7 +869,9 @@ html:not(.dark) .theme-icon-sun {
     transition:
       opacity 0.6s ease-out,
       transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-    /* If the script never arrives, show the text anyway after 3 s. */
+  }
+  /* If the script never starts, show the text anyway after 3 s. */
+  .js:not(.hydrated) .reveal {
     animation: kd-reveal-fallback 0.01s 3s forwards;
   }
   .js .reveal.is-in {
@@ -946,8 +950,8 @@ html:not(.dark) .theme-icon-sun {
   }
   .project-map__plane {
     position: relative;
+    /* No min-height: through the aspect ratio it became a 640px minimum width. Hidden below 600px anyway. */
     aspect-ratio: 16 / 8;
-    min-height: 320px;
     border: 1px solid var(--line);
     border-radius: 20px;
     background:
@@ -990,8 +994,7 @@ html:not(.dark) .theme-icon-sun {
     background: hsl(var(--background));
     box-shadow: 0 12px 32px rgb(0 0 0 / 0.14);
     transform: translate(14px, 14px);
-    opacity: 0;
-    visibility: hidden;
+    display: none;
     pointer-events: none;
     transition: opacity 0.18s;
   }
@@ -1000,12 +1003,17 @@ html:not(.dark) .theme-icon-sun {
   }
   .project-map__plane li:hover .map-card,
   .map-dot:focus-visible + .map-card {
-    opacity: 1;
-    visibility: visible;
+    display: grid;
+    animation: kd-tag-in 0.18s;
   }
   .map-card__title {
     font-weight: 500;
     line-height: 1.25;
+  }
+  .map-card__context,
+  .work-card__meta {
+    font-size: 0.85rem;
+    color: hsl(var(--muted-foreground));
   }
   .map-card__outcome {
     font-size: 0.92rem;
@@ -1225,9 +1233,6 @@ html:not(.dark) .theme-icon-sun {
   .toc a:hover,
   .toc a:focus-visible {
     color: hsl(var(--foreground));
-  }
-  .prose-article h2[id] {
-    scroll-margin-top: 96px;
   }
   .reading-progress {
     position: fixed;
@@ -1951,9 +1956,6 @@ html:not(.dark) .theme-icon-sun {
   .form-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .services {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .project-map {
     display: none;
   }
@@ -2014,6 +2016,13 @@ html:not(.dark) .theme-icon-sun {
   }
 }
 
+/* After the 980px block on purpose: on phones the services drop to one column. */
+@media (max-width: 600px) {
+  .services {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 440px) {
   .brand small {
     display: none;
@@ -2023,6 +2032,9 @@ html:not(.dark) .theme-icon-sun {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .map-card {
+    animation: none !important;
   }
   .ambient__beams,
   .avail__dot,

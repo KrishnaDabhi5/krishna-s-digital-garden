@@ -14,9 +14,20 @@ export default function Work() {
   // The prerendered page has no query string, so filters start empty and the URL's apply after mount.
   const [filters, setFilters] = useState<WorkFilters>(NO_FILTERS);
   useEffect(() => setFilters(parseWorkFilters(search)), [search]);
+  // A dimmed brief-project dot clears the filters, then its row is scrolled to once it is back in the list.
+  const [pending, setPending] = useState<string | null>(null);
+  useEffect(() => {
+    if (!pending) return;
+    document.getElementById(pending)?.scrollIntoView?.();
+    setPending(null);
+  }, [pending, filters]);
   const change = (next: WorkFilters) => {
     setFilters(next);
     navigate({ search: filtersToSearch(next) }, { replace: true });
+  };
+  const showInList = (slug: string) => {
+    setPending(slug);
+    change(NO_FILTERS);
   };
 
   return (
@@ -27,7 +38,7 @@ export default function Work() {
         <p className="lede">Client work, projects from my time at Sparkbeta Tech, and college and personal builds.</p>
       </header>
       <FilterChips filters={filters} onChange={change} />
-      <ProjectMap projects={projects} filters={filters} />
+      <ProjectMap projects={projects} filters={filters} onShowInList={showInList} />
       <ProjectList filters={filters} />
     </div>
   );

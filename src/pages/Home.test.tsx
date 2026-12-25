@@ -47,3 +47,8 @@ it('ends with the two doors', () => {
   const hrefs = within(section('Hiring, or have a project?')).getAllByRole('link').map((a) => a.getAttribute('href'));
   expect(hrefs).toEqual(['/about#experience', '/contact?intent=project']);
 });
+it('says on the Home card that PropertyLoop was a take-home task', () => {
+  at('/');
+  const card = within(section('Selected work')).getByRole('heading', { level: 3, name: /PropertyLoop/ }).closest('article')!;
+  expect(card).toHaveTextContent("Take-home task in PropertyLoop's hiring process");
+});

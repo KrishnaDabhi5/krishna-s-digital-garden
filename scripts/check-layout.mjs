@@ -67,7 +67,7 @@ const pages = [
   "/work/trafic-sign",
 ];
 const NOT_FOUND = "/work/trafic-sign";
-const widths = [...Array.from({ length: 17 }, (_, i) => 320 + i * 10), 600, 768, 800, 981, 1024, 1280, 1440, 1920];
+const widths = [...Array.from({ length: 17 }, (_, i) => 320 + i * 10), 600, 610, 620, 640, 667, 700, 740, 768, 800, 981, 1024, 1280, 1440, 1920];
 const temps = [0, 0.45, 0.85, 1.3];
 const problems = [];
 
@@ -81,7 +81,10 @@ const MEASURE = `(() => {
     .slice(-3).map((e) => e.tagName.toLowerCase() + '.' + String(e.className).split(' ')[0]) : [];
   // On laptops and wider, a case-study diagram fits without its own sideways scrollbar.
   const clipped = w >= 1000 ? [...document.querySelectorAll('.arch__scroll')].filter((el) => el.scrollWidth > el.clientWidth + 1).length : 0;
-  return { sw, broken, over, clipped };
+  // On phones, the Home services sit in one column.
+  const services = document.querySelector('.services');
+  const cramped = services && w <= 600 ? getComputedStyle(services).gridTemplateColumns.split(' ').length > 1 : false;
+  return { sw, broken, over, clipped, cramped };
 })()`;
 
 async function open(url, width) {
@@ -124,7 +127,7 @@ for (const width of widths) {
         })()`);
       }
       const r = await evaluate(MEASURE);
-      if (r.sw > width || r.broken.length || r.clipped) problems.push({ kind: "layout", url, width, t, ...r });
+      if (r.sw > width || r.broken.length || r.clipped || r.cramped) problems.push({ kind: "layout", url, width, t, ...r });
     }
   }
 }
@@ -145,6 +148,36 @@ for (const width of [360, 800]) {
   })()`);
   if (r !== "ok") problems.push({ kind: "menu", width, result: r });
 }
+
+// 4. A link to a #section lands with the section's title below the sticky header,
+//    whether the page is loaded at that address or opened from a link on Home.
+const TITLE_CLEARS_HEADER = (id) => `(() => {
+  const el = document.getElementById(${JSON.stringify(id)});
+  const header = document.querySelector('.site-header');
+  if (!el) return 'missing #' + ${JSON.stringify(id)};
+  const top = el.getBoundingClientRect().top, bottom = header.getBoundingClientRect().bottom;
+  return top >= bottom - 1 ? 'ok' : 'title at ' + Math.round(top) + 'px, header ends at ' + Math.round(bottom) + 'px';
+})()`;
+for (const width of [390, 1280]) {
+  for (const [url, id] of [["/work#thai-real-estate-chatbots", "thai-real-estate-chatbots"], ["/about#experience", "experience"]]) {
+    await open(url, width);
+    const r = await evaluate(TITLE_CLEARS_HEADER(id));
+    if (r !== "ok") problems.push({ kind: "anchor", how: "load", url, width, result: r });
+  }
+  for (const [href, id] of [["/work#thai-real-estate-chatbots", "thai-real-estate-chatbots"], ["/about#experience", "experience"]]) {
+    await open("/", width);
+    await evaluate(`document.querySelector('a[href="${href}"]').click()`);
+    await sleep(900);
+    const r = await evaluate(TITLE_CLEARS_HEADER(id));
+    if (r !== "ok") problems.push({ kind: "anchor", how: "click from Home", href, width, result: r });
+  }
+}
+
+// 5. Scroll reveals wait for the reader: below the fold on Home, nothing has revealed itself after 4.5 s.
+await open("/", 1280);
+await sleep(3400);
+const early = await evaluate(`[...document.querySelectorAll('.reveal')].filter((el) => el.getBoundingClientRect().top > innerHeight && Number(getComputedStyle(el).opacity) > 0.5).length`);
+if (early) problems.push({ kind: "reveal", result: `${early} section(s) below the fold revealed themselves without scrolling` });
 
 console.log(JSON.stringify(problems, null, 1));
 console.log(`checked ${pages.length} pages x ${widths.length} widths (Home x ${temps.length} temperatures), console by day and night: ${problems.length} problem(s)`);
