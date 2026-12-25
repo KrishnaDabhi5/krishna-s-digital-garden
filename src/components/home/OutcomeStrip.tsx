@@ -7,7 +7,7 @@ export function OutcomeStrip() {
       {OUTCOMES.map((o) => (
         <li key={o}>
           {o}
-          <span className="outcomes__star" aria-hidden="true">✦</span>
+          <span className="outcomes__star" aria-hidden="true">✳</span>
         </li>
       ))}
     </ul>

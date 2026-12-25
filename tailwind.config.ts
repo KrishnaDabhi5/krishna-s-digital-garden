@@ -15,9 +15,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        serif: ['"Martian Mono Variable"', 'ui-monospace', 'monospace'],
         sans: ['"Inter Tight Variable"', '"Inter Tight"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', 'ui-monospace', '"Cascadia Mono"', 'monospace'],
+        mono: ['"JetBrains Mono Variable"', 'ui-monospace', '"Cascadia Mono"', 'monospace'],
       },
       colors: {
         kd: {
