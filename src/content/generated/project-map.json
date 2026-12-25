@@ -1,0 +1,53 @@
+{
+  "method": "similarity",
+  "points": {
+    "strategic-layer-ai-search": {
+      "x": 0.757,
+      "y": 0.368
+    },
+    "thai-real-estate-chatbots": {
+      "x": 0.469,
+      "y": 0.211
+    },
+    "propertyloop-fund-data-chatbot": {
+      "x": 0.08,
+      "y": 0.553
+    },
+    "traffic-sign-detection": {
+      "x": 0.767,
+      "y": 0.08
+    },
+    "ai-trip-planner": {
+      "x": 0.632,
+      "y": 0.442
+    },
+    "growth-automations": {
+      "x": 0.825,
+      "y": 0.45
+    },
+    "flutter-face-swap": {
+      "x": 0.829,
+      "y": 0.218
+    },
+    "review-draft-assistant": {
+      "x": 0.571,
+      "y": 0.275
+    },
+    "music-recommender": {
+      "x": 0.853,
+      "y": 0.92
+    },
+    "spotify-power-bi-dashboard": {
+      "x": 0.784,
+      "y": 0.803
+    },
+    "dsa-instructor-chatbot": {
+      "x": 0.116,
+      "y": 0.684
+    },
+    "job-hunt-automation": {
+      "x": 0.92,
+      "y": 0.717
+    }
+  }
+}

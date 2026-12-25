@@ -3,6 +3,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { StreamTitle } from "@/components/site/StreamTitle";
 import { FilterChips } from "@/components/work/FilterChips";
 import { ProjectList } from "@/components/work/ProjectList";
+import { ProjectMap } from "@/components/work/ProjectMap";
+import { projects } from "@/content/projects";
 import { filtersToSearch, NO_FILTERS, parseWorkFilters, type WorkFilters } from "@/content/workFilters";
 import { Seo } from "@/seo/Seo";
 
@@ -25,6 +27,7 @@ export default function Work() {
         <p className="lede">Client work, projects from my time at Sparkbeta Tech, and college and personal builds.</p>
       </header>
       <FilterChips filters={filters} onChange={change} />
+      <ProjectMap projects={projects} filters={filters} />
       <ProjectList filters={filters} />
     </div>
   );

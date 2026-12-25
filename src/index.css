@@ -61,6 +61,12 @@
     /* Mockup v4 tokens */
     --line: rgba(98, 57, 39, 0.18);
     --gold-ui: #8a5a2b;
+    --area-rag-chatbots: #8a4a26;
+    --area-automation: #2e6a4c;
+    --area-search-visibility: #2b5c8c;
+    --area-vision-generative: #8c3760;
+    --area-data-analytics: #6a5718;
+    --area-llm-apps: #5b4791;
     --emph: #623927;
     --box: #8a5a2b;
     --tag-ink: #fbf6ee;
@@ -106,6 +112,12 @@
 
     --line: rgba(233, 207, 170, 0.16);
     --gold-ui: #d9a87c;
+    --area-rag-chatbots: #e8a57c;
+    --area-automation: #86cfa6;
+    --area-search-visibility: #8fbde9;
+    --area-vision-generative: #eb9cc0;
+    --area-data-analytics: #dcc276;
+    --area-llm-apps: #b9a8f0;
     --emph: #d9a87c;
     --box: #d9a87c;
     --tag-ink: #1a0f0a;
@@ -593,6 +605,104 @@ html:not(.dark) .theme-icon-sun {
     gap: 8px;
     padding: 22px 0;
     border-bottom: 1px solid var(--line);
+  }
+  /* Project map */
+  .project-map {
+    margin: 28px 0 8px;
+  }
+  .project-map__plane {
+    position: relative;
+    aspect-ratio: 16 / 8;
+    min-height: 320px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background:
+      radial-gradient(circle at 30% 30%, hsl(var(--card) / 0.7), transparent 60%),
+      radial-gradient(circle at 75% 75%, hsl(var(--card) / 0.5), transparent 55%);
+  }
+  .map-dot {
+    position: absolute;
+    z-index: 1;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border-radius: 50%;
+    background: var(--dot);
+    box-shadow: 0 0 0 4px hsl(var(--background)), 0 0 0 5px var(--dot);
+    transition:
+      transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.25s;
+  }
+  .map-dot:hover,
+  .map-dot:focus-visible {
+    transform: scale(1.35);
+    outline: none;
+  }
+  .map-dot:focus-visible {
+    box-shadow: 0 0 0 4px hsl(var(--background)), 0 0 0 6px var(--gold-ui);
+  }
+  .map-dot[data-dim] {
+    opacity: 0.3;
+  }
+  .map-card {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    gap: 4px;
+    width: min(280px, 70vw);
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: hsl(var(--background));
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.14);
+    transform: translate(14px, 14px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.18s;
+  }
+  .map-card--left {
+    transform: translate(calc(-100% - 14px), 14px);
+  }
+  .project-map__plane li:hover .map-card,
+  .map-dot:focus-visible + .map-card {
+    opacity: 1;
+    visibility: visible;
+  }
+  .map-card__title {
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .map-card__outcome {
+    font-size: 0.92rem;
+    color: hsl(var(--muted-foreground));
+  }
+  .map-card__cta {
+    margin-top: 4px;
+    font-size: 0.85rem;
+    color: var(--emph);
+  }
+  .project-map__caption {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 0.92rem;
+    color: hsl(var(--muted-foreground));
+  }
+  .project-map__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font: 500 12px/1.4 "IBM Plex Mono", ui-monospace, monospace;
+  }
+  .project-map__legend li::before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--dot);
   }
   .work-filters {
     display: grid;
@@ -1415,6 +1525,9 @@ html:not(.dark) .theme-icon-sun {
 }
 
 @media (max-width: 600px) {
+  .project-map {
+    display: none;
+  }
   .post-nav {
     grid-template-columns: 1fr;
   }
