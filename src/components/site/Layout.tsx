@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Outlet, useLocation, useNavigationType } from "react-router-dom";
+import { AskPalette } from "@/components/ask/AskPalette";
+import { AskProvider } from "@/components/ask/AskProvider";
 import { Ambient } from "./Ambient";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
@@ -51,6 +53,7 @@ export function Layout() {
   useScrollOnNavigate();
   const page = usePageEnter();
   return (
+    <AskProvider>
     <div className="site">
       <Ambient />
       <SiteHeader />
@@ -60,6 +63,8 @@ export function Layout() {
         </div>
       </main>
       <SiteFooter />
+      <AskPalette />
     </div>
+    </AskProvider>
   );
 }

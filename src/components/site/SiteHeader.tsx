@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { AskButton } from "@/components/ask/AskButton";
 import { profile } from "@/content/profile";
 import { MobileMenu } from "./MobileMenu";
 import { NAV_ITEMS } from "./nav";
@@ -38,6 +39,7 @@ export function SiteHeader() {
             Available
             <span className="sr-only">: {profile.availability.summary}</span>
           </span>
+          <AskButton />
           <ThemeToggle />
           <MobileMenu />
         </div>
