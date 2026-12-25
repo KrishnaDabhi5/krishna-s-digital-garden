@@ -33,6 +33,12 @@ describe('routes', () => {
     expect(within(nav).getByRole('link', { name: 'Work' })).toHaveAttribute('aria-current', 'page');
     expect(within(nav).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/work', '/lab', '/writing', '/about', '/contact']);
   });
+  it('closes the mobile menu when you pick the page you are on', async () => {
+    at('/');
+    await userEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+    await userEvent.click(within(screen.getByRole('dialog')).getByRole('link', { name: 'Home' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
   it('opens and closes the mobile menu from the keyboard', async () => {
     at('/');
     await userEvent.click(screen.getByRole('button', { name: 'Open menu' }));

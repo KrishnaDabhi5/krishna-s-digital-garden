@@ -21,11 +21,11 @@ export function MobileMenu() {
       <SheetContent side="right" className="mobile-menu w-full max-w-none sm:max-w-none" aria-describedby={undefined}>
         <SheetTitle className="mono-label">Menu</SheetTitle>
         <nav aria-label="Mobile" className="mobile-menu__links">
-          <NavLink to="/" end>
+          <NavLink to="/" end onClick={() => setOpen(false)}>
             Home
           </NavLink>
           {NAV_ITEMS.map((item) => (
-            <NavLink key={item.to} to={item.to}>
+            <NavLink key={item.to} to={item.to} onClick={() => setOpen(false)}>
               {item.label}
             </NavLink>
           ))}
