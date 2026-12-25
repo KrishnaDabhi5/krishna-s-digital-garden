@@ -31,3 +31,14 @@ for (const page of pages) {
 
 if (!/<div id="root"><\/div>/.test(read("spa.html"))) fail("spa.html", "#root should be empty");
 console.log("ok spa.html");
+
+const routes = server.getPrerenderRoutes();
+const sitemap = read("sitemap.xml");
+if ((sitemap.match(/<loc>/g) ?? []).length !== routes.length) fail("sitemap.xml", `expected ${routes.length} URLs`);
+console.log("ok sitemap.xml");
+if (!/^Sitemap: https:\/\/krishnadabhi\.vercel\.app\/sitemap\.xml$/m.test(read("robots.txt"))) fail("robots.txt", "no Sitemap line");
+console.log("ok robots.txt");
+if (!read("llms.txt").startsWith("# ")) fail("llms.txt", "no title line");
+console.log("ok llms.txt");
+if (!/<rss version="2.0"[\s\S]*<item>/.test(read("rss.xml"))) fail("rss.xml", "no items");
+console.log("ok rss.xml");

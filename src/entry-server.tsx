@@ -3,6 +3,7 @@ import { HelmetProvider, type HelmetServerState } from "react-helmet-async";
 import { StaticRouter } from "react-router-dom/server";
 import App from "./App";
 
+export { buildLlmsTxt, buildRobots, buildRss, buildSitemap } from "./prerender/feeds";
 export { getPrerenderRoutes } from "./prerender/routes";
 
 // Collect head tags into the context instead of touching a document.

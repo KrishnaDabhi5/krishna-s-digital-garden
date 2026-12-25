@@ -32,3 +32,10 @@ write("404.html", fill(missing.head, missing.html));
 // Legacy /posts/:id links land here; the browser renders the redirect.
 const home = server.render("/");
 write("spa.html", fill(`${home.head}<meta name="robots" content="noindex">`, ""));
+
+// Crawler files. lastmod is the build date.
+const today = new Date().toISOString().slice(0, 10);
+write("sitemap.xml", server.buildSitemap(server.getPrerenderRoutes(), today));
+write("robots.txt", server.buildRobots());
+write("llms.txt", server.buildLlmsTxt());
+write("rss.xml", server.buildRss());
