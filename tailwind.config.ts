@@ -17,8 +17,17 @@ export default {
       fontFamily: {
         serif: ['Newsreader', 'Georgia', 'serif'],
         sans: ['Newsreader', 'Georgia', 'serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', '"Cascadia Mono"', 'monospace'],
       },
       colors: {
+        kd: {
+          espresso: "#1C110B",
+          coffee: "#623927",
+          gold: "#D9A87C",
+          goldDeep: "#8A5A2B",
+          cream: "#F2EBE0",
+          sun: "#FBF6EE",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

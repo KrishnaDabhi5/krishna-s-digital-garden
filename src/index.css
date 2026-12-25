@@ -1,8 +1,6 @@
-@import '@fontsource/merriweather/400.css';
-@import '@fontsource/merriweather/700.css';
-@import '@fontsource/inter/400.css';
-@import '@fontsource/inter/500.css';
-@import '@fontsource/inter/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/ibm-plex-mono/600.css';
 
  @font-face {
    font-family: 'Newsreader';
@@ -25,77 +23,97 @@
 @tailwind utilities;
 
 @layer base {
+  /* Look A "Sunlit cream" (day). Palette taken from Krishna's portrait. */
   :root {
-    /* Warm Cream/Beige Light Theme */
-    --background: 57.45 100% 90.78%;
-    --foreground: 0 0% 18%;
+    --background: 37 41% 91%;
+    --foreground: 21 44% 8%;
 
-    --card: 57 55% 88%;
-    --card-foreground: 0 0% 18%;
+    --card: 37 33% 86%;
+    --card-foreground: 21 44% 8%;
 
-    --popover: 45 33% 97%;
-    --popover-foreground: 0 0% 18%;
+    --popover: 37 33% 86%;
+    --popover-foreground: 21 44% 8%;
 
-    /* Muted Forest Green */
-    --primary: 153 27% 28%;
-    --primary-foreground: 45 33% 97%;
+    --primary: 18 43% 27%;
+    --primary-foreground: 37 62% 96%;
 
-    --secondary: 43 20% 90%;
-    --secondary-foreground: 0 0% 33%;
+    --secondary: 37 33% 86%;
+    --secondary-foreground: 29 22% 35%;
 
-    --muted: 43 20% 90%;
-    --muted-foreground: 0 0% 33%;
+    --muted: 37 33% 86%;
+    --muted-foreground: 29 22% 35%;
 
-    --accent: 153 27% 28%;
-    --accent-foreground: 45 33% 97%;
+    --accent: 37 33% 86%;
+    --accent-foreground: 29 22% 35%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 40 18% 85%;
-    --input: 40 18% 85%;
-    --ring: 153 27% 28%;
+    --border: 29 24% 80%;
+    --input: 29 24% 80%;
+    --ring: 18 43% 27%;
 
     --radius: 0.75rem;
 
-    /* Custom tokens */
-    --text-secondary: 0 0% 33%;
-    --link-hover: 153 35% 22%;
+    --text-secondary: 29 22% 35%;
+    --link-hover: 19 41% 34%;
+
+    /* Mockup v4 tokens */
+    --line: rgba(98, 57, 39, 0.18);
+    --gold-ui: #8a5a2b;
+    --emph: #623927;
+    --box: #8a5a2b;
+    --tag-ink: #fbf6ee;
+    --beam: rgba(255, 251, 244, 0.75);
+    --tk1: 217 168 124;
+    --tk2: 198 180 156;
+    --tk3: 122 74 51;
+    --tk-mul: 1;
   }
 
+  /* Look B "Espresso" (night). */
   .dark {
-    /* Soft Black Dark Theme */
-    --background: 0 0% 8%;
-    --foreground: 0 0% 92%;
+    --background: 19 44% 7%;
+    --foreground: 37 41% 91%;
 
-    --card: 0 0% 12%;
-    --card-foreground: 0 0% 92%;
+    --card: 21 43% 10%;
+    --card-foreground: 37 41% 91%;
 
-    --popover: 0 0% 8%;
-    --popover-foreground: 0 0% 92%;
+    --popover: 21 43% 10%;
+    --popover-foreground: 37 41% 91%;
 
-    /* Sage Green for dark mode */
-    --primary: 143 25% 58%;
-    --primary-foreground: 0 0% 8%;
+    --primary: 28 55% 67%;
+    --primary-foreground: 19 44% 7%;
 
-    --secondary: 0 0% 15%;
-    --secondary-foreground: 0 0% 63%;
+    --secondary: 21 43% 10%;
+    --secondary-foreground: 34 23% 67%;
 
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 63%;
+    --muted: 21 43% 10%;
+    --muted-foreground: 34 23% 67%;
 
-    --accent: 143 25% 58%;
-    --accent-foreground: 0 0% 8%;
+    --accent: 21 43% 10%;
+    --accent-foreground: 34 23% 67%;
 
     --destructive: 0 63% 31%;
     --destructive-foreground: 0 0% 92%;
 
-    --border: 0 0% 18%;
-    --input: 0 0% 18%;
-    --ring: 143 25% 58%;
+    --border: 26 24% 19%;
+    --input: 26 24% 19%;
+    --ring: 28 55% 67%;
 
-    --text-secondary: 0 0% 63%;
-    --link-hover: 143 30% 68%;
+    --text-secondary: 34 23% 67%;
+    --link-hover: 35 59% 79%;
+
+    --line: rgba(233, 207, 170, 0.16);
+    --gold-ui: #d9a87c;
+    --emph: #d9a87c;
+    --box: #d9a87c;
+    --tag-ink: #1a0f0a;
+    --beam: rgba(217, 168, 124, 0.1);
+    --tk1: 217 168 124;
+    --tk2: 160 100 70;
+    --tk3: 242 235 224;
+    --tk-mul: 0.68;
   }
 }
 
@@ -272,4 +290,24 @@
 
 .prose-article .katex {
   font-size: 1.1em;
+}
+
+/* Day/night circular reveal (View Transitions). The clip-path animation runs from ThemeProvider. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Pause CSS transitions while the new look is revealed, so it appears crisp. */
+.vt *,
+.vt *::before,
+.vt *::after {
+  transition: none !important;
+}
+
+/* The toggle shows a moon by day and a sun by night. */
+.dark .theme-icon-moon,
+html:not(.dark) .theme-icon-sun {
+  display: none;
 }
