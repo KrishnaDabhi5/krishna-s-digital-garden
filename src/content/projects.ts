@@ -302,3 +302,14 @@ export function getProjectGroups(): { kind: Kind; label: string; projects: Proje
     projects: projects.filter((p) => p.kind === kind).sort(byOrder),
   }));
 }
+
+/** The context line under a project title: client or company · role · period. A stated context wins. */
+export function projectMeta(p: Project): string {
+  if (p.context) return p.context;
+  const client = p.client
+    ? p.client.shown && p.client.name
+      ? `${p.client.name} (${p.client.descriptor})`
+      : p.client.descriptor.charAt(0).toUpperCase() + p.client.descriptor.slice(1)
+    : undefined;
+  return [client, p.role, p.period].filter(Boolean).join(" · ");
+}

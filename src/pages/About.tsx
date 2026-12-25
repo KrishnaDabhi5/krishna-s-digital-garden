@@ -1,0 +1,101 @@
+import { Link } from "react-router-dom";
+import { profile } from "@/content/profile";
+import { site } from "@/content/site";
+import { formatRange } from "@/lib/dates";
+
+export default function About() {
+  return (
+    <div className="page page--narrow">
+      <header className="page-head">
+        <h1 className="page-title">About</h1>
+        {profile.bio.map((paragraph) => (
+          <p key={paragraph} className="lede">
+            {paragraph}
+          </p>
+        ))}
+      </header>
+
+      <section id="experience" className="page-section" aria-labelledby="experience-title">
+        <h2 id="experience-title" className="section-title">
+          Experience
+        </h2>
+        <ol className="timeline">
+          {profile.experience.map((job) => (
+            <li key={`${job.role}-${job.start}`} className="timeline__item">
+              <p className="mono-label">{formatRange(job.start, job.end)}</p>
+              <h3 className="timeline__title">
+                {job.role}
+                {job.org !== "Freelance" && <span>, {job.org}</span>}
+              </h3>
+              <p className="work-item__meta">{job.place}</p>
+              <ul className="timeline__points">
+                {job.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+          {profile.education.map((edu) => (
+            <li key={edu.degree} className="timeline__item">
+              <p className="mono-label">
+                {edu.start} – {edu.end}
+              </p>
+              <h3 className="timeline__title">{edu.degree}</h3>
+              <p className="work-item__meta">
+                {edu.school} · {edu.grade}
+              </p>
+            </li>
+          ))}
+        </ol>
+        <p className="doors">
+          <a href={site.resumeUrl} target="_blank" rel="noopener noreferrer" className="text-link">
+            View my résumé ↗
+          </a>
+          <Link to="/contact?intent=role" className="text-link">
+            Hiring? Get in touch →
+          </Link>
+        </p>
+      </section>
+
+      <section className="page-section" aria-labelledby="skills-title">
+        <h2 id="skills-title" className="section-title">
+          Skills
+        </h2>
+        {profile.skills.map((group) => (
+          <div key={group.group} className="skill-group">
+            <h3 className="mono-label">{group.group}</h3>
+            <ul className="chips">
+              {group.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      <section className="page-section" aria-labelledby="certs-title">
+        <h2 id="certs-title" className="section-title">
+          Certifications
+        </h2>
+        <ul className="plain-list">
+          {profile.certifications.map((cert) => (
+            <li key={cert}>{cert}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="page-section" aria-labelledby="languages-title">
+        <h2 id="languages-title" className="section-title">
+          Languages
+        </h2>
+        <ul className="plain-list">
+          {profile.languages.map((language) => (
+            <li key={language.name}>
+              {language.name} <span className="text-secondary">({language.level})</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
+}

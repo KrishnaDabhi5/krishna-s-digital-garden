@@ -41,6 +41,10 @@ if (typeof window !== "undefined") {
     }
   }
   window.IntersectionObserver = InView as unknown as typeof IntersectionObserver;
+
+  // jsdom has no layout, so scrolling is a no-op here.
+  window.scrollTo = (() => {}) as typeof window.scrollTo;
+  if (!Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {};
 }
 
 afterEach(() => {

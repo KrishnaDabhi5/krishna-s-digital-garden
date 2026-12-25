@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
-import { Post } from "@/content/posts";
+import type { SitePost } from "@/content/posts";
 import { cn } from "@/lib/utils";
 
 interface PostCardProps {
-  post: Post;
+  post: SitePost;
 }
 
 const PostCard = ({ post }: PostCardProps) => {
@@ -54,7 +54,7 @@ const PostCard = ({ post }: PostCardProps) => {
 
   return (
     <Link
-      to={`/posts/${post.id}`}
+      to={`/writing/${post.slug}`}
       className={className}
     >
       {content}

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { projects, getProject, getFeaturedProjects, getProjectGroups } from './projects';
+import { projects, getProject, getFeaturedProjects, getProjectGroups, projectMeta } from './projects';
 
 describe('projects', () => {
   it('has twelve projects with unique kebab-case slugs', () => {
@@ -31,4 +31,13 @@ describe('projects', () => {
     ]));
   it('groups by kind in the agreed order', () =>
     expect(getProjectGroups().map((g) => g.label)).toEqual(['Client work', 'Sparkbeta Tech', 'College & personal']));
+});
+
+describe('projectMeta', () => {
+  it.each([
+    ['propertyloop-fund-data-chatbot', "Take-home task in PropertyLoop's hiring process, January 2026"],
+    ['strategic-layer-ai-search', "Strategic Layer (Rick Winde's company) · Latest client"],
+    ['thai-real-estate-chatbots', 'A real-estate company in Thailand · Artificial Intelligence Engineer, Sparkbeta Tech · 2026'],
+    ['traffic-sign-detection', ''],
+  ])('describes %s', (slug, line) => expect(projectMeta(getProject(slug)!)).toBe(line));
 });
