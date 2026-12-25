@@ -1,5 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { AREA_LABELS, getProject, projectMeta } from "@/content/projects";
+import { Seo } from "@/seo/Seo";
+import { projectJsonLd } from "@/seo/jsonld";
 import NotFound from "./NotFound";
 
 const LINK_LABELS = { live: "Visit the site", demo: "Try the demo", repo: "Code on GitHub" } as const;
@@ -14,6 +16,7 @@ export default function CaseStudy() {
 
   return (
     <article className="page page--narrow">
+      <Seo title={project.title} description={project.summary} path={`/work/${project.slug}`} jsonLd={projectJsonLd(project)} />
       <header className="page-head">
         <p className="mono-label">
           <Link to="/work">Work</Link> / {project.areas.map((area) => AREA_LABELS[area]).join(" · ")}

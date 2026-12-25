@@ -661,3 +661,20 @@ export function legacyPostTarget(oldId: string): LegacyTarget | null {
   if (!p) return null;
   return p.externalUrl ? { kind: "external", url: p.externalUrl } : { kind: "local", slug: p.slug };
 }
+
+/** Meta description for a post: its excerpt, or its opening text without markdown, cut at a word. */
+export function postDescription(post: SitePost, max = 155): string {
+  if (post.excerpt) return post.excerpt;
+  const text = post.content
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/\$\$[\s\S]*?\$\$/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[#>*_`~]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const lastSpace = cut.lastIndexOf(" ");
+  return (lastSpace > 0 ? cut.slice(0, lastSpace) : cut).replace(/[\s,.;:]+$/, "") + "…";
+}

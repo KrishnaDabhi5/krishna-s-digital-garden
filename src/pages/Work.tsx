@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
 import { AREA_LABELS, getProjectGroups, projectMeta } from "@/content/projects";
+import { Seo } from "@/seo/Seo";
 
 export default function Work() {
   return (
     <div className="page">
+      <Seo title="Work" description={"Client work, Sparkbeta Tech projects and personal projects by Krishna Dabhi: RAG chatbots, automation, AI search visibility, computer vision and data."} path="/work" />
       <header className="page-head">
         <h1 className="page-title">Work</h1>
         <p className="lede">Client work, projects from my time at Sparkbeta Tech, and college and personal builds.</p>
