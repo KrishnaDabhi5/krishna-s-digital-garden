@@ -9,6 +9,8 @@ export type Passage = {
   href: string;
   text: string;
   sentences?: { text: string; source: Source }[];
+  /** An FAQ entry's question and its other phrasings. */
+  questions?: string[];
 };
 
 export type AskIndex = { version: 1; passages: Passage[] };

@@ -2042,6 +2042,40 @@ html:not(.dark) .theme-icon-sun {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+  .ask-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: hsl(var(--foreground));
+    font-size: 15px;
+    transition: border-color 0.2s ease;
+  }
+  .ask-cta::after {
+    content: "→";
+    color: var(--gold-ui);
+  }
+  .ask-cta:hover {
+    border-color: var(--gold-ui);
+  }
+  .ask-cta:focus-visible {
+    outline: 2px solid var(--gold-ui);
+    outline-offset: 3px;
+  }
+  .case-ask {
+    margin-top: 72px;
+  }
+  .not-found__ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+  }
+  .not-found__ask {
+    font: inherit;
+  }
   .ask-foot {
     margin-top: 16px;
     padding-top: 10px;

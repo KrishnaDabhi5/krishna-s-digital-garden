@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Seo } from "@/seo/Seo";
+import { AskLink } from "@/components/ask/AskLink";
 import { StreamTitle } from "@/components/site/StreamTitle";
 import { closestPages, pathPieces, type KnownPage } from "@/lib/closest";
 
@@ -51,10 +52,11 @@ export default function NotFound() {
           </ul>
         </nav>
       )}
-      <p>
+      <p className="not-found__ways">
         <Link to="/" className="text-link">
           Back to the real site →
         </Link>
+        <AskLink className="text-link not-found__ask">Or ask me where it went</AskLink>
       </p>
     </div>
   );

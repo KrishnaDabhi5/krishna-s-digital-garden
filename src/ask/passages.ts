@@ -47,7 +47,10 @@ const sentence = (s: string) => (/[.!?]$/.test(s.trim()) ? s.trim() : `${s.trim(
 /** Sentences for the non-empty parts only, so a missing part never leaves a stray ". ". */
 const sentences = (...parts: string[]) => parts.filter((x) => x.trim()).map(sentence);
 
-/** Everything Ask Krishna can quote: the FAQ, the profile, every project, every local post section and the services. */
+/**
+ * Everything Ask Krishna can quote: the FAQ, the profile, every project, every local post section and the services.
+ * Titles and headings live in `source` (which the engine also searches), never in `text`, so they are never quoted back.
+ */
 export function buildPassages(): Passage[] {
   const out: Passage[] = [];
 
@@ -59,6 +62,7 @@ export function buildPassages(): Passage[] {
       href: f.a[0].source.href,
       text: [f.q, ...f.also, ...f.a.map((s) => s.text)].map(sentence).join(" "),
       sentences: f.a,
+      questions: [f.q, ...f.also],
     });
   }
 
@@ -94,7 +98,7 @@ export function buildPassages(): Passage[] {
 
   for (const p of projects) {
     const href = p.status === "full" ? `/work/${p.slug}` : `/work#${p.slug}`;
-    const head = sentences(p.title, p.summary, projectMeta(p));
+    const head = sentences(p.summary, projectMeta(p));
     if (p.stack.length) head.push(`Stack: ${p.stack.join(", ")}.`);
     out.push({ id: `project:${p.slug}`, kind: "project", source: p.title, href, text: head.join(" ") });
     if (p.status === "full" && p.body) {
@@ -119,13 +123,13 @@ export function buildPassages(): Passage[] {
         kind: "post",
         source: `${post.title} · ${s.heading}`,
         href: `/writing/${post.slug}#${ids[i].id}`,
-        text: `${sentence(s.heading)} ${body}`,
+        text: body,
       });
     });
   }
 
   SERVICES.forEach((s, i) =>
-    out.push({ id: `service:${i}`, kind: "service", source: `What I do · ${s.title}`, href: s.href, text: `${sentence(s.title)} ${s.blurb}` }),
+    out.push({ id: `service:${i}`, kind: "service", source: `What I do · ${s.title}`, href: s.href, text: s.blurb }),
   );
 
   return out;

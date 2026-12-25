@@ -1,4 +1,6 @@
 import { Link, useParams } from "react-router-dom";
+import { AskLink } from "@/components/ask/AskLink";
+import { suggestionsFor } from "@/components/ask/suggestions";
 import { ArchitectureDiagram } from "@/components/case/ArchitectureDiagram";
 import { MetricCount } from "@/components/case/MetricCount";
 import { Reveal } from "@/components/case/Reveal";
@@ -106,6 +108,13 @@ export default function CaseStudy() {
           </ul>
         </Reveal>
       )}
+      <section className="page-section case-ask" aria-labelledby="cs-ask">
+        <h2 id="cs-ask" className="section-title">
+          Questions?
+        </h2>
+        <p className="lede">Ask my notes about this project. Answers quote this site and link to where they come from.</p>
+        <AskLink suggestions={suggestionsFor(project)}>Ask about this project</AskLink>
+      </section>
       {next && (
         <nav aria-label="Next case study" className="case-next">
           <Link to={`/work/${next.slug}`} className="door door--primary">

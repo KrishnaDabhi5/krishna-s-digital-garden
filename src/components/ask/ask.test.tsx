@@ -89,3 +89,16 @@ it('shows the shortcut once the page is running', async () => {
   at('/');
   expect(await within(screen.getByRole('banner')).findByText('Ctrl K')).toBeInTheDocument();
 });
+it('opens from a case study with questions about that project', async () => {
+  at('/work/traffic-sign-detection');
+  await userEvent.click(screen.getByRole('button', { name: 'Ask about this project' }));
+  const dialog = await screen.findByRole('dialog', { name: 'Ask Krishna' });
+  expect(within(dialog).getAllByRole('button', { name: /Traffic-sign detection with YOLOv8/ })).toHaveLength(3);
+});
+it('opens from the 404 page', async () => {
+  at('/no-such-page');
+  await userEvent.click(await screen.findByRole('button', { name: 'Or ask me where it went' }));
+  expect(await screen.findByRole('dialog', { name: 'Ask Krishna' })).toBeInTheDocument();
+});
+it('prerenders the case-study ask button as a plain button', () =>
+  expect(renderToHtml('/work/traffic-sign-detection').html).toMatch(/<button[^>]*type="button"[^>]*>Ask about this project<\/button>/));

@@ -59,3 +59,12 @@ it('answers a skill question phrased with a filler verb', () => {
   expect(a.status).toBe('answered');
   expect(a.sentences.map((s) => s.text).join(' ')).toContain('LangChain');
 });
+it('treats built and build as the same word', () => expect(tokenize('built build')).toEqual(['build', 'build']));
+it('answers the four suggested questions from the curated FAQ', () =>
+  ['What do you build?', 'Are you open to remote work?', 'Tell me about the RAG chatbots', 'How do I hire you?'].forEach((q) =>
+    expect(engine.answer(q).via, q).toBe('faq')));
+it('answers a question worded like an FAQ entry from that entry', () => {
+  const a = engine.answer('what do you BUILD');
+  expect(a.hits[0].passage.id).toBe('faq:who-are-you');
+  expect(a.trace).toContain('Matched a curated question');
+});
