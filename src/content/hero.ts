@@ -31,6 +31,12 @@ export const HERO = {
     { label: "gold_chain", playful: "gold_chain (drip)", conf: 0.91, box: { x: 42, y: 28, w: 16, h: 8 } },
     { label: "laptop", playful: "laptop (47 tabs open)", conf: 0.97, box: { x: 54.5, y: 67.5, w: 34, h: 25.5 } },
   ] as Detection[],
+  /** What each box says when focused or hovered on the About page, keyed by detection label. */
+  notes: {
+    krishna: "Krishna Dabhi · AI engineer · Surat, India (IST)",
+    gold_chain: "Confidence 0.91. A style choice, not a skill.",
+    laptop: "Where the chatbots and automations get built.",
+  } as Record<string, string>,
   /** Says plainly that the boxes are a drawing in the style of the YOLOv8 project, not a live model run. */
   caption: "fig. 1 — detection overlay in the style of my YOLOv8 project",
 };

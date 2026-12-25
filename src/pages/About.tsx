@@ -5,18 +5,23 @@ import { formatRange } from "@/lib/dates";
 import { Seo } from "@/seo/Seo";
 import { profilePageJsonLd } from "@/seo/jsonld";
 import { StreamTitle } from "@/components/site/StreamTitle";
+import { DetectionPortrait } from "@/components/home/DetectionPortrait";
+import { HERO } from "@/content/hero";
 
 export default function About() {
   return (
-    <div className="page page--narrow">
+    <div className="page page--narrow about-page">
       <Seo title="About" description={"Experience, skills and certifications of Krishna Dabhi: freelance AI engineer since June 2025, Artificial Intelligence Engineer at Sparkbeta Tech, B.Tech in AI & Data Science (CGPA 9.03)."} path="/about" type="profile" jsonLd={profilePageJsonLd()} />
-      <header className="page-head">
-        <StreamTitle text="About" />
-        {profile.bio.map((paragraph) => (
-          <p key={paragraph} className="lede">
-            {paragraph}
-          </p>
-        ))}
+      <header className="page-head about-intro">
+        <div>
+          <StreamTitle text="About" />
+          {profile.bio.map((paragraph) => (
+            <p key={paragraph} className="lede">
+              {paragraph}
+            </p>
+          ))}
+        </div>
+        <DetectionPortrait temperature={0.45} notes={HERO.notes} variant="about" />
       </header>
 
       <section id="experience" className="page-section" aria-labelledby="experience-title">
@@ -55,9 +60,6 @@ export default function About() {
           <a href={site.resumeUrl} target="_blank" rel="noopener noreferrer" className="text-link">
             View my résumé ↗
           </a>
-          <Link to="/contact?intent=role" className="text-link">
-            Hiring? Get in touch →
-          </Link>
         </p>
       </section>
 
@@ -99,6 +101,28 @@ export default function About() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="page-section hiring-box" aria-labelledby="hiring-title">
+        <h2 id="hiring-title" className="section-title">
+          Hiring?
+        </h2>
+        <p>I'm looking for remote AI engineer roles: LLM apps, RAG, agents and automation.</p>
+        <ul className="chips hiring-box__open">
+          {profile.availability.open.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <p className="hiring-box__actions">
+          <Link to="/contact?intent=role" className="door door--primary">
+            <span>
+              Talk about a role <b className="door__arr" aria-hidden="true">→</b>
+            </span>
+          </Link>
+          <a href={site.resumeUrl} target="_blank" rel="noopener noreferrer" className="text-link">
+            Résumé (PDF) ↗
+          </a>
+        </p>
       </section>
     </div>
   );

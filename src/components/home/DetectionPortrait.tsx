@@ -3,7 +3,10 @@ import { HERO } from "@/content/hero";
 import { prefersReducedMotion } from "@/lib/motion";
 
 const WIDTHS = [432, 648, 864];
-const SIZES = "(max-width: 980px) min(calc(100vw - 48px), 380px), 440px";
+const SIZES = {
+  hero: "(max-width: 980px) min(calc(100vw - 48px), 380px), 440px",
+  about: "(max-width: 980px) min(calc(100vw - 48px), 520px), 520px",
+};
 const srcSet = (ext: "avif" | "webp") => WIDTHS.map((w) => `/images/portrait/portrait-${w}.${ext} ${w}w`).join(", ");
 
 /** The scan line takes SCAN_MS top to bottom; a box appears as it passes the box's top edge. */
@@ -16,13 +19,18 @@ const easeOut = (p: number) => 1 - (1 - p) ** 3;
 // React 18 does not know `fetchPriority` yet; the lowercase attribute passes straight through.
 const highPriority = { fetchpriority: "high" };
 
-type Props = { temperature: number };
+type Props = {
+  temperature: number;
+  /** What each box says on focus or hover, by label. With notes the boxes become buttons screen readers can reach. */
+  notes?: Record<string, string>;
+  variant?: "hero" | "about";
+};
 
 /**
  * The portrait with YOLO-style boxes. The caption says it is an overlay in the style of the
  * YOLOv8 project, never a live run. Without JavaScript the boxes are simply there.
  */
-export function DetectionPortrait({ temperature }: Props) {
+export function DetectionPortrait({ temperature, notes, variant = "hero" }: Props) {
   const playful = temperature >= 1;
   const [run, setRun] = useState(0);
   const [scanning, setScanning] = useState(false);
@@ -72,32 +80,40 @@ export function DetectionPortrait({ temperature }: Props) {
   }, [run]);
 
   return (
-    <figure className="portrait">
+    <figure className={variant === "about" ? "portrait portrait--about" : "portrait"}>
       <div className="portrait__stage">
         <div className="portrait__frame">
           <picture>
-            <source type="image/avif" srcSet={srcSet("avif")} sizes={SIZES} />
-            <source type="image/webp" srcSet={srcSet("webp")} sizes={SIZES} />
+            <source type="image/avif" srcSet={srcSet("avif")} sizes={SIZES[variant]} />
+            <source type="image/webp" srcSet={srcSet("webp")} sizes={SIZES[variant]} />
             <img
               src="/images/portrait/portrait-864.jpg"
               width={864}
               height={1152}
               alt="Krishna Dabhi in a coffee-brown suit, holding a laptop"
-              {...highPriority}
+              {...(variant === "hero" ? highPriority : {})}
             />
           </picture>
           <div key={run} className={scanning ? "scan run" : "scan"} aria-hidden="true" />
         </div>
-        <div className="det-boxes" aria-hidden="true">
+        <div className="det-boxes" aria-hidden={notes ? undefined : true}>
           {HERO.detections.map((d, i) => {
             const className = ["det-box", shown[i] && "on", d.box.x + d.box.w / 2 > 50 && "det-box--right"].filter(Boolean).join(" ");
             const style = { "--x": `${d.box.x}%`, "--y": `${d.box.y}%`, "--w": `${d.box.w}%`, "--h": `${d.box.h}%` } as CSSProperties;
             return (
               <div key={d.label} className={className} style={style}>
-                <span className="det-tag">
+                <span className="det-tag" aria-hidden={notes ? true : undefined}>
                   <span>{playful ? d.playful : d.label}</span>
                   <span>{confidences[i].toFixed(2)}</span>
                 </span>
+                {notes?.[d.label] && (
+                  <>
+                    <button type="button" className="det-box__hit" aria-label={`${d.label}: ${notes[d.label]}`} />
+                    <span className="det-note" aria-hidden="true">
+                      {notes[d.label]}
+                    </span>
+                  </>
+                )}
               </div>
             );
           })}
