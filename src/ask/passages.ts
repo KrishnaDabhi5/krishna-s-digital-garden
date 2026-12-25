@@ -15,7 +15,7 @@ function plainText(markdown: string): string {
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/^#+\s.*$/gm, " ")
-    .replace(/^\s*(?:[-*+]|\d+\.)\s+/gm, "")
+    .replace(/^\s*(?:[-*+]|\d+\.)\s+(.*?)\s*$/gm, (_, item: string) => (/[.!?:;]$/.test(item) ? item : `${item}.`))
     .replace(/[*_`~>]/g, "")
     .replace(/\s+/g, " ")
     .trim();
@@ -44,6 +44,8 @@ function sections(markdown: string): { heading: string; body: string }[] {
 }
 
 const sentence = (s: string) => (/[.!?]$/.test(s.trim()) ? s.trim() : `${s.trim()}.`);
+/** Sentences for the non-empty parts only, so a missing part never leaves a stray ". ". */
+const sentences = (...parts: string[]) => parts.filter((x) => x.trim()).map(sentence);
 
 /** Everything Ask Krishna can quote: the FAQ, the profile, every project, every local post section and the services. */
 export function buildPassages(): Passage[] {
@@ -92,7 +94,7 @@ export function buildPassages(): Passage[] {
 
   for (const p of projects) {
     const href = p.status === "full" ? `/work/${p.slug}` : `/work#${p.slug}`;
-    const head = [sentence(p.title), sentence(p.summary), sentence(projectMeta(p))];
+    const head = sentences(p.title, p.summary, projectMeta(p));
     if (p.stack.length) head.push(`Stack: ${p.stack.join(", ")}.`);
     out.push({ id: `project:${p.slug}`, kind: "project", source: p.title, href, text: head.join(" ") });
     if (p.status === "full" && p.body) {

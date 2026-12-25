@@ -29,7 +29,7 @@
       "kind": "faq",
       "source": "Contact",
       "href": "/contact",
-      "text": "Are you open to work? Are you open to remote work? Are you available for hire? Do you take freelance or contract work? remote job opportunities. I'm open to remote full-time roles, freelance projects and contract work. I'm based in Surat, India, on IST (UTC+5:30).",
+      "text": "Are you open to work? Are you open to remote work? Are you available for hire? Do you take freelance or contract work? remote job opportunities. Where are you based? location and time zone. I'm open to remote full-time roles, freelance projects and contract work. I'm based in Surat, India, on IST (UTC+5:30).",
       "sentences": [
         {
           "text": "I'm open to remote full-time roles, freelance projects and contract work.",
@@ -411,7 +411,7 @@
       "kind": "project",
       "source": "Traffic-sign detection with YOLOv8",
       "href": "/work/traffic-sign-detection",
-      "text": "Traffic-sign detection with YOLOv8. Trained YOLOv8 on the GTSRB benchmark (~50,000 images, 43 classes) for real-time traffic-sign detection. . Stack: Python, PyTorch, OpenCV, CNN, NumPy."
+      "text": "Traffic-sign detection with YOLOv8. Trained YOLOv8 on the GTSRB benchmark (~50,000 images, 43 classes) for real-time traffic-sign detection. Stack: Python, PyTorch, OpenCV, CNN, NumPy."
     },
     {
       "id": "project:traffic-sign-detection:problem",
@@ -460,7 +460,7 @@
       "kind": "project",
       "source": "AI review-draft assistant",
       "href": "/work/review-draft-assistant",
-      "text": "AI review-draft assistant. Drafts a review from a real customer's own input. The customer approves the draft and posts it themselves. . Stack: Python, NLP, FastAPI, Machine Learning, scikit-learn."
+      "text": "AI review-draft assistant. Drafts a review from a real customer's own input. The customer approves the draft and posts it themselves. Stack: Python, NLP, FastAPI, Machine Learning, scikit-learn."
     },
     {
       "id": "project:review-draft-assistant:problem",
@@ -488,7 +488,7 @@
       "kind": "project",
       "source": "Hybrid music recommender",
       "href": "/work/music-recommender",
-      "text": "Hybrid music recommender. Created a hybrid recommender using content-based and collaborative filtering to personalize music suggestions. . Stack: Python, pandas, scikit-learn."
+      "text": "Hybrid music recommender. Created a hybrid recommender using content-based and collaborative filtering to personalize music suggestions. Stack: Python, pandas, scikit-learn."
     },
     {
       "id": "project:music-recommender:problem",
@@ -516,7 +516,7 @@
       "kind": "project",
       "source": "Spotify analytics dashboard (Power BI)",
       "href": "/work/spotify-power-bi-dashboard",
-      "text": "Spotify analytics dashboard (Power BI). A Power BI and DAX dashboard analysing 10,000+ Spotify tracks for trends and listener behaviour. . Stack: Power BI, DAX, Data Visualization."
+      "text": "Spotify analytics dashboard (Power BI). A Power BI and DAX dashboard analysing 10,000+ Spotify tracks for trends and listener behaviour. Stack: Power BI, DAX, Data Visualization."
     },
     {
       "id": "project:spotify-power-bi-dashboard:problem",
@@ -544,7 +544,7 @@
       "kind": "project",
       "source": "DSA instructor chatbot",
       "href": "/work/dsa-instructor-chatbot",
-      "text": "DSA instructor chatbot. Developed an AI chatbot that helps students learn Data Structures & Algorithms interactively. . Stack: Python, NLP, Google Gemini, Streamlit."
+      "text": "DSA instructor chatbot. Developed an AI chatbot that helps students learn Data Structures & Algorithms interactively. Stack: Python, NLP, Google Gemini, Streamlit."
     },
     {
       "id": "project:dsa-instructor-chatbot:problem",
@@ -572,7 +572,7 @@
       "kind": "project",
       "source": "Job-hunt automation (n8n)",
       "href": "/work/job-hunt-automation",
-      "text": "Job-hunt automation (n8n). Automated job search workflow using n8n: filters jobs based on skills and location, and sends updates via Telegram. . Stack: n8n, Airtable, Automation, APIs."
+      "text": "Job-hunt automation (n8n). Automated job search workflow using n8n: filters jobs based on skills and location, and sends updates via Telegram. Stack: n8n, Airtable, Automation, APIs."
     },
     {
       "id": "project:job-hunt-automation:problem",
@@ -684,7 +684,7 @@
       "kind": "post",
       "source": "Python for Data Engineers: The Only Guide You Actually Need · Start With the Fundamentals, But Only These Ones",
       "href": "/writing/python-for-data-engineers-the-only-guide-you-actually-need#start-with-the-fundamentals-but-only-these-ones",
-      "text": "Start With the Fundamentals, But Only These Ones. You do not need to master all of Python. You need to master the parts that show up in data work every single day. Data types: strings, integers, floats, booleans, lists, dictionaries, tuples Control flow: loops, conditionals, list comprehensions Functions: writing clean reusable functions with clear inputs and outputs Error handling: try and except blocks, because pipelines fail and you need to handle it gracefully File I/O: reading and writing CSV, JSON, and Parquet files If you are solid on these, you can build real things."
+      "text": "Start With the Fundamentals, But Only These Ones. You do not need to master all of Python. You need to master the parts that show up in data work every single day. Data types: strings, integers, floats, booleans, lists, dictionaries, tuples. Control flow: loops, conditionals, list comprehensions. Functions: writing clean reusable functions with clear inputs and outputs. Error handling: try and except blocks, because pipelines fail and you need to handle it gracefully. File I/O: reading and writing CSV, JSON, and Parquet files. If you are solid on these, you can build real things."
     },
     {
       "id": "post:python-for-data-engineers-the-only-guide-you-actually-need:pandas-is-your-most-important-library",
@@ -719,7 +719,7 @@
       "kind": "post",
       "source": "Python for Data Engineers: The Only Guide You Actually Need · What You Can Skip for Now",
       "href": "/writing/python-for-data-engineers-the-only-guide-you-actually-need#what-you-can-skip-for-now",
-      "text": "What You Can Skip for Now. Advanced object-oriented programming Web frameworks like Flask or Django Async programming Machine learning libraries like scikit-learn or PyTorch These are useful eventually but they will not make you a better data engineer in your first two years."
+      "text": "What You Can Skip for Now. Advanced object-oriented programming. Web frameworks like Flask or Django. Async programming. Machine learning libraries like scikit-learn or PyTorch. These are useful eventually but they will not make you a better data engineer in your first two years."
     },
     {
       "id": "post:python-for-data-engineers-the-only-guide-you-actually-need:final-thoughts",
@@ -817,63 +817,63 @@
       "kind": "post",
       "source": "Building ML Models from Scratch · Step 1: Understanding the Problem",
       "href": "/writing/building-ml-models-from-scratch#step-1-understanding-the-problem",
-      "text": "Step 1: Understanding the Problem. Before writing any code, you must be clear about: What problem you are solving (prediction, classification, clustering) What input data you have What output you expect Example: Predict house prices → Regression Detect spam emails → Classification A clear problem definition saves time later."
+      "text": "Step 1: Understanding the Problem. Before writing any code, you must be clear about: What problem you are solving (prediction, classification, clustering). What input data you have. What output you expect. Example: Predict house prices → Regression. Detect spam emails → Classification. A clear problem definition saves time later."
     },
     {
       "id": "post:building-ml-models-from-scratch:step-2-data-collection-and-loading",
       "kind": "post",
       "source": "Building ML Models from Scratch · Step 2: Data Collection and Loading",
       "href": "/writing/building-ml-models-from-scratch#step-2-data-collection-and-loading",
-      "text": "Step 2: Data Collection and Loading. Data is the foundation of any ML model. Typical steps: Load data using Python (CSV, Excel, database) Inspect rows, columns, and data types Check for missing or incorrect values If data is poor, even the best model will fail."
+      "text": "Step 2: Data Collection and Loading. Data is the foundation of any ML model. Typical steps: Load data using Python (CSV, Excel, database). Inspect rows, columns, and data types. Check for missing or incorrect values. If data is poor, even the best model will fail."
     },
     {
       "id": "post:building-ml-models-from-scratch:step-3-data-preparation-most-important-step",
       "kind": "post",
       "source": "Building ML Models from Scratch · Step 3: Data Preparation (Most Important Step)",
       "href": "/writing/building-ml-models-from-scratch#step-3-data-preparation-most-important-step",
-      "text": "Step 3: Data Preparation (Most Important Step). This step decides model quality. Key tasks: Handle missing values (remove or fill) Convert categorical data into numbers Normalize or scale numerical features Split data into training and testing sets Clean and well-prepared data makes models learn faster and better."
+      "text": "Step 3: Data Preparation (Most Important Step). This step decides model quality. Key tasks: Handle missing values (remove or fill). Convert categorical data into numbers. Normalize or scale numerical features. Split data into training and testing sets. Clean and well-prepared data makes models learn faster and better."
     },
     {
       "id": "post:building-ml-models-from-scratch:step-4-implementing-the-model-from-scratch",
       "kind": "post",
       "source": "Building ML Models from Scratch · Step 4: Implementing the Model from Scratch",
       "href": "/writing/building-ml-models-from-scratch#step-4-implementing-the-model-from-scratch",
-      "text": "Step 4: Implementing the Model from Scratch. Instead of directly using ready-made models, start with the logic. Example models you can build from scratch: Linear Regression Logistic Regression K-Nearest Neighbors Here you manually write: Mathematical formula Loss function Update rules (like gradient descent) This helps you understand how models actually learn."
+      "text": "Step 4: Implementing the Model from Scratch. Instead of directly using ready-made models, start with the logic. Example models you can build from scratch: Linear Regression. Logistic Regression. K-Nearest Neighbors. Here you manually write: Mathematical formula. Loss function. Update rules (like gradient descent). This helps you understand how models actually learn."
     },
     {
       "id": "post:building-ml-models-from-scratch:step-5-model-training",
       "kind": "post",
       "source": "Building ML Models from Scratch · Step 5: Model Training",
       "href": "/writing/building-ml-models-from-scratch#step-5-model-training",
-      "text": "Step 5: Model Training. Training means teaching the model using data. Process: Pass input data into the model Calculate predictions Measure error using a loss function Update model parameters to reduce error This loop runs many times until the model improves."
+      "text": "Step 5: Model Training. Training means teaching the model using data. Process: Pass input data into the model. Calculate predictions. Measure error using a loss function. Update model parameters to reduce error. This loop runs many times until the model improves."
     },
     {
       "id": "post:building-ml-models-from-scratch:step-6-model-evaluation",
       "kind": "post",
       "source": "Building ML Models from Scratch · Step 6: Model Evaluation",
       "href": "/writing/building-ml-models-from-scratch#step-6-model-evaluation",
-      "text": "Step 6: Model Evaluation. After training, you must test performance. Common evaluation metrics: Accuracy (for classification) Mean Squared Error (for regression) Precision and Recall (for imbalanced data) Never evaluate on training data only. Always test on unseen data."
+      "text": "Step 6: Model Evaluation. After training, you must test performance. Common evaluation metrics: Accuracy (for classification). Mean Squared Error (for regression). Precision and Recall (for imbalanced data). Never evaluate on training data only. Always test on unseen data."
     },
     {
       "id": "post:building-ml-models-from-scratch:step-7-optimization-and-improvement",
       "kind": "post",
       "source": "Building ML Models from Scratch · Step 7: Optimization and Improvement",
       "href": "/writing/building-ml-models-from-scratch#step-7-optimization-and-improvement",
-      "text": "Step 7: Optimization and Improvement. Initial results are rarely perfect. Ways to improve: Tune learning rate Increase training iterations Select better features Reduce overfitting Optimization is about balancing performance and simplicity."
+      "text": "Step 7: Optimization and Improvement. Initial results are rarely perfect. Ways to improve: Tune learning rate. Increase training iterations. Select better features. Reduce overfitting. Optimization is about balancing performance and simplicity."
     },
     {
       "id": "post:building-ml-models-from-scratch:step-8-real-world-example",
       "kind": "post",
       "source": "Building ML Models from Scratch · Step 8: Real-World Example",
       "href": "/writing/building-ml-models-from-scratch#step-8-real-world-example",
-      "text": "Step 8: Real-World Example. A simple real-world flow: Load dataset Clean and preprocess data Build model logic Train the model Evaluate results Optimize parameters This is the same process used in real industry projects."
+      "text": "Step 8: Real-World Example. A simple real-world flow: Load dataset. Clean and preprocess data. Build model logic. Train the model. Evaluate results. Optimize parameters. This is the same process used in real industry projects."
     },
     {
       "id": "post:building-ml-models-from-scratch:final-thoughts",
       "kind": "post",
       "source": "Building ML Models from Scratch · Final Thoughts",
       "href": "/writing/building-ml-models-from-scratch#final-thoughts",
-      "text": "Final Thoughts. Building ML models from scratch: Strengthens core understanding Removes dependency on black-box libraries Makes debugging easier Prepares you for advanced models later If you truly want to master Machine Learning, start from scratch first—then scale up."
+      "text": "Final Thoughts. Building ML models from scratch: Strengthens core understanding. Removes dependency on black-box libraries. Makes debugging easier. Prepares you for advanced models later. If you truly want to master Machine Learning, start from scratch first—then scale up."
     },
     {
       "id": "post:yolov8-model-review-a-simple-and-practical-overview:what-is-yolov8",
@@ -887,42 +887,42 @@
       "kind": "post",
       "source": "YOLOv8 Model Review: A Simple and Practical Overview · Why YOLOv8 is Popular",
       "href": "/writing/yolov8-model-review-a-simple-and-practical-overview#why-yolov8-is-popular",
-      "text": "Why YOLOv8 is Popular. High accuracy Real-time performance Easy to train and deploy Works well on small and large datasets It is widely used in traffic analysis, surveillance, retail analytics, medical imaging, and automation systems."
+      "text": "Why YOLOv8 is Popular. High accuracy. Real-time performance. Easy to train and deploy. Works well on small and large datasets. It is widely used in traffic analysis, surveillance, retail analytics, medical imaging, and automation systems."
     },
     {
       "id": "post:yolov8-model-review-a-simple-and-practical-overview:key-features",
       "kind": "post",
       "source": "YOLOv8 Model Review: A Simple and Practical Overview · Key Features",
       "href": "/writing/yolov8-model-review-a-simple-and-practical-overview#key-features",
-      "text": "Key Features. Anchor-free detection – simpler and more accurate bounding boxes Improved backbone & head – better feature extraction Lightweight models – runs on low-end GPUs and edge devices Unified framework – detection, segmentation, and classification in one library"
+      "text": "Key Features. Anchor-free detection – simpler and more accurate bounding boxes. Improved backbone & head – better feature extraction. Lightweight models – runs on low-end GPUs and edge devices. Unified framework – detection, segmentation, and classification in one library."
     },
     {
       "id": "post:yolov8-model-review-a-simple-and-practical-overview:model-variants",
       "kind": "post",
       "source": "YOLOv8 Model Review: A Simple and Practical Overview · Model Variants",
       "href": "/writing/yolov8-model-review-a-simple-and-practical-overview#model-variants",
-      "text": "Model Variants. YOLOv8 comes in different sizes based on speed and accuracy needs: YOLOv8n (nano) – very fast, low resource YOLOv8s (small) – balanced YOLOv8m (medium) – higher accuracy YOLOv8l / YOLOv8x – best accuracy, higher compute"
+      "text": "Model Variants. YOLOv8 comes in different sizes based on speed and accuracy needs: YOLOv8n (nano) – very fast, low resource. YOLOv8s (small) – balanced. YOLOv8m (medium) – higher accuracy. YOLOv8l / YOLOv8x – best accuracy, higher compute."
     },
     {
       "id": "post:yolov8-model-review-a-simple-and-practical-overview:training-experience",
       "kind": "post",
       "source": "YOLOv8 Model Review: A Simple and Practical Overview · Training Experience",
       "href": "/writing/yolov8-model-review-a-simple-and-practical-overview#training-experience",
-      "text": "Training Experience. Training YOLOv8 is simple: Supports custom datasets Clear configuration Strong default hyperparameters Fast convergence Even beginners can train a model with few commands"
+      "text": "Training Experience. Training YOLOv8 is simple: Supports custom datasets. Clear configuration. Strong default hyperparameters.Fast convergence. Even beginners can train a model with few commands"
     },
     {
       "id": "post:yolov8-model-review-a-simple-and-practical-overview:performance-review",
       "kind": "post",
       "source": "YOLOv8 Model Review: A Simple and Practical Overview · Performance Review",
       "href": "/writing/yolov8-model-review-a-simple-and-practical-overview#performance-review",
-      "text": "Performance Review. Excellent speed–accuracy tradeoff Stable results on real-world data Good documentation and community support Large models need strong GPUs Fine-tuning is required for complex edge cases"
+      "text": "Performance Review. Excellent speed–accuracy tradeoff. Stable results on real-world data. Good documentation and community support.Large models need strong GPUs. Fine-tuning is required for complex edge cases."
     },
     {
       "id": "post:yolov8-model-review-a-simple-and-practical-overview:real-world-use-cases",
       "kind": "post",
       "source": "YOLOv8 Model Review: A Simple and Practical Overview · Real-World Use Cases",
       "href": "/writing/yolov8-model-review-a-simple-and-practical-overview#real-world-use-cases",
-      "text": "Real-World Use Cases. Traffic vehicle detection Face and person detection Industrial defect detection Smart city surveillance Retail footfall analysis"
+      "text": "Real-World Use Cases. Traffic vehicle detection. Face and person detection. Industrial defect detection. Smart city surveillance. Retail footfall analysis."
     },
     {
       "id": "post:yolov8-model-review-a-simple-and-practical-overview:final-verdict",
@@ -936,35 +936,35 @@
       "kind": "post",
       "source": "AI in Real Life: How Artificial Intelligence Is Solving Everyday Problems · What Is Artificial Intelligence?",
       "href": "/writing/ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems#what-is-artificial-intelligence",
-      "text": "What Is Artificial Intelligence? Artificial Intelligence means building systems that can think, learn, and make decisions like humans. Instead of following fixed rules, AI learns from data and improves over time. In simple terms: Data goes in Model learns patterns AI gives predictions or decisions"
+      "text": "What Is Artificial Intelligence? Artificial Intelligence means building systems that can think, learn, and make decisions like humans. Instead of following fixed rules, AI learns from data and improves over time. In simple terms: Data goes in. Model learns patterns. AI gives predictions or decisions."
     },
     {
       "id": "post:ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems:common-types-of-ai",
       "kind": "post",
       "source": "AI in Real Life: How Artificial Intelligence Is Solving Everyday Problems · Common Types of AI",
       "href": "/writing/ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems#common-types-of-ai",
-      "text": "Common Types of AI. Machine Learning (ML) AI learns from past data to predict future outcomes. Example: spam email detection, price prediction. Deep Learning (DL) Uses neural networks to handle complex data like images, audio, and text. Example: face recognition, speech-to-text. Natural Language Processing (NLP) Helps machines understand human language. Example: chatbots, review analysis, sentiment detection."
+      "text": "Common Types of AI. Machine Learning (ML). AI learns from past data to predict future outcomes. Example: spam email detection, price prediction. Deep Learning (DL). Uses neural networks to handle complex data like images, audio, and text. Example: face recognition, speech-to-text. Natural Language Processing (NLP). Helps machines understand human language. Example: chatbots, review analysis, sentiment detection."
     },
     {
       "id": "post:ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems:real-world-uses-of-ai",
       "kind": "post",
       "source": "AI in Real Life: How Artificial Intelligence Is Solving Everyday Problems · Real-World Uses of AI",
       "href": "/writing/ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems#real-world-uses-of-ai",
-      "text": "Real-World Uses of AI. AI is already active in many industries: Healthcare: disease prediction, medical image analysis Business: customer insights, sales forecasting Marketing: personalized ads, content recommendation Restaurants & Retail: review analysis, demand prediction Finance: fraud detection, credit scoring These systems save time, reduce errors, and improve accuracy."
+      "text": "Real-World Uses of AI. AI is already active in many industries: Healthcare: disease prediction, medical image analysis. Business: customer insights, sales forecasting. Marketing: personalized ads, content recommendation. Restaurants & Retail: review analysis, demand prediction. Finance: fraud detection, credit scoring. These systems save time, reduce errors, and improve accuracy."
     },
     {
       "id": "post:ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems:why-ai-is-important-today",
       "kind": "post",
       "source": "AI in Real Life: How Artificial Intelligence Is Solving Everyday Problems · Why AI Is Important Today",
       "href": "/writing/ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems#why-ai-is-important-today",
-      "text": "Why AI Is Important Today. Handles large data easily Automates repetitive work Improves decision-making Scales business operations Reduces manual effort AI gives a strong competitive advantage when used correctly."
+      "text": "Why AI Is Important Today. Handles large data easily. Automates repetitive work. Improves decision-making. Scales business operations. Reduces manual effort. AI gives a strong competitive advantage when used correctly."
     },
     {
       "id": "post:ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems:skills-needed-to-work-with-ai",
       "kind": "post",
       "source": "AI in Real Life: How Artificial Intelligence Is Solving Everyday Problems · Skills Needed to Work With AI",
       "href": "/writing/ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems#skills-needed-to-work-with-ai",
-      "text": "Skills Needed to Work With AI. If you want to build AI systems, focus on: Python programming Data analysis Machine learning basics Model training and evaluation Real-world problem solving Tools change, but core concepts remain the same."
+      "text": "Skills Needed to Work With AI. If you want to build AI systems, focus on: Python programming. Data analysis. Machine learning basics. Model training and evaluation. Real-world problem solving. Tools change, but core concepts remain the same."
     },
     {
       "id": "post:ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems:final-thoughts",

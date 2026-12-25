@@ -25,7 +25,7 @@ export const FAQ: FaqEntry[] = [
   {
     id: "open-to-work",
     q: "Are you open to work?",
-    also: ["Are you open to remote work?", "Are you available for hire?", "Do you take freelance or contract work?", "remote job opportunities"],
+    also: ["Are you open to remote work?", "Are you available for hire?", "Do you take freelance or contract work?", "remote job opportunities", "Where are you based?", "location and time zone"],
     a: [
       { text: "I'm open to remote full-time roles, freelance projects and contract work.", source: CONTACT },
       { text: "I'm based in Surat, India, on IST (UTC+5:30).", source: ABOUT },

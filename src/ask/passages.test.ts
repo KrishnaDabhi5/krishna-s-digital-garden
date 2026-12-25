@@ -38,3 +38,9 @@ it('gives passages unique ids', () => {
   const ids = buildPassages().map((p) => p.id);
   expect(new Set(ids).size).toBe(ids.length);
 });
+it('never leaves an empty sentence in a passage', () =>
+  buildPassages().forEach((p) => expect(p.text, p.id).not.toMatch(/\.\s+\./)));
+it('ends each list item of a post as its own sentence', () => {
+  const p = buildPassages().find((x) => x.id === 'post:yolov8-model-review-a-simple-and-practical-overview:why-yolov8-is-popular')!;
+  expect(p.text).toContain('High accuracy. Real-time performance.');
+});
