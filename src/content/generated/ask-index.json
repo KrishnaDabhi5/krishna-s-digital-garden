@@ -1,0 +1,1005 @@
+{
+  "version": 1,
+  "passages": [
+    {
+      "id": "faq:who-are-you",
+      "kind": "faq",
+      "source": "About",
+      "href": "/about",
+      "text": "Who are you? Who is Krishna Dabhi? Introduce yourself. What do you do? What do you build? I'm an AI engineer in Surat, India. I build LLM-powered apps, RAG chatbots, AI agents and workflow automation.",
+      "sentences": [
+        {
+          "text": "I'm an AI engineer in Surat, India.",
+          "source": {
+            "label": "About",
+            "href": "/about"
+          }
+        },
+        {
+          "text": "I build LLM-powered apps, RAG chatbots, AI agents and workflow automation.",
+          "source": {
+            "label": "About",
+            "href": "/about"
+          }
+        }
+      ]
+    },
+    {
+      "id": "faq:open-to-work",
+      "kind": "faq",
+      "source": "Contact",
+      "href": "/contact",
+      "text": "Are you open to work? Are you open to remote work? Are you available for hire? Do you take freelance or contract work? remote job opportunities. I'm open to remote full-time roles, freelance projects and contract work. I'm based in Surat, India, on IST (UTC+5:30).",
+      "sentences": [
+        {
+          "text": "I'm open to remote full-time roles, freelance projects and contract work.",
+          "source": {
+            "label": "Contact",
+            "href": "/contact"
+          }
+        },
+        {
+          "text": "I'm based in Surat, India, on IST (UTC+5:30).",
+          "source": {
+            "label": "About",
+            "href": "/about"
+          }
+        }
+      ]
+    },
+    {
+      "id": "faq:rag-experience",
+      "kind": "faq",
+      "source": "About · Experience",
+      "href": "/about#experience",
+      "text": "Have you built RAG chatbots? Tell me about the RAG chatbots. RAG experience. chatbot projects. retrieval-augmented generation. As a freelancer I developed RAG-based chatbots using client knowledge bases, reducing customer support workload by up to 60%. At Sparkbeta Tech I helped test and build parts of two AI chatbots for Tajlandia.com, a real-estate company in Thailand. For PropertyLoop's hiring process I built a chatbot that answers questions about fund holdings and trades, and says \"Sorry, cannot find the answer\" instead of guessing.",
+      "sentences": [
+        {
+          "text": "As a freelancer I developed RAG-based chatbots using client knowledge bases, reducing customer support workload by up to 60%.",
+          "source": {
+            "label": "About · Experience",
+            "href": "/about#experience"
+          }
+        },
+        {
+          "text": "At Sparkbeta Tech I helped test and build parts of two AI chatbots for Tajlandia.com, a real-estate company in Thailand.",
+          "source": {
+            "label": "Admin and user chatbots for Tajlandia.com",
+            "href": "/work/thai-real-estate-chatbots"
+          }
+        },
+        {
+          "text": "For PropertyLoop's hiring process I built a chatbot that answers questions about fund holdings and trades, and says \"Sorry, cannot find the answer\" instead of guessing.",
+          "source": {
+            "label": "Fund-data chatbot for PropertyLoop",
+            "href": "/work/propertyloop-fund-data-chatbot"
+          }
+        }
+      ]
+    },
+    {
+      "id": "faq:automation-experience",
+      "kind": "faq",
+      "source": "About · Experience",
+      "href": "/about#experience",
+      "text": "What automation have you built? workflow automation experience. n8n. Zapier. do you automate workflows. As a freelancer I automated SaaS and e-commerce workflows with n8n, Zapier and Python, saving clients 20-40 hours of manual work per week. At Sparkbeta Tech I built blog, lead-generation and outreach automations. My job-hunt automation in n8n filters jobs by skills and location and sends updates via Telegram.",
+      "sentences": [
+        {
+          "text": "As a freelancer I automated SaaS and e-commerce workflows with n8n, Zapier and Python, saving clients 20-40 hours of manual work per week.",
+          "source": {
+            "label": "About · Experience",
+            "href": "/about#experience"
+          }
+        },
+        {
+          "text": "At Sparkbeta Tech I built blog, lead-generation and outreach automations.",
+          "source": {
+            "label": "About · Experience",
+            "href": "/about#experience"
+          }
+        },
+        {
+          "text": "My job-hunt automation in n8n filters jobs by skills and location and sends updates via Telegram.",
+          "source": {
+            "label": "Job-hunt automation (n8n)",
+            "href": "/work/job-hunt-automation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "faq:search-visibility",
+      "kind": "faq",
+      "source": "What I do · AI search visibility",
+      "href": "/work?area=search-visibility",
+      "text": "Do you do SEO, AEO and GEO? search engine optimisation. AI search visibility. answer engine optimization. generative engine optimization. Yes: SEO, AEO and GEO, so search engines and AI answer engines can find and quote you. For Strategic Layer, Rick Winde's technology consultancy, I worked in a small team on a new site built so search engines and AI answer engines can read and cite it.",
+      "sentences": [
+        {
+          "text": "Yes: SEO, AEO and GEO, so search engines and AI answer engines can find and quote you.",
+          "source": {
+            "label": "What I do · AI search visibility",
+            "href": "/work?area=search-visibility"
+          }
+        },
+        {
+          "text": "For Strategic Layer, Rick Winde's technology consultancy, I worked in a small team on a new site built so search engines and AI answer engines can read and cite it.",
+          "source": {
+            "label": "SEO, AEO & GEO for Strategic Layer",
+            "href": "/work/strategic-layer-ai-search"
+          }
+        }
+      ]
+    },
+    {
+      "id": "faq:sparkbeta",
+      "kind": "faq",
+      "source": "About · Experience",
+      "href": "/about#experience",
+      "text": "What did you do at Sparkbeta Tech? Sparkbeta. your job. work experience. I spent 2026 as an Artificial Intelligence Engineer at Sparkbeta Tech in Surat. I developed and deployed AI/ML pipelines, LLM-powered applications and RAG solutions. I also integrated an AI face-swap model into a Flutter app.",
+      "sentences": [
+        {
+          "text": "I spent 2026 as an Artificial Intelligence Engineer at Sparkbeta Tech in Surat.",
+          "source": {
+            "label": "About · Experience",
+            "href": "/about#experience"
+          }
+        },
+        {
+          "text": "I developed and deployed AI/ML pipelines, LLM-powered applications and RAG solutions.",
+          "source": {
+            "label": "About · Experience",
+            "href": "/about#experience"
+          }
+        },
+        {
+          "text": "I also integrated an AI face-swap model into a Flutter app.",
+          "source": {
+            "label": "About · Experience",
+            "href": "/about#experience"
+          }
+        }
+      ]
+    },
+    {
+      "id": "faq:education",
+      "kind": "faq",
+      "source": "About · Experience",
+      "href": "/about#experience",
+      "text": "What is your education? degree. college. CGPA. university. where did you study. I studied a B.Tech in Artificial Intelligence & Data Science at SCET, Surat, from 2022 to 2026, with a CGPA of 9.03/10.",
+      "sentences": [
+        {
+          "text": "I studied a B.Tech in Artificial Intelligence & Data Science at SCET, Surat, from 2022 to 2026, with a CGPA of 9.03/10.",
+          "source": {
+            "label": "About · Experience",
+            "href": "/about#experience"
+          }
+        }
+      ]
+    },
+    {
+      "id": "faq:stack",
+      "kind": "faq",
+      "source": "About · Skills",
+      "href": "/about#skills-title",
+      "text": "What is your tech stack? skills. tools. which technologies do you use. languages and frameworks. For AI I work with LLMs (OpenAI, Claude, Gemini), RAG, LangChain, Hugging Face, vector databases, PyTorch and scikit-learn. For data: Python, SQL, Apache Airflow, dbt, PostgreSQL and BigQuery. For building and automating: FastAPI, Docker, n8n, Zapier, Power BI and Streamlit.",
+      "sentences": [
+        {
+          "text": "For AI I work with LLMs (OpenAI, Claude, Gemini), RAG, LangChain, Hugging Face, vector databases, PyTorch and scikit-learn.",
+          "source": {
+            "label": "About · Skills",
+            "href": "/about#skills-title"
+          }
+        },
+        {
+          "text": "For data: Python, SQL, Apache Airflow, dbt, PostgreSQL and BigQuery.",
+          "source": {
+            "label": "About · Skills",
+            "href": "/about#skills-title"
+          }
+        },
+        {
+          "text": "For building and automating: FastAPI, Docker, n8n, Zapier, Power BI and Streamlit.",
+          "source": {
+            "label": "About · Skills",
+            "href": "/about#skills-title"
+          }
+        }
+      ]
+    },
+    {
+      "id": "faq:propertyloop",
+      "kind": "faq",
+      "source": "Fund-data chatbot for PropertyLoop",
+      "href": "/work/propertyloop-fund-data-chatbot",
+      "text": "What did you build for PropertyLoop? PropertyLoop. take-home task. fund data chatbot. It was a take-home task in PropertyLoop's hiring process, in January 2026. I built a rule-based engine (pandas plus pattern matching) that classifies each question into one of 20+ types and computes the answer from the data. It returned \"Sorry, cannot find the answer\" for anything outside the data, and I delivered it within 24 hours.",
+      "sentences": [
+        {
+          "text": "It was a take-home task in PropertyLoop's hiring process, in January 2026.",
+          "source": {
+            "label": "Fund-data chatbot for PropertyLoop",
+            "href": "/work/propertyloop-fund-data-chatbot"
+          }
+        },
+        {
+          "text": "I built a rule-based engine (pandas plus pattern matching) that classifies each question into one of 20+ types and computes the answer from the data.",
+          "source": {
+            "label": "Fund-data chatbot for PropertyLoop · What I built",
+            "href": "/work/propertyloop-fund-data-chatbot"
+          }
+        },
+        {
+          "text": "It returned \"Sorry, cannot find the answer\" for anything outside the data, and I delivered it within 24 hours.",
+          "source": {
+            "label": "Fund-data chatbot for PropertyLoop · Result",
+            "href": "/work/propertyloop-fund-data-chatbot"
+          }
+        }
+      ]
+    },
+    {
+      "id": "faq:how-to-contact",
+      "kind": "faq",
+      "source": "Contact",
+      "href": "/contact",
+      "text": "How do I hire you? How can I contact you? get in touch. email you. book a call. Use the contact form: pick a full-time role, a contract or a freelance project, and it asks the right questions. I reply within two working days.",
+      "sentences": [
+        {
+          "text": "Use the contact form: pick a full-time role, a contract or a freelance project, and it asks the right questions.",
+          "source": {
+            "label": "Contact",
+            "href": "/contact"
+          }
+        },
+        {
+          "text": "I reply within two working days.",
+          "source": {
+            "label": "Contact",
+            "href": "/contact"
+          }
+        }
+      ]
+    },
+    {
+      "id": "profile:bio:0",
+      "kind": "profile",
+      "source": "About",
+      "href": "/about",
+      "text": "I'm an AI engineer in Surat, India. I build LLM-powered apps, RAG chatbots, AI agents and workflow automation."
+    },
+    {
+      "id": "profile:bio:1",
+      "kind": "profile",
+      "source": "About",
+      "href": "/about",
+      "text": "I've delivered 10+ solutions for startups and businesses across the US, Canada and Europe, and spent 2026 as an Artificial Intelligence Engineer at Sparkbeta Tech."
+    },
+    {
+      "id": "profile:experience:0",
+      "kind": "profile",
+      "source": "About · Freelance AI & Data Engineer, Freelance",
+      "href": "/about#experience",
+      "text": "Freelance AI & Data Engineer at Freelance, Remote · clients in the US, Canada and Europe. Built LLM-powered agents and applications using LangChain, OpenAI, Claude and Gemini APIs for document processing, BANT-based lead qualification and business workflow automation. Developed RAG-based chatbots using client knowledge bases, reducing customer support workload by up to 60%. Designed ETL pipelines with Apache Airflow, dbt and PostgreSQL; built Power BI dashboards and Python analytics systems for business decision-making; performed data scraping for market research and competitive intelligence. Automated SaaS and e-commerce workflows with n8n, Zapier and Python, saving clients 20-40 hours of manual work per week; trained ML and NLP models for classification, prediction and sentiment analysis."
+    },
+    {
+      "id": "profile:experience:1",
+      "kind": "profile",
+      "source": "About · Artificial Intelligence Engineer, Sparkbeta Tech",
+      "href": "/about#experience",
+      "text": "Artificial Intelligence Engineer at Sparkbeta Tech, Surat, Gujarat, India · full-time, on-site. Developed and deployed AI/ML pipelines, LLM-powered applications and RAG solutions, integrating APIs to enable intelligent automation and scalable AI products. Collaborated with cross-functional teams to optimize model performance, improve data quality checks and reduce downstream pipeline errors. Helped build an admin chatbot and a user chatbot for a real-estate company in Thailand. Built blog, lead-generation and outreach automations. Integrated an AI face-swap model into a Flutter app."
+    },
+    {
+      "id": "profile:education:0",
+      "kind": "profile",
+      "source": "About · Education",
+      "href": "/about#experience",
+      "text": "B.Tech, Artificial Intelligence & Data Science at Sarvajanik College of Engineering & Technology (SCET), Surat, 2022–2026, CGPA 9.03/10."
+    },
+    {
+      "id": "profile:skills:0",
+      "kind": "profile",
+      "source": "About · Skills · AI/ML & GenAI",
+      "href": "/about#skills-title",
+      "text": "AI/ML & GenAI: LLMs (OpenAI, Claude, Gemini), RAG, LangChain, Hugging Face, vector databases, prompt engineering, NLP, computer vision, PyTorch, TensorFlow, scikit-learn, OpenCV."
+    },
+    {
+      "id": "profile:skills:1",
+      "kind": "profile",
+      "source": "About · Skills · Data & Cloud",
+      "href": "/about#skills-title",
+      "text": "Data & Cloud: Python, SQL, ETL, Apache Airflow, dbt, PostgreSQL, MongoDB, BigQuery, Oracle, Firebase, AWS."
+    },
+    {
+      "id": "profile:skills:2",
+      "kind": "profile",
+      "source": "About · Skills · Development & Automation",
+      "href": "/about#skills-title",
+      "text": "Development & Automation: FastAPI, Docker, Git, GitHub, n8n, Zapier, Power BI, Streamlit, Copilot Studio."
+    },
+    {
+      "id": "profile:certifications",
+      "kind": "profile",
+      "source": "About · Certifications",
+      "href": "/about#certs-title",
+      "text": "Certifications: Gemini for Data Scientists and Analysts, Prompt Engineering for Everyone, Python (Basic), HackerRank Problem Solving (Basic), Deloitte Australia Data Analytics, LinkedIn Learning ML Foundations, Google Analytics, Google Cloud Arcade Facilitator Program 2025 (Cohort 1, Trooper Tier)."
+    },
+    {
+      "id": "project:strategic-layer-ai-search",
+      "kind": "project",
+      "source": "SEO, AEO & GEO for Strategic Layer",
+      "href": "/work/strategic-layer-ai-search",
+      "text": "SEO, AEO & GEO for Strategic Layer. A new website for Strategic Layer, Rick Winde's technology consultancy, built so search engines and AI answer engines can read and cite it: pre-rendered pages, structured data, FAQs and an llms.txt. Strategic Layer (Rick Winde's company) · Freelance, in a small team · Dec 2026. Stack: Next.js (static export), React, Schema.org JSON-LD, llms.txt, AWS S3 + CloudFront."
+    },
+    {
+      "id": "project:strategic-layer-ai-search:problem",
+      "kind": "project",
+      "source": "SEO, AEO & GEO for Strategic Layer · Problem",
+      "href": "/work/strategic-layer-ai-search",
+      "text": "Strategic Layer designs AV and low-voltage systems for architects and offers a Virtual CTO service. It needed to show up when people search for a technology consultant, and when they ask an AI assistant for one."
+    },
+    {
+      "id": "project:strategic-layer-ai-search:built",
+      "kind": "project",
+      "source": "SEO, AEO & GEO for Strategic Layer · What I built",
+      "href": "/work/strategic-layer-ai-search",
+      "text": "With a small team I worked on the new site in React and Next.js, exported as static HTML so search engines and AI tools read every page without running JavaScript. My part: the home page design and its SEO, the FAQ section, the Schema.org structured data and llms.txt updates, Rick's December edits and the Figma design applied to every page, and the admin screens for editing case studies."
+    },
+    {
+      "id": "project:strategic-layer-ai-search:result",
+      "kind": "project",
+      "source": "SEO, AEO & GEO for Strategic Layer · Result",
+      "href": "/work/strategic-layer-ai-search",
+      "text": "Every page ships as pre-rendered HTML with a title, meta description, canonical URL, Open Graph image and ProfessionalService JSON-LD, alongside a sitemap, robots.txt and an llms.txt summary for AI tools. The build fails if any of these goes missing, so they can't quietly break."
+    },
+    {
+      "id": "project:thai-real-estate-chatbots",
+      "kind": "project",
+      "source": "Admin and user chatbots for Tajlandia.com",
+      "href": "/work/thai-real-estate-chatbots",
+      "text": "Admin and user chatbots for Tajlandia.com. Helped test and build parts of two AI chatbots for Tajlandia.com, a real-estate company in Thailand: a public chatbot that helps buyers search properties in English, Polish and Thai, and an internal advisor for the company's admins. Tajlandia.com (a real-estate company in Thailand) · Artificial Intelligence Engineer, Sparkbeta Tech · 2026. Stack: FastAPI (Python), PostgreSQL + pgvector, OpenAI gpt-4o-mini, Anthropic Claude, Google Maps, Calendar, Gmail, Drive, Docker, Railway."
+    },
+    {
+      "id": "project:thai-real-estate-chatbots:problem",
+      "kind": "project",
+      "source": "Admin and user chatbots for Tajlandia.com · Problem",
+      "href": "/work/thai-real-estate-chatbots",
+      "text": "Buyers needed to search listings by location, bedrooms, price and amenities in their own language, and the company's staff needed one assistant over every listing, its private construction specifications and their documents."
+    },
+    {
+      "id": "project:thai-real-estate-chatbots:built",
+      "kind": "project",
+      "source": "Admin and user chatbots for Tajlandia.com · What I built",
+      "href": "/work/thai-real-estate-chatbots",
+      "text": "As part of the Sparkbeta Tech team, I helped test two chatbots and build some of their parts. They run on one FastAPI service with PostgreSQL and pgvector. The public chatbot (OpenAI gpt-4o-mini) searches properties in English, Polish and Thai, shows property cards, gives distances to landmarks and beaches with Google Maps, books viewings and captures leads. The admin advisor (Anthropic Claude) answers over all listings and private specifications, writes reports as PDF, Excel, Word or CSV, searches Google Drive, and drafts Gmail and Calendar actions that need a two-step confirmation."
+    },
+    {
+      "id": "project:thai-real-estate-chatbots:result",
+      "kind": "project",
+      "source": "Admin and user chatbots for Tajlandia.com · Result",
+      "href": "/work/thai-real-estate-chatbots",
+      "text": "Both chatbots run as one Docker service on Railway. Every admin action is kept in an audit log, and an automated test suite covers reply checks, lead capture, user roles and multi-site setup."
+    },
+    {
+      "id": "project:propertyloop-fund-data-chatbot",
+      "kind": "project",
+      "source": "Fund-data chatbot for PropertyLoop",
+      "href": "/work/propertyloop-fund-data-chatbot",
+      "text": "Fund-data chatbot for PropertyLoop. A chatbot that answers questions about fund holdings and trades from two CSV files, and says \"Sorry, cannot find the answer\" instead of guessing. Take-home task in PropertyLoop's hiring process, January 2026. Stack: Python, pandas, Gradio, OpenAI (optional)."
+    },
+    {
+      "id": "project:propertyloop-fund-data-chatbot:problem",
+      "kind": "project",
+      "source": "Fund-data chatbot for PropertyLoop · Problem",
+      "href": "/work/propertyloop-fund-data-chatbot",
+      "text": "Answer questions about a set of funds using only two files, holdings and trades, and refuse rather than guess when the answer isn't in them."
+    },
+    {
+      "id": "project:propertyloop-fund-data-chatbot:built",
+      "kind": "project",
+      "source": "Fund-data chatbot for PropertyLoop · What I built",
+      "href": "/work/propertyloop-fund-data-chatbot",
+      "text": "A rule-based engine (pandas plus pattern matching) that classifies each question into one of 20+ types and computes the answer from the data, with an optional OpenAI path and a Gradio interface."
+    },
+    {
+      "id": "project:propertyloop-fund-data-chatbot:result",
+      "kind": "project",
+      "source": "Fund-data chatbot for PropertyLoop · Result",
+      "href": "/work/propertyloop-fund-data-chatbot",
+      "text": "It handled every example question in the brief and returned \"Sorry, cannot find the answer\" for anything outside the data. All test cases passed, and the notebook and a recorded demo were delivered within 24 hours."
+    },
+    {
+      "id": "project:traffic-sign-detection",
+      "kind": "project",
+      "source": "Traffic-sign detection with YOLOv8",
+      "href": "/work/traffic-sign-detection",
+      "text": "Traffic-sign detection with YOLOv8. Trained YOLOv8 on the GTSRB benchmark (~50,000 images, 43 classes) for real-time traffic-sign detection. . Stack: Python, PyTorch, OpenCV, CNN, NumPy."
+    },
+    {
+      "id": "project:traffic-sign-detection:problem",
+      "kind": "project",
+      "source": "Traffic-sign detection with YOLOv8 · Problem",
+      "href": "/work/traffic-sign-detection",
+      "text": "Traffic sign detection is critical for autonomous vehicles and driver assistance systems."
+    },
+    {
+      "id": "project:traffic-sign-detection:built",
+      "kind": "project",
+      "source": "Traffic-sign detection with YOLOv8 · What I built",
+      "href": "/work/traffic-sign-detection",
+      "text": "Implemented YOLOv8 architecture with CNN feature extraction and transfer learning."
+    },
+    {
+      "id": "project:traffic-sign-detection:result",
+      "kind": "project",
+      "source": "Traffic-sign detection with YOLOv8 · Result",
+      "href": "/work/traffic-sign-detection",
+      "text": "95%+ mAP across 43 classes, with inference at over 30 FPS."
+    },
+    {
+      "id": "project:ai-trip-planner",
+      "kind": "project",
+      "source": "AI trip planner for a travel agency",
+      "href": "/work#ai-trip-planner",
+      "text": "AI trip planner for a travel agency. An AI trip-planning tool built for a travel agency. A travel agency."
+    },
+    {
+      "id": "project:growth-automations",
+      "kind": "project",
+      "source": "Blog, lead-generation and outreach automations",
+      "href": "/work#growth-automations",
+      "text": "Blog, lead-generation and outreach automations. Automations at Sparkbeta Tech for blog publishing, lead generation and outreach. Artificial Intelligence Engineer, Sparkbeta Tech."
+    },
+    {
+      "id": "project:flutter-face-swap",
+      "kind": "project",
+      "source": "AI face swap in a Flutter app",
+      "href": "/work#flutter-face-swap",
+      "text": "AI face swap in a Flutter app. Integrated an AI face-swap model into a Flutter mobile app. Artificial Intelligence Engineer, Sparkbeta Tech."
+    },
+    {
+      "id": "project:review-draft-assistant",
+      "kind": "project",
+      "source": "AI review-draft assistant",
+      "href": "/work/review-draft-assistant",
+      "text": "AI review-draft assistant. Drafts a review from a real customer's own input. The customer approves the draft and posts it themselves. . Stack: Python, NLP, FastAPI, Machine Learning, scikit-learn."
+    },
+    {
+      "id": "project:review-draft-assistant:problem",
+      "kind": "project",
+      "source": "AI review-draft assistant · Problem",
+      "href": "/work/review-draft-assistant",
+      "text": "Many small businesses get few reviews, because writing one takes effort even for happy customers."
+    },
+    {
+      "id": "project:review-draft-assistant:built",
+      "kind": "project",
+      "source": "AI review-draft assistant · What I built",
+      "href": "/work/review-draft-assistant",
+      "text": "A deployed web tool that turns a customer's own input into a natural, varied draft review for them to check. It runs on my own text-generation model, trained on 10,000+ restaurant reviews, with no LLM APIs."
+    },
+    {
+      "id": "project:review-draft-assistant:result",
+      "kind": "project",
+      "source": "AI review-draft assistant · Result",
+      "href": "/work/review-draft-assistant",
+      "text": "High-quality, non-repetitive review drafts that reduced manual review writing time by over 80%."
+    },
+    {
+      "id": "project:music-recommender",
+      "kind": "project",
+      "source": "Hybrid music recommender",
+      "href": "/work/music-recommender",
+      "text": "Hybrid music recommender. Created a hybrid recommender using content-based and collaborative filtering to personalize music suggestions. . Stack: Python, pandas, scikit-learn."
+    },
+    {
+      "id": "project:music-recommender:problem",
+      "kind": "project",
+      "source": "Hybrid music recommender · Problem",
+      "href": "/work/music-recommender",
+      "text": "Users need personalized music recommendations based on their listening habits and preferences."
+    },
+    {
+      "id": "project:music-recommender:built",
+      "kind": "project",
+      "source": "Hybrid music recommender · What I built",
+      "href": "/work/music-recommender",
+      "text": "Combined cosine similarity for content-based filtering with user profiling for collaborative recommendations."
+    },
+    {
+      "id": "project:music-recommender:result",
+      "kind": "project",
+      "source": "Hybrid music recommender · Result",
+      "href": "/work/music-recommender",
+      "text": "Improved recommendation relevance by 40% compared to baseline system."
+    },
+    {
+      "id": "project:spotify-power-bi-dashboard",
+      "kind": "project",
+      "source": "Spotify analytics dashboard (Power BI)",
+      "href": "/work/spotify-power-bi-dashboard",
+      "text": "Spotify analytics dashboard (Power BI). A Power BI and DAX dashboard analysing 10,000+ Spotify tracks for trends and listener behaviour. . Stack: Power BI, DAX, Data Visualization."
+    },
+    {
+      "id": "project:spotify-power-bi-dashboard:problem",
+      "kind": "project",
+      "source": "Spotify analytics dashboard (Power BI) · Problem",
+      "href": "/work/spotify-power-bi-dashboard",
+      "text": "Need visual insights into music trends, artist popularity, and listener preferences."
+    },
+    {
+      "id": "project:spotify-power-bi-dashboard:built",
+      "kind": "project",
+      "source": "Spotify analytics dashboard (Power BI) · What I built",
+      "href": "/work/spotify-power-bi-dashboard",
+      "text": "Created dynamic dashboards with DAX calculations and time-based analytics."
+    },
+    {
+      "id": "project:spotify-power-bi-dashboard:result",
+      "kind": "project",
+      "source": "Spotify analytics dashboard (Power BI) · Result",
+      "href": "/work/spotify-power-bi-dashboard",
+      "text": "Enabled stakeholders to identify top performers and track trends in real-time."
+    },
+    {
+      "id": "project:dsa-instructor-chatbot",
+      "kind": "project",
+      "source": "DSA instructor chatbot",
+      "href": "/work/dsa-instructor-chatbot",
+      "text": "DSA instructor chatbot. Developed an AI chatbot that helps students learn Data Structures & Algorithms interactively. . Stack: Python, NLP, Google Gemini, Streamlit."
+    },
+    {
+      "id": "project:dsa-instructor-chatbot:problem",
+      "kind": "project",
+      "source": "DSA instructor chatbot · Problem",
+      "href": "/work/dsa-instructor-chatbot",
+      "text": "Students need personalized guidance and interactive practice for learning DSA concepts."
+    },
+    {
+      "id": "project:dsa-instructor-chatbot:built",
+      "kind": "project",
+      "source": "DSA instructor chatbot · What I built",
+      "href": "/work/dsa-instructor-chatbot",
+      "text": "Integrated Google Gemini API for intelligent query handling with topic recommendations."
+    },
+    {
+      "id": "project:dsa-instructor-chatbot:result",
+      "kind": "project",
+      "source": "DSA instructor chatbot · Result",
+      "href": "/work/dsa-instructor-chatbot",
+      "text": "95% satisfaction in beta testing."
+    },
+    {
+      "id": "project:job-hunt-automation",
+      "kind": "project",
+      "source": "Job-hunt automation (n8n)",
+      "href": "/work/job-hunt-automation",
+      "text": "Job-hunt automation (n8n). Automated job search workflow using n8n: filters jobs based on skills and location, and sends updates via Telegram. . Stack: n8n, Airtable, Automation, APIs."
+    },
+    {
+      "id": "project:job-hunt-automation:problem",
+      "kind": "project",
+      "source": "Job-hunt automation (n8n) · Problem",
+      "href": "/work/job-hunt-automation",
+      "text": "Manual job searching is time-consuming and error-prone."
+    },
+    {
+      "id": "project:job-hunt-automation:built",
+      "kind": "project",
+      "source": "Job-hunt automation (n8n) · What I built",
+      "href": "/work/job-hunt-automation",
+      "text": "Built automated workflow with n8n, integrated Airtable for data storage and Telegram for notifications."
+    },
+    {
+      "id": "project:job-hunt-automation:result",
+      "kind": "project",
+      "source": "Job-hunt automation (n8n) · Result",
+      "href": "/work/job-hunt-automation",
+      "text": "Reduced manual tracking effort by ~90% and automated 500+ job postings a month."
+    },
+    {
+      "id": "post:etl-pipeline-best-practices-lessons-from-building-real-pipelines:never-trust-the-source-data",
+      "kind": "post",
+      "source": "ETL Pipeline Best Practices: Lessons From Building Real Pipelines · Never Trust the Source Data",
+      "href": "/writing/etl-pipeline-best-practices-lessons-from-building-real-pipelines#never-trust-the-source-data",
+      "text": "Never Trust the Source Data. This is rule number one. Always. I have worked with APIs that returned null where they promised a string. Databases with duplicate primary keys. CSV exports with inconsistent date formats across the same column. Your first transformation step should always be validation. Check types. Check nulls. Check ranges. Log everything that looks wrong before you touch it. Silent data corruption is the worst kind. Your pipeline succeeds, your dashboard looks fine, and the numbers are quietly wrong."
+    },
+    {
+      "id": "post:etl-pipeline-best-practices-lessons-from-building-real-pipelines:idempotency-is-not-optional",
+      "kind": "post",
+      "source": "ETL Pipeline Best Practices: Lessons From Building Real Pipelines · Idempotency Is Not Optional",
+      "href": "/writing/etl-pipeline-best-practices-lessons-from-building-real-pipelines#idempotency-is-not-optional",
+      "text": "Idempotency Is Not Optional. Every pipeline you build should be safe to run twice. If a job fails halfway and you rerun it, you should get the same result without duplicating or corrupting data. This means using upserts instead of inserts, tracking watermarks for incremental loads, and never assuming a job completed just because it did not throw an error. I learned this the hard way when a client's sales data got doubled after a retry. Not a fun conversation."
+    },
+    {
+      "id": "post:etl-pipeline-best-practices-lessons-from-building-real-pipelines:log-everything-monitor-more",
+      "kind": "post",
+      "source": "ETL Pipeline Best Practices: Lessons From Building Real Pipelines · Log Everything. Monitor More.",
+      "href": "/writing/etl-pipeline-best-practices-lessons-from-building-real-pipelines#log-everything-monitor-more",
+      "text": "Log Everything. Monitor More. A pipeline that runs without alerts is not a healthy pipeline. It is an unmonitored one. Log row counts at every stage. Log how long each step takes. Set alerts for when a source returns zero rows, because zero rows is almost never correct and almost never raises an exception. Good observability has saved me from client escalations more times than I can count."
+    },
+    {
+      "id": "post:etl-pipeline-best-practices-lessons-from-building-real-pipelines:modular-beats-monolithic-every-time",
+      "kind": "post",
+      "source": "ETL Pipeline Best Practices: Lessons From Building Real Pipelines · Modular Beats Monolithic Every Time",
+      "href": "/writing/etl-pipeline-best-practices-lessons-from-building-real-pipelines#modular-beats-monolithic-every-time",
+      "text": "Modular Beats Monolithic Every Time. When I started, I wrote pipelines as single long scripts. Extract, transform, and load all in one file. The moment requirements changed, which they always do, the whole thing needed rewriting. Now I split every pipeline into clear stages. Each stage has one job. Each stage can be tested independently. When something breaks, I know exactly where to look. dbt enforces this naturally for transformations. For orchestration, Prefect and Dagster make modularity the default."
+    },
+    {
+      "id": "post:etl-pipeline-best-practices-lessons-from-building-real-pipelines:keep-business-logic-out-of-sql-when-you-can",
+      "kind": "post",
+      "source": "ETL Pipeline Best Practices: Lessons From Building Real Pipelines · Keep Business Logic Out of SQL When You Can",
+      "href": "/writing/etl-pipeline-best-practices-lessons-from-building-real-pipelines#keep-business-logic-out-of-sql-when-you-can",
+      "text": "Keep Business Logic Out of SQL When You Can. SQL is great for querying. It is terrible for version control, testing, and collaboration when it holds all your business logic. Move complex transformations into dbt models or Python where you can write unit tests, add documentation, and track changes in Git. Your future self and your clients will thank you."
+    },
+    {
+      "id": "post:etl-pipeline-best-practices-lessons-from-building-real-pipelines:final-thoughts",
+      "kind": "post",
+      "source": "ETL Pipeline Best Practices: Lessons From Building Real Pipelines · Final Thoughts",
+      "href": "/writing/etl-pipeline-best-practices-lessons-from-building-real-pipelines#final-thoughts",
+      "text": "Final Thoughts. Good ETL is boring in the best way. It runs on schedule, loads clean data, and nobody has to think about it. Getting there takes discipline. Validate early. Build idempotent jobs. Monitor obsessively. Keep things modular. The pipeline nobody talks about is the one doing its job perfectly."
+    },
+    {
+      "id": "post:my-freelance-journey-what-working-with-international-clients-taught-me:your-first-client-does-not-need-to-be-perfect",
+      "kind": "post",
+      "source": "My Freelance Journey: What Working With International Clients Taught Me · Your First Client Does Not Need to Be Perfect",
+      "href": "/writing/my-freelance-journey-what-working-with-international-clients-taught-me#your-first-client-does-not-need-to-be-perfect",
+      "text": "Your First Client Does Not Need to Be Perfect. I spent weeks trying to find the perfect first project. Good budget, interesting problem, clear scope. That does not exist for someone with no track record. Take the small project. Do it exceptionally well. That client becomes your first testimonial, your first referral, and your first proof that you can deliver. Everything compounds from there."
+    },
+    {
+      "id": "post:my-freelance-journey-what-working-with-international-clients-taught-me:scope-creep-will-eat-you-alive-if-you-let-it",
+      "kind": "post",
+      "source": "My Freelance Journey: What Working With International Clients Taught Me · Scope Creep Will Eat You Alive If You Let It",
+      "href": "/writing/my-freelance-journey-what-working-with-international-clients-taught-me#scope-creep-will-eat-you-alive-if-you-let-it",
+      "text": "Scope Creep Will Eat You Alive If You Let It. My biggest early mistakes were all about scope. A client would ask for one thing, I would deliver it, then they would ask for one more thing, and then another. Before I knew it I had tripled the work for the same price. Now every project starts with a written scope document. Not a long one. Just clear. What is included, what is not, and what happens if requirements change. Clients who push back on this are telling you something important about how the project will go."
+    },
+    {
+      "id": "post:my-freelance-journey-what-working-with-international-clients-taught-me:time-zones-are-a-skill",
+      "kind": "post",
+      "source": "My Freelance Journey: What Working With International Clients Taught Me · Time Zones Are a Skill",
+      "href": "/writing/my-freelance-journey-what-working-with-international-clients-taught-me#time-zones-are-a-skill",
+      "text": "Time Zones Are a Skill. Working with US and European clients from India means your mornings are their previous evening and your evenings are their morning. Async communication becomes your superpower. Write updates that do not need a reply to move forward. Document decisions immediately after calls. Never leave a conversation with unclear next steps. The clients who trusted me most were the ones who always knew exactly where things stood, even when we had not spoken in two days."
+    },
+    {
+      "id": "post:my-freelance-journey-what-working-with-international-clients-taught-me:charge-for-outcomes-not-hours",
+      "kind": "post",
+      "source": "My Freelance Journey: What Working With International Clients Taught Me · Charge for Outcomes, Not Hours",
+      "href": "/writing/my-freelance-journey-what-working-with-international-clients-taught-me#charge-for-outcomes-not-hours",
+      "text": "Charge for Outcomes, Not Hours. Early on I charged by the hour. Every client wanted to know how long things would take and I spent more time estimating than building. Switching to project-based pricing changed everything. The client knows their total cost upfront. I have an incentive to work efficiently. And the conversation moves from time to value. What is this automation worth to your business? That is the right question to be answering."
+    },
+    {
+      "id": "post:my-freelance-journey-what-working-with-international-clients-taught-me:specialization-gets-you-better-clients",
+      "kind": "post",
+      "source": "My Freelance Journey: What Working With International Clients Taught Me · Specialization Gets You Better Clients",
+      "href": "/writing/my-freelance-journey-what-working-with-international-clients-taught-me#specialization-gets-you-better-clients",
+      "text": "Specialization Gets You Better Clients. When I called myself a general developer I attracted general work at general rates. When I started positioning around AI engineering, ETL pipelines, and data solutions for international businesses, the quality of enquiries changed completely. Clients came with specific problems that matched my skills. Proposals became easier. Rates improved. Being known for something specific is more valuable than being available for anything."
+    },
+    {
+      "id": "post:my-freelance-journey-what-working-with-international-clients-taught-me:final-thoughts",
+      "kind": "post",
+      "source": "My Freelance Journey: What Working With International Clients Taught Me · Final Thoughts",
+      "href": "/writing/my-freelance-journey-what-working-with-international-clients-taught-me#final-thoughts",
+      "text": "Final Thoughts. Freelancing is not passive income or easy money. It is running a business, managing clients, delivering quality, and constantly learning, all at the same time. But the autonomy, the variety of problems, and the direct connection between your skill and your income make it unlike anything else. I am still early in this, and still learning. But I would not trade it."
+    },
+    {
+      "id": "post:python-for-data-engineers-the-only-guide-you-actually-need:start-with-the-fundamentals-but-only-these-ones",
+      "kind": "post",
+      "source": "Python for Data Engineers: The Only Guide You Actually Need · Start With the Fundamentals, But Only These Ones",
+      "href": "/writing/python-for-data-engineers-the-only-guide-you-actually-need#start-with-the-fundamentals-but-only-these-ones",
+      "text": "Start With the Fundamentals, But Only These Ones. You do not need to master all of Python. You need to master the parts that show up in data work every single day. Data types: strings, integers, floats, booleans, lists, dictionaries, tuples Control flow: loops, conditionals, list comprehensions Functions: writing clean reusable functions with clear inputs and outputs Error handling: try and except blocks, because pipelines fail and you need to handle it gracefully File I/O: reading and writing CSV, JSON, and Parquet files If you are solid on these, you can build real things."
+    },
+    {
+      "id": "post:python-for-data-engineers-the-only-guide-you-actually-need:pandas-is-your-most-important-library",
+      "kind": "post",
+      "source": "Python for Data Engineers: The Only Guide You Actually Need · Pandas Is Your Most Important Library",
+      "href": "/writing/python-for-data-engineers-the-only-guide-you-actually-need#pandas-is-your-most-important-library",
+      "text": "Pandas Is Your Most Important Library. Pandas is how you work with tabular data in Python. You will use it constantly. Learn how to read data from CSV, Excel, and databases. Learn how to filter rows, select columns, and handle missing values. Learn groupby and merge because most real transformations involve aggregation and joining. Do not try to memorize everything. Learn the concepts and look up the syntax when you need it."
+    },
+    {
+      "id": "post:python-for-data-engineers-the-only-guide-you-actually-need:sqlalchemy-and-database-connections",
+      "kind": "post",
+      "source": "Python for Data Engineers: The Only Guide You Actually Need · SQLAlchemy and Database Connections",
+      "href": "/writing/python-for-data-engineers-the-only-guide-you-actually-need#sqlalchemy-and-database-connections",
+      "text": "SQLAlchemy and Database Connections. Data engineers move data between systems. That means connecting to databases. SQLAlchemy is the standard Python library for this. Learn how to create a connection string, read a table into a dataframe, and write a dataframe back to a database table. Once you understand this pattern, connecting to Postgres, MySQL, BigQuery, or Snowflake is just a different connection string."
+    },
+    {
+      "id": "post:python-for-data-engineers-the-only-guide-you-actually-need:working-with-apis",
+      "kind": "post",
+      "source": "Python for Data Engineers: The Only Guide You Actually Need · Working With APIs",
+      "href": "/writing/python-for-data-engineers-the-only-guide-you-actually-need#working-with-apis",
+      "text": "Working With APIs. A huge amount of data engineering involves pulling data from third-party APIs. REST APIs, webhooks, streaming endpoints. Learn the requests library. Understand how to handle pagination, authentication headers, and rate limits. Learn how to parse JSON responses into dataframes. Most data you will ever extract from the web comes through an API."
+    },
+    {
+      "id": "post:python-for-data-engineers-the-only-guide-you-actually-need:environment-management-and-project-structure",
+      "kind": "post",
+      "source": "Python for Data Engineers: The Only Guide You Actually Need · Environment Management and Project Structure",
+      "href": "/writing/python-for-data-engineers-the-only-guide-you-actually-need#environment-management-and-project-structure",
+      "text": "Environment Management and Project Structure. This is the part tutorials always skip and it is the part that makes you look professional. Use virtual environments for every project. Keep your dependencies in a requirements.txt file. Store secrets in environment variables, never hardcoded in your scripts. Structure your project with clear folders for source code, configuration, and tests. These habits separate someone writing scripts from someone building systems."
+    },
+    {
+      "id": "post:python-for-data-engineers-the-only-guide-you-actually-need:what-you-can-skip-for-now",
+      "kind": "post",
+      "source": "Python for Data Engineers: The Only Guide You Actually Need · What You Can Skip for Now",
+      "href": "/writing/python-for-data-engineers-the-only-guide-you-actually-need#what-you-can-skip-for-now",
+      "text": "What You Can Skip for Now. Advanced object-oriented programming Web frameworks like Flask or Django Async programming Machine learning libraries like scikit-learn or PyTorch These are useful eventually but they will not make you a better data engineer in your first two years."
+    },
+    {
+      "id": "post:python-for-data-engineers-the-only-guide-you-actually-need:final-thoughts",
+      "kind": "post",
+      "source": "Python for Data Engineers: The Only Guide You Actually Need · Final Thoughts",
+      "href": "/writing/python-for-data-engineers-the-only-guide-you-actually-need#final-thoughts",
+      "text": "Final Thoughts. Python for data engineering is not about knowing everything. It is about knowing the right things deeply. Fundamentals, Pandas, database connections, API calls, and clean project structure will take you further than any advanced framework. Build something real with each concept you learn. That is the only way it sticks."
+    },
+    {
+      "id": "post:power-bi-in-2026-why-it-is-still-the-best-tool-for-business-dashboards:the-business-user-actually-uses-it",
+      "kind": "post",
+      "source": "Power BI in 2026: Why It Is Still the Best Tool for Business Dashboards · The Business User Actually Uses It",
+      "href": "/writing/power-bi-in-2026-why-it-is-still-the-best-tool-for-business-dashboards#the-business-user-actually-uses-it",
+      "text": "The Business User Actually Uses It. The best dashboard is the one people open every morning. Power BI sits inside Microsoft 365, which is where most businesses already live. It connects to Excel files, SharePoint lists, Teams channels, and Azure data sources without any setup from the user. When your dashboard is one click away inside Teams, adoption is not a problem. When it is a separate tool with a separate login, it becomes optional. And optional means ignored."
+    },
+    {
+      "id": "post:power-bi-in-2026-why-it-is-still-the-best-tool-for-business-dashboards:dax-is-painful-until-it-is-powerful",
+      "kind": "post",
+      "source": "Power BI in 2026: Why It Is Still the Best Tool for Business Dashboards · DAX Is Painful Until It Is Powerful",
+      "href": "/writing/power-bi-in-2026-why-it-is-still-the-best-tool-for-business-dashboards#dax-is-painful-until-it-is-powerful",
+      "text": "DAX Is Painful Until It Is Powerful. I will be honest. DAX, the formula language in Power BI, is confusing at first. The syntax is unlike SQL or Python and the mental model takes time to build. But once it clicks, you can build calculations that would take dozens of SQL lines and express them cleanly inside a measure. Rolling averages, year-over-year comparisons, dynamic ranking, complex filters. DAX handles all of it. The learning curve is worth it. Every dashboard I build for clients uses DAX measures for the core business logic."
+    },
+    {
+      "id": "post:power-bi-in-2026-why-it-is-still-the-best-tool-for-business-dashboards:directquery-changed-the-game-for-live-data",
+      "kind": "post",
+      "source": "Power BI in 2026: Why It Is Still the Best Tool for Business Dashboards · DirectQuery Changed the Game for Live Data",
+      "href": "/writing/power-bi-in-2026-why-it-is-still-the-best-tool-for-business-dashboards#directquery-changed-the-game-for-live-data",
+      "text": "DirectQuery Changed the Game for Live Data. For years the knock on Power BI was that it required importing data into a model, which meant stale reports. DirectQuery mode changed this. Connect directly to your data warehouse and every visual queries live data on load. No scheduled refresh. No data delay. Combined with a well-modelled Snowflake or BigQuery dataset, you get real-time business intelligence without building a custom reporting layer."
+    },
+    {
+      "id": "post:power-bi-in-2026-why-it-is-still-the-best-tool-for-business-dashboards:the-ai-features-are-actually-useful-now",
+      "kind": "post",
+      "source": "Power BI in 2026: Why It Is Still the Best Tool for Business Dashboards · The AI Features Are Actually Useful Now",
+      "href": "/writing/power-bi-in-2026-why-it-is-still-the-best-tool-for-business-dashboards#the-ai-features-are-actually-useful-now",
+      "text": "The AI Features Are Actually Useful Now. I was skeptical of Power BI's AI features when they first launched. Most felt like gimmicks. Smart narratives, anomaly detection, and the Q&A visual have genuinely matured. I now use anomaly detection on time series visuals for clients who want to be alerted when a metric behaves unexpectedly. It works quietly and well. The key is treating these as supplements to a well-designed dashboard, not replacements for one."
+    },
+    {
+      "id": "post:power-bi-in-2026-why-it-is-still-the-best-tool-for-business-dashboards:what-still-frustrates-me",
+      "kind": "post",
+      "source": "Power BI in 2026: Why It Is Still the Best Tool for Business Dashboards · What Still Frustrates Me",
+      "href": "/writing/power-bi-in-2026-why-it-is-still-the-best-tool-for-business-dashboards#what-still-frustrates-me",
+      "text": "What Still Frustrates Me. Power BI is not perfect. The web version still lags behind the desktop app in design capabilities. Custom visuals from the marketplace are inconsistent in quality. And the licensing model is confusing for smaller clients who do not need a full Microsoft 365 plan. Tableau still beats it on pure visual flexibility. Looker is better for teams with strong SQL skills who want code-first reporting. But for most business clients who need reliable dashboards connected to their existing data, Power BI is the right choice."
+    },
+    {
+      "id": "post:power-bi-in-2026-why-it-is-still-the-best-tool-for-business-dashboards:final-thoughts",
+      "kind": "post",
+      "source": "Power BI in 2026: Why It Is Still the Best Tool for Business Dashboards · Final Thoughts",
+      "href": "/writing/power-bi-in-2026-why-it-is-still-the-best-tool-for-business-dashboards#final-thoughts",
+      "text": "Final Thoughts. The best analytics tool is the one that answers the business question, gets used consistently, and does not require a data team to maintain. For most of the clients I work with, that is Power BI. The hype around AI-native analytics is real. But until those tools match Power BI on reliability, ecosystem integration, and adoption, I will keep building in Power BI and sleeping well at night."
+    },
+    {
+      "id": "post:data-engineering-in-2026-what-nobody-told-me-when-i-started:everyones-talking-about-ai-the-data-is-still-broken",
+      "kind": "post",
+      "source": "Data Engineering in 2026: What Nobody Told Me When I Started · Everyone's Talking About AI. The Data Is Still Broken.",
+      "href": "/writing/data-engineering-in-2026-what-nobody-told-me-when-i-started#everyones-talking-about-ai-the-data-is-still-broken",
+      "text": "Everyone's Talking About AI. The Data Is Still Broken. Every client I have worked with, startups in the US, scale-ups in Europe, has the same problem. They want AI. They want dashboards. They want data-driven decisions. But their data is sitting in five different places, half of it duplicated, none of it documented. AI does not fix bad data. It amplifies it. Before you think about LLMs or ML models, someone has to do the unglamorous work. Cleaning sources, building reliable ingestion pipelines, defining what a customer or an order actually means in your database. That is still the most valuable thing a data engineer does in 2026."
+    },
+    {
+      "id": "post:data-engineering-in-2026-what-nobody-told-me-when-i-started:the-modern-stack-is-genuinely-good-now",
+      "kind": "post",
+      "source": "Data Engineering in 2026: What Nobody Told Me When I Started · The Modern Stack Is Genuinely Good Now",
+      "href": "/writing/data-engineering-in-2026-what-nobody-told-me-when-i-started#the-modern-stack-is-genuinely-good-now",
+      "text": "The Modern Stack Is Genuinely Good Now. I will give the ecosystem credit. The tooling has gotten really good. dbt has become the standard for transformation logic and it deserves it. Airflow is still everywhere but people are quietly moving to Prefect and Dagster for simpler orchestration. DuckDB changed how I think about local development. Cloud warehouses like BigQuery and Snowflake have gotten fast enough that a lot of optimization conversations from three years ago are just irrelevant now. The stack matured. The problem is that most companies are still on the stack from five years ago."
+    },
+    {
+      "id": "post:data-engineering-in-2026-what-nobody-told-me-when-i-started:automation-is-eating-the-junior-work-not-the-thinking",
+      "kind": "post",
+      "source": "Data Engineering in 2026: What Nobody Told Me When I Started · Automation Is Eating the Junior Work. Not the Thinking.",
+      "href": "/writing/data-engineering-in-2026-what-nobody-told-me-when-i-started#automation-is-eating-the-junior-work-not-the-thinking",
+      "text": "Automation Is Eating the Junior Work. Not the Thinking. People love to say AI will replace data engineers. I disagree, but with a caveat. AI is absolutely eating the boilerplate. Writing basic SQL transformations, generating schema docs, scaffolding pipeline code. These are tasks I now do in minutes with the right tools. I have built systems using the Claude API that qualify and score leads automatically. I have automated ETL workflows that used to take hours of manual wrangling. But the thinking, understanding what the business actually needs, why the numbers do not match, which data source to trust, that is not automated. That is the work that matters. The engineers who will struggle are the ones who only knew how to write the boilerplate."
+    },
+    {
+      "id": "post:data-engineering-in-2026-what-nobody-told-me-when-i-started:freelancing-taught-me-what-no-job-could",
+      "kind": "post",
+      "source": "Data Engineering in 2026: What Nobody Told Me When I Started · Freelancing Taught Me What No Job Could",
+      "href": "/writing/data-engineering-in-2026-what-nobody-told-me-when-i-started#freelancing-taught-me-what-no-job-could",
+      "text": "Freelancing Taught Me What No Job Could. Three years of working with international clients taught me something university did not. Data problems are business problems in disguise. A client in Canada did not need a better pipeline. They needed to stop losing revenue because their sales and product data never talked to each other. A startup in Europe did not need a dashboard. They needed someone to tell them which of their metrics were vanity and which actually predicted growth. Technical skills got me in the room. Understanding the business kept me there."
+    },
+    {
+      "id": "post:data-engineering-in-2026-what-nobody-told-me-when-i-started:what-i-would-tell-myself-starting-out",
+      "kind": "post",
+      "source": "Data Engineering in 2026: What Nobody Told Me When I Started · What I Would Tell Myself Starting Out",
+      "href": "/writing/data-engineering-in-2026-what-nobody-told-me-when-i-started#what-i-would-tell-myself-starting-out",
+      "text": "What I Would Tell Myself Starting Out. Learn SQL deeply before anything else. Seriously. Pick one orchestration tool and build something real with it. Document everything. Future you will be grateful. The fanciest architecture is useless if nobody trusts the numbers. Talk to the people who use the data, not just the people who request it."
+    },
+    {
+      "id": "post:data-engineering-in-2026-what-nobody-told-me-when-i-started:final-thoughts",
+      "kind": "post",
+      "source": "Data Engineering in 2026: What Nobody Told Me When I Started · Final Thoughts",
+      "href": "/writing/data-engineering-in-2026-what-nobody-told-me-when-i-started#final-thoughts",
+      "text": "Final Thoughts. Data engineering in 2026 is more exciting than ever, and more cluttered with hype than ever. The fundamentals still win. Clean data, reliable pipelines, clear documentation, and someone who understands why it all matters. That is still the job. And I still love it."
+    },
+    {
+      "id": "post:building-ml-models-from-scratch:step-1-understanding-the-problem",
+      "kind": "post",
+      "source": "Building ML Models from Scratch · Step 1: Understanding the Problem",
+      "href": "/writing/building-ml-models-from-scratch#step-1-understanding-the-problem",
+      "text": "Step 1: Understanding the Problem. Before writing any code, you must be clear about: What problem you are solving (prediction, classification, clustering) What input data you have What output you expect Example: Predict house prices → Regression Detect spam emails → Classification A clear problem definition saves time later."
+    },
+    {
+      "id": "post:building-ml-models-from-scratch:step-2-data-collection-and-loading",
+      "kind": "post",
+      "source": "Building ML Models from Scratch · Step 2: Data Collection and Loading",
+      "href": "/writing/building-ml-models-from-scratch#step-2-data-collection-and-loading",
+      "text": "Step 2: Data Collection and Loading. Data is the foundation of any ML model. Typical steps: Load data using Python (CSV, Excel, database) Inspect rows, columns, and data types Check for missing or incorrect values If data is poor, even the best model will fail."
+    },
+    {
+      "id": "post:building-ml-models-from-scratch:step-3-data-preparation-most-important-step",
+      "kind": "post",
+      "source": "Building ML Models from Scratch · Step 3: Data Preparation (Most Important Step)",
+      "href": "/writing/building-ml-models-from-scratch#step-3-data-preparation-most-important-step",
+      "text": "Step 3: Data Preparation (Most Important Step). This step decides model quality. Key tasks: Handle missing values (remove or fill) Convert categorical data into numbers Normalize or scale numerical features Split data into training and testing sets Clean and well-prepared data makes models learn faster and better."
+    },
+    {
+      "id": "post:building-ml-models-from-scratch:step-4-implementing-the-model-from-scratch",
+      "kind": "post",
+      "source": "Building ML Models from Scratch · Step 4: Implementing the Model from Scratch",
+      "href": "/writing/building-ml-models-from-scratch#step-4-implementing-the-model-from-scratch",
+      "text": "Step 4: Implementing the Model from Scratch. Instead of directly using ready-made models, start with the logic. Example models you can build from scratch: Linear Regression Logistic Regression K-Nearest Neighbors Here you manually write: Mathematical formula Loss function Update rules (like gradient descent) This helps you understand how models actually learn."
+    },
+    {
+      "id": "post:building-ml-models-from-scratch:step-5-model-training",
+      "kind": "post",
+      "source": "Building ML Models from Scratch · Step 5: Model Training",
+      "href": "/writing/building-ml-models-from-scratch#step-5-model-training",
+      "text": "Step 5: Model Training. Training means teaching the model using data. Process: Pass input data into the model Calculate predictions Measure error using a loss function Update model parameters to reduce error This loop runs many times until the model improves."
+    },
+    {
+      "id": "post:building-ml-models-from-scratch:step-6-model-evaluation",
+      "kind": "post",
+      "source": "Building ML Models from Scratch · Step 6: Model Evaluation",
+      "href": "/writing/building-ml-models-from-scratch#step-6-model-evaluation",
+      "text": "Step 6: Model Evaluation. After training, you must test performance. Common evaluation metrics: Accuracy (for classification) Mean Squared Error (for regression) Precision and Recall (for imbalanced data) Never evaluate on training data only. Always test on unseen data."
+    },
+    {
+      "id": "post:building-ml-models-from-scratch:step-7-optimization-and-improvement",
+      "kind": "post",
+      "source": "Building ML Models from Scratch · Step 7: Optimization and Improvement",
+      "href": "/writing/building-ml-models-from-scratch#step-7-optimization-and-improvement",
+      "text": "Step 7: Optimization and Improvement. Initial results are rarely perfect. Ways to improve: Tune learning rate Increase training iterations Select better features Reduce overfitting Optimization is about balancing performance and simplicity."
+    },
+    {
+      "id": "post:building-ml-models-from-scratch:step-8-real-world-example",
+      "kind": "post",
+      "source": "Building ML Models from Scratch · Step 8: Real-World Example",
+      "href": "/writing/building-ml-models-from-scratch#step-8-real-world-example",
+      "text": "Step 8: Real-World Example. A simple real-world flow: Load dataset Clean and preprocess data Build model logic Train the model Evaluate results Optimize parameters This is the same process used in real industry projects."
+    },
+    {
+      "id": "post:building-ml-models-from-scratch:final-thoughts",
+      "kind": "post",
+      "source": "Building ML Models from Scratch · Final Thoughts",
+      "href": "/writing/building-ml-models-from-scratch#final-thoughts",
+      "text": "Final Thoughts. Building ML models from scratch: Strengthens core understanding Removes dependency on black-box libraries Makes debugging easier Prepares you for advanced models later If you truly want to master Machine Learning, start from scratch first—then scale up."
+    },
+    {
+      "id": "post:yolov8-model-review-a-simple-and-practical-overview:what-is-yolov8",
+      "kind": "post",
+      "source": "YOLOv8 Model Review: A Simple and Practical Overview · What is YOLOv8?",
+      "href": "/writing/yolov8-model-review-a-simple-and-practical-overview#what-is-yolov8",
+      "text": "What is YOLOv8? YOLOv8 is a modern computer vision model developed by Ultralytics. It is used for object detection, image classification, instance segmentation, and pose estimation. YOLO stands for You Only Look Once, meaning it detects objects in a single pass, making it very fast."
+    },
+    {
+      "id": "post:yolov8-model-review-a-simple-and-practical-overview:why-yolov8-is-popular",
+      "kind": "post",
+      "source": "YOLOv8 Model Review: A Simple and Practical Overview · Why YOLOv8 is Popular",
+      "href": "/writing/yolov8-model-review-a-simple-and-practical-overview#why-yolov8-is-popular",
+      "text": "Why YOLOv8 is Popular. High accuracy Real-time performance Easy to train and deploy Works well on small and large datasets It is widely used in traffic analysis, surveillance, retail analytics, medical imaging, and automation systems."
+    },
+    {
+      "id": "post:yolov8-model-review-a-simple-and-practical-overview:key-features",
+      "kind": "post",
+      "source": "YOLOv8 Model Review: A Simple and Practical Overview · Key Features",
+      "href": "/writing/yolov8-model-review-a-simple-and-practical-overview#key-features",
+      "text": "Key Features. Anchor-free detection – simpler and more accurate bounding boxes Improved backbone & head – better feature extraction Lightweight models – runs on low-end GPUs and edge devices Unified framework – detection, segmentation, and classification in one library"
+    },
+    {
+      "id": "post:yolov8-model-review-a-simple-and-practical-overview:model-variants",
+      "kind": "post",
+      "source": "YOLOv8 Model Review: A Simple and Practical Overview · Model Variants",
+      "href": "/writing/yolov8-model-review-a-simple-and-practical-overview#model-variants",
+      "text": "Model Variants. YOLOv8 comes in different sizes based on speed and accuracy needs: YOLOv8n (nano) – very fast, low resource YOLOv8s (small) – balanced YOLOv8m (medium) – higher accuracy YOLOv8l / YOLOv8x – best accuracy, higher compute"
+    },
+    {
+      "id": "post:yolov8-model-review-a-simple-and-practical-overview:training-experience",
+      "kind": "post",
+      "source": "YOLOv8 Model Review: A Simple and Practical Overview · Training Experience",
+      "href": "/writing/yolov8-model-review-a-simple-and-practical-overview#training-experience",
+      "text": "Training Experience. Training YOLOv8 is simple: Supports custom datasets Clear configuration Strong default hyperparameters Fast convergence Even beginners can train a model with few commands"
+    },
+    {
+      "id": "post:yolov8-model-review-a-simple-and-practical-overview:performance-review",
+      "kind": "post",
+      "source": "YOLOv8 Model Review: A Simple and Practical Overview · Performance Review",
+      "href": "/writing/yolov8-model-review-a-simple-and-practical-overview#performance-review",
+      "text": "Performance Review. Excellent speed–accuracy tradeoff Stable results on real-world data Good documentation and community support Large models need strong GPUs Fine-tuning is required for complex edge cases"
+    },
+    {
+      "id": "post:yolov8-model-review-a-simple-and-practical-overview:real-world-use-cases",
+      "kind": "post",
+      "source": "YOLOv8 Model Review: A Simple and Practical Overview · Real-World Use Cases",
+      "href": "/writing/yolov8-model-review-a-simple-and-practical-overview#real-world-use-cases",
+      "text": "Real-World Use Cases. Traffic vehicle detection Face and person detection Industrial defect detection Smart city surveillance Retail footfall analysis"
+    },
+    {
+      "id": "post:yolov8-model-review-a-simple-and-practical-overview:final-verdict",
+      "kind": "post",
+      "source": "YOLOv8 Model Review: A Simple and Practical Overview · Final Verdict",
+      "href": "/writing/yolov8-model-review-a-simple-and-practical-overview#final-verdict",
+      "text": "Final Verdict. YOLOv8 is one of the best AI models for real-time computer vision tasks today. If you want speed, accuracy, and easy deployment, YOLOv8 is a strong choice for both research and production. Rating: 9/10 Best for: Developers, AI engineers, startups, and production systems"
+    },
+    {
+      "id": "post:ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems:what-is-artificial-intelligence",
+      "kind": "post",
+      "source": "AI in Real Life: How Artificial Intelligence Is Solving Everyday Problems · What Is Artificial Intelligence?",
+      "href": "/writing/ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems#what-is-artificial-intelligence",
+      "text": "What Is Artificial Intelligence? Artificial Intelligence means building systems that can think, learn, and make decisions like humans. Instead of following fixed rules, AI learns from data and improves over time. In simple terms: Data goes in Model learns patterns AI gives predictions or decisions"
+    },
+    {
+      "id": "post:ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems:common-types-of-ai",
+      "kind": "post",
+      "source": "AI in Real Life: How Artificial Intelligence Is Solving Everyday Problems · Common Types of AI",
+      "href": "/writing/ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems#common-types-of-ai",
+      "text": "Common Types of AI. Machine Learning (ML) AI learns from past data to predict future outcomes. Example: spam email detection, price prediction. Deep Learning (DL) Uses neural networks to handle complex data like images, audio, and text. Example: face recognition, speech-to-text. Natural Language Processing (NLP) Helps machines understand human language. Example: chatbots, review analysis, sentiment detection."
+    },
+    {
+      "id": "post:ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems:real-world-uses-of-ai",
+      "kind": "post",
+      "source": "AI in Real Life: How Artificial Intelligence Is Solving Everyday Problems · Real-World Uses of AI",
+      "href": "/writing/ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems#real-world-uses-of-ai",
+      "text": "Real-World Uses of AI. AI is already active in many industries: Healthcare: disease prediction, medical image analysis Business: customer insights, sales forecasting Marketing: personalized ads, content recommendation Restaurants & Retail: review analysis, demand prediction Finance: fraud detection, credit scoring These systems save time, reduce errors, and improve accuracy."
+    },
+    {
+      "id": "post:ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems:why-ai-is-important-today",
+      "kind": "post",
+      "source": "AI in Real Life: How Artificial Intelligence Is Solving Everyday Problems · Why AI Is Important Today",
+      "href": "/writing/ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems#why-ai-is-important-today",
+      "text": "Why AI Is Important Today. Handles large data easily Automates repetitive work Improves decision-making Scales business operations Reduces manual effort AI gives a strong competitive advantage when used correctly."
+    },
+    {
+      "id": "post:ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems:skills-needed-to-work-with-ai",
+      "kind": "post",
+      "source": "AI in Real Life: How Artificial Intelligence Is Solving Everyday Problems · Skills Needed to Work With AI",
+      "href": "/writing/ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems#skills-needed-to-work-with-ai",
+      "text": "Skills Needed to Work With AI. If you want to build AI systems, focus on: Python programming Data analysis Machine learning basics Model training and evaluation Real-world problem solving Tools change, but core concepts remain the same."
+    },
+    {
+      "id": "post:ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems:final-thoughts",
+      "kind": "post",
+      "source": "AI in Real Life: How Artificial Intelligence Is Solving Everyday Problems · Final Thoughts",
+      "href": "/writing/ai-in-real-life-how-artificial-intelligence-is-solving-everyday-problems#final-thoughts",
+      "text": "Final Thoughts. AI is not about replacing humans. It is about assisting humans with smarter tools. Those who understand AI today will lead tomorrow’s technology-driven world."
+    },
+    {
+      "id": "service:0",
+      "kind": "service",
+      "source": "What I do · RAG chatbots and AI assistants",
+      "href": "/work?area=rag-chatbots",
+      "text": "RAG chatbots and AI assistants. Chatbots that answer from your own documents and data, and say so when the answer isn't there."
+    },
+    {
+      "id": "service:1",
+      "kind": "service",
+      "source": "What I do · Workflow automation",
+      "href": "/work?area=automation",
+      "text": "Workflow automation. Blog, lead-generation and outreach workflows that run on their own."
+    },
+    {
+      "id": "service:2",
+      "kind": "service",
+      "source": "What I do · AI search visibility",
+      "href": "/work?area=search-visibility",
+      "text": "AI search visibility. SEO, AEO and GEO, so search engines and AI answer engines can find and quote you."
+    },
+    {
+      "id": "service:3",
+      "kind": "service",
+      "source": "What I do · AI features, ML and vision",
+      "href": "/work?area=llm-apps,vision-generative",
+      "text": "AI features, ML and vision. LLM features, machine learning and computer vision inside real products."
+    }
+  ]
+}

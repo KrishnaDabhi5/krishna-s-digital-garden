@@ -432,7 +432,11 @@ it('keeps the footer promise', async () => { /* open → getByText('Runs in your
 
 ---
 
-## Open content questions (ask Krishna; they don't block any task)
+## Open content questions (answered 2026-12-25)
+
+Krishna's answers: the FAQ approach is fine (they read it before launch), the four suggestions are right, and "do what fits best" for the next Lab demo, so it's the BANT lead scorer, after launch.
+
+The original questions:
 
 1. **FAQ wording:** the 10 answers restate the site. Krishna should read them once, since they speak in Krishna's voice.
 2. **Default suggestions:** are these the four questions recruiters and clients ask most? If not, which?

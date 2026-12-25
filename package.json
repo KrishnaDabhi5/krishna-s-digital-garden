@@ -15,7 +15,8 @@
     "check:layout": "node scripts/check-layout.mjs",
     "tokens": "node scripts/tokenize-headlines.mjs",
     "redirects": "vite-node scripts/write-redirects.ts",
-    "map": "vite-node scripts/project-map.ts"
+    "map": "vite-node scripts/project-map.ts",
+    "ask-index": "vite-node scripts/ask-index.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",
