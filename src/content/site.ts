@@ -18,7 +18,8 @@ export const site: Site = {
   homeTitle: "Krishna Dabhi — AI engineer & consultant for small businesses",
   email: "krishnadabhi59@gmail.com",
   auditUrl: "https://calendly.com/krishnadabhi59/30min",
-  resumeUrl: "https://drive.google.com/file/d/1mTbon34ATJSLzdnhgWqJ2SqBNo0tNKY8/view?usp=sharing",
+  /** Served from public/; replace that file to update the résumé. */
+  resumeUrl: "/krishna-dabhi-resume.pdf",
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/krishna-dabhi-b35259251/" },
     { label: "GitHub", href: "https://github.com/krishnadabhi5" },
