@@ -16,3 +16,6 @@ it.each(getPosts().map((p) => p.id))('301s the old link to "%s" in every spellin
 
 it('escapes pattern characters so Vercel reads each old id literally', () =>
   legacyRedirects().forEach((r) => expect(r.source.replace(/\\./g, '')).not.toMatch(/[:*?+(){}]/)));
+
+// bun.lockb from the old template is still in the repo; Vercel must install from package-lock.json.
+it('installs with npm from the lockfile on Vercel', () => expect(vercel.installCommand).toBe('npm ci'));
